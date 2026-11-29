@@ -7,6 +7,10 @@ import Courses from "@/pages/Courses";
 import Contribute from "@/pages/Contribute";
 import CourseDetail from "@/pages/CourseDetail";
 import LessonDetail from "@/pages/LessonDetail";
+import LessonEditor from "@/pages/LessonEditor";
+import Social from "@/pages/Social";
+import CreatorDashboard from "@/pages/Dashboard";
+import StudioLayout from "@/components/StudioLayout";
 import { dictionaries, isLanguage } from "@/i18n";
 
 function LanguageLayout() {
@@ -32,6 +36,18 @@ function Home() {
   );
 }
 
+function LegacyDashboardRedirect() {
+  const { lang } = useParams();
+  if (!isLanguage(lang)) return <Navigate to="/en" replace />;
+  return <Navigate to={`/${lang}/studio`} replace />;
+}
+
+function LegacyLessonEditorRedirect() {
+  const { lang } = useParams();
+  if (!isLanguage(lang)) return <Navigate to="/en" replace />;
+  return <Navigate to={`/${lang}/studio/editor`} replace />;
+}
+
 export default function App() {
   return (
     <Routes>
@@ -44,6 +60,17 @@ export default function App() {
         <Route path="courses/:courseId/:lessonId" element={<LessonDetail />} />
         <Route path="contribute" element={<Contribute />} />
       </Route>
+      <Route path="/:lang/studio" element={<StudioLayout />}>
+        <Route index element={<CreatorDashboard />} />
+        <Route path="editor" element={<LessonEditor />} />
+        <Route path="social" element={<Social />} />
+      </Route>
+      <Route path="/:lang/dashboard" element={<LegacyDashboardRedirect />} />
+      <Route path="/:lang/dashboard/lesson-editor" element={<LegacyLessonEditorRedirect />} />
+      <Route
+        path="/:lang/contribute/lesson-editor"
+        element={<LegacyLessonEditorRedirect />}
+      />
     </Routes>
   );
 }

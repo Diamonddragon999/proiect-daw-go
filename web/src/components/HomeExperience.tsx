@@ -34,9 +34,6 @@ export default function HomeExperience({
                 <div className="mx-auto max-w-6xl">
                     <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
                         <div className="max-w-3xl">
-                            <p className="mb-4 text-sm font-semibold tracking-[0.16em] text-(--text-500)">
-                                {text.home.courses_eyebrow}
-                            </p>
                             <h2 className="text-4xl leading-[1.05] font-normal tracking-tight text-(--text-900) text-balance sm:text-5xl lg:text-6xl">
                                 {text.home.courses_title}
                             </h2>

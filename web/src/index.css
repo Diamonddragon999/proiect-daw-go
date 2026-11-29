@@ -23,6 +23,7 @@
   --fmi-logo-page-4: #009eaa;
   --text-900: var(--color-gray-900);
   --text-800: var(--color-gray-800);
+  --text-700: var(--color-gray-700);
   --text-600: var(--color-gray-600);
   --text-500: var(--color-gray-500);
   --text-white-900: var(--color-gray-100);
@@ -40,6 +41,7 @@
   --font-mono: var(--font-jetbrains-mono);
 }
 
+/*
 .dark {
   --background: var(--color-gray-900);
   --foreground: #f7f7f7;
@@ -52,6 +54,7 @@
   --fmi-logo-page-4: #c5f4f7;
   --text-900: var(--color-gray-100);
   --text-800: var(--color-gray-200);
+  --text-700: var(--color-gray-300);
   --text-600: var(--color-gray-400);
   --text-white-900: var(--color-gray-100);
   --text-white-800: var(--color-gray-200);
@@ -60,6 +63,31 @@
 
   --navbar-gray: var(--color-gray-900);
   --navbar-gray-highlight: var(--color-slate-700);
+}
+*/
+
+.dark {
+  color-scheme: dark;
+  --background: #0b1220;
+  --foreground: #e8eef8;
+  --fmi-accent: #25282e;
+  --fmi-blue: #12345c;
+  --fmi-light-blue: #4f9bea;
+  --fmi-logo-page-1: #72d5df;
+  --fmi-logo-page-2: #86dfe7;
+  --fmi-logo-page-3: #a0e8ed;
+  --fmi-logo-page-4: #b9f0f3;
+  --text-900: #f1f5fb;
+  --text-800: #dce5f1;
+  --text-700: #c1cede;
+  --text-600: #a0afc3;
+  --text-500: #8292a8;
+  --text-white-900: #f1f5fb;
+  --text-white-800: #dce5f1;
+  --text-white-700: #c1cede;
+  --border: #373b43;
+  --navbar-gray: #282f39;
+  --navbar-gray-highlight: #3a4552;
 }
 
 
@@ -82,7 +110,7 @@ body {
 
 @layer components {
   .card {
-    background-color: var(--color-white);
+    background-color: var(--fmi-accent);
     border-radius: var(--radius-4xl);
     padding: --spacing(6);
     box-shadow: var(--shadow-xl);
@@ -101,9 +129,9 @@ body {
     /* color:var(--fmi-blue); */
     background-color: var(--navbar-gray-highlight);
   }
-}
 
-.border{
-  border-color: var(--border);
-  border-width: 1px;
+  .border {
+    border-color: var(--border);
+    border-width: 1px;
+  }
 }

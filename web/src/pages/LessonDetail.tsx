@@ -1,20 +1,74 @@
 import { ArrowLeft } from "lucide-react";
 import ReactMarkdown from "react-markdown";
+import { useEffect, useRef } from "react";
 import { Link, useParams } from "react-router-dom";
 import { courses, lessons } from "@/data/courseCatalog";
+import { readLessonProgress, saveLessonProgress } from "@/data/lessonProgress";
 import { isLanguage } from "@/i18n";
 
 export default function LessonDetail() {
   const { lang, courseId, lessonId } = useParams();
-  if (!isLanguage(lang) || !courseId || !lessonId) return null;
+  const articleRef = useRef<HTMLElement>(null);
+  const course = isLanguage(lang) && courseId
+    ? courses.find((item) => item.slug === courseId)
+    : undefined;
+  const lesson =
+    isLanguage(lang) && courseId && lessonId
+      ? lessons.find(
+          (item) =>
+            item.courseSlug === courseId &&
+            item.slug === lessonId &&
+            item.language === lang,
+        )
+      : undefined;
 
-  const course = courses.find((item) => item.slug === courseId);
-  const lesson = lessons.find(
-    (item) =>
-      item.courseSlug === courseId &&
-      item.slug === lessonId &&
-      item.language === lang,
-  );
+  useEffect(() => {
+    if (!isLanguage(lang) || !courseId || !lessonId || !lesson) return;
+
+    const savedProgress = readLessonProgress(lang, courseId, lessonId);
+    const updateProgress = () => {
+      const article = articleRef.current;
+      if (!article) return;
+
+      const articleTop = article.getBoundingClientRect().top + window.scrollY;
+      const scrollableDistance = article.scrollHeight - window.innerHeight;
+      if (scrollableDistance <= 0) return;
+
+      const progress = Math.max(
+        0,
+        Math.min(
+          100,
+          ((window.scrollY - articleTop) / scrollableDistance) * 100,
+        ),
+      );
+      if (progress > readLessonProgress(lang, courseId, lessonId)) {
+        saveLessonProgress(lang, courseId, lessonId, progress);
+      }
+    };
+
+    const restoreFrame = window.requestAnimationFrame(() => {
+      const article = articleRef.current;
+      if (!article || savedProgress === 0) return;
+
+      const articleTop = article.getBoundingClientRect().top + window.scrollY;
+      const scrollableDistance = Math.max(
+        article.scrollHeight - window.innerHeight,
+        0,
+      );
+      window.scrollTo(0, articleTop + (scrollableDistance * savedProgress) / 100);
+      updateProgress();
+    });
+
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("pagehide", updateProgress);
+    return () => {
+      window.cancelAnimationFrame(restoreFrame);
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("pagehide", updateProgress);
+    };
+  }, [courseId, lang, lesson, lessonId]);
+
+  if (!isLanguage(lang) || !courseId || !lessonId) return null;
 
   if (!course || !lesson) {
     return (
@@ -28,7 +82,10 @@ export default function LessonDetail() {
 
   return (
     <main className="min-h-screen bg-background">
-      <article className="mx-auto w-full max-w-4xl px-4 pb-10 pt-32 sm:px-6">
+      <article
+        className="mx-auto w-full max-w-4xl px-4 pb-10 pt-32 sm:px-6"
+        ref={articleRef}
+      >
         <div className="rounded-4xl border border-(--border) bg-(--fmi-accent) px-5 py-6 text-(--text-800) shadow-sm sm:px-10 sm:py-10">
           <Link
             className="group mb-8 inline-flex items-center gap-2 rounded-full border border-(--border) bg-(--fmi-accent) px-4 py-2 text-sm font-semibold text-(--text-800) shadow-sm transition hover:shadow-md"
