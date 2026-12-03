@@ -1,6 +1,7 @@
 web/node_modules
 web/dist
 data
+backend/data
 .git
 *.7z
 *.pdf

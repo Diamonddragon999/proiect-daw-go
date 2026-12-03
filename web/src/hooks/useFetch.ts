@@ -1,7 +1,5 @@
 import { useEffect, useState, type DependencyList } from "react";
 
-export const API_URL = "http://localhost:8080";
-
 async function getJson<T>(url: string): Promise<T | null> {
   try {
     const response = await fetch(url);

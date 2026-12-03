@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import type { ReactNode } from "react";
-import { API_URL, useFetch } from "@/hooks/useFetch";
+import { useFetch } from "@/hooks/useFetch";
 import {
   courses,
   getGitHubTreeUrl,
@@ -21,10 +21,10 @@ import {
 import { isLanguage, type Language } from "@/i18n";
 
 
-function useCourseDescription(title: string | undefined) {
+function useCourseDescription(slug: string | undefined) {
   const data = useFetch<{ description?: string }>(
-    title ? `${API_URL}/courses?name=${encodeURIComponent(title)}` : null,
-    [title],
+    slug ? `/api/courses/${encodeURIComponent(slug)}` : null,
+    [slug],
   );
   return data?.description ?? "";
 }
@@ -33,7 +33,7 @@ export default function CourseDetail() {
   const { lang, courseId } = useParams();
 
   const course = courses.find((item) => item.slug === courseId);
-  const courseDescription = useCourseDescription(isLanguage(lang) ? course?.title[lang] : undefined,);
+  const courseDescription = useCourseDescription(course?.slug);
 
   if (!isLanguage(lang) || !courseId) return null;
   if (!course) return <CourseNotFound language={lang} />;
