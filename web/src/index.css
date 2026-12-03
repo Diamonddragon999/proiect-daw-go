@@ -110,13 +110,21 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
   .doxys-logo-animated .doxys-logo-rings {
-    animation: doxys-pulse 4s ease-in-out infinite;
+    transform-box: view-box;
+    transform-origin: center;
+    animation: doxys-orbit 10s ease-in-out infinite alternate;
   }
 }
 
-@keyframes doxys-pulse {
-  0%, 100% { opacity: .7; }
-  50% { opacity: 1; }
+@keyframes doxys-orbit {
+  from {
+    opacity: .78;
+    transform: rotate(-3deg) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(3deg) scale(1.025);
+  }
 }
 
 @layer components {

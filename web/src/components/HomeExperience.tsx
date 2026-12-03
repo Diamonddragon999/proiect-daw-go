@@ -38,9 +38,9 @@ export default function HomeExperience({
                             </p>
                     </div>
 
-                    <div className="mx-auto mt-10 grid max-w-5xl gap-6 border-y border-(--border) py-8 text-center sm:grid-cols-3">
+                    <div className="mx-auto mt-10 grid max-w-5xl grid-cols-2 gap-6 border-y border-(--border) py-8 text-center sm:grid-cols-3">
                         {stats.map((stat) => (
-                            <div key={stat.label}>
+                            <div key={stat.label} className="last:col-span-2 last:justify-self-center sm:last:col-span-1">
                                 <p className="text-3xl font-semibold tracking-tight text-(--text-900) sm:text-4xl">
                                     {stat.value}
                                 </p>
@@ -74,10 +74,10 @@ export default function HomeExperience({
 
             <section className="px-6 pt-4 pb-16 sm:pb-24">
                 <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
-                    <div className="flex items-center justify-center">
+                    <div className="order-2 flex items-center justify-center lg:order-2">
                         <LearningAgentLogo className="h-auto w-full max-w-[20rem] sm:max-w-[28rem]" />
                     </div>
-                    <div className="max-w-xl">
+                    <div className="order-1 max-w-xl lg:order-1">
                         <h2 className="text-4xl leading-[1.05] font-normal tracking-tight text-(--text-900) text-balance sm:text-5xl">
                             {text.home.agent_title}
                         </h2>
@@ -138,8 +138,8 @@ export default function HomeExperience({
                 </div>
             </section>
 
-            <section className="mb-6 px-3 pb-0 pt-10 sm:mb-8 sm:px-5 sm:pt-14">
-                <div className="relative isolate mx-auto flex min-h-[34rem] max-w-7xl flex-col justify-center overflow-hidden rounded-[2rem] bg-(--fmi-blue) px-5 pt-20 pb-28 text-center text-white sm:px-10 sm:pt-24 sm:pb-36">
+            <section className="mb-4 px-3 pb-0 pt-10 sm:mb-6 sm:px-5 sm:pt-14">
+                <div className="relative isolate mx-auto flex min-h-[28rem] max-w-7xl flex-col justify-center overflow-hidden rounded-[2rem] bg-(--fmi-blue) px-5 py-14 text-center text-white sm:min-h-[32rem] sm:px-10 sm:py-20">
                     <BackgroundArtwork variant="social-rings" />
                     <div className="relative z-10">
                     <h2 className="mx-auto max-w-3xl text-4xl leading-[1.05] font-normal tracking-tight text-white text-balance sm:text-5xl">

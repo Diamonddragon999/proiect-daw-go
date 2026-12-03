@@ -13,7 +13,7 @@ export default function CourseCard({
 }) {
   return (
     <article
-      className={`group relative isolate flex h-full min-h-40 w-full overflow-hidden rounded-full bg-(--fmi-accent) p-6 text-left shadow-xl transition duration-200 hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-lg focus-within:ring-2 focus-within:ring-sky-500/40 ${
+      className={`group relative isolate flex h-full min-h-40 w-full overflow-hidden rounded-[2rem] bg-(--fmi-accent) p-6 text-left shadow-md transition duration-200 hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-md focus-within:ring-2 focus-within:ring-sky-500/40 sm:rounded-full sm:shadow-xl sm:hover:shadow-lg ${
         mosaic
           ? "lg:min-h-0 lg:rounded-3xl lg:border-0 lg:p-2 lg:shadow-none"
           : ""
