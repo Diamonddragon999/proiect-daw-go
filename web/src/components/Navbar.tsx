@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import FMICodexLogo from "./logo";
-import { Moon, Sun } from 'lucide-react';
+import { Moon, Sun, User } from 'lucide-react';
 import type { Dictionary } from '@/i18n';
 
 
@@ -126,6 +126,15 @@ export default function Navbar({ text, hasScrollAnimation = true }: NavbarProps)
                     >
                         <span className='relative'>{currentLang}</span>
                     </button>
+                    <Link
+                        to={`/${currentLang}/login`}
+                        aria-label="Account"
+                        className={`bg-(--navbar-gray) hover:bg-(--navbar-gray-highlight) rounded-3xl p-3 cursor-pointer w-12 flex items-center justify-center transition-all duration-300 ${
+                            !isNavbarScrolled ? 'shadow-sm' : ''
+                        }`}
+                    >
+                        <User />
+                    </Link>
                 </div>
             </div> 
         </header>

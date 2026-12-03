@@ -108,6 +108,17 @@ body {
   font-family: var(--font-mona-sans), sans-serif;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .doxys-logo-animated .doxys-logo-rings {
+    animation: doxys-pulse 4s ease-in-out infinite;
+  }
+}
+
+@keyframes doxys-pulse {
+  0%, 100% { opacity: .7; }
+  50% { opacity: 1; }
+}
+
 @layer components {
   .card {
     background-color: var(--fmi-accent);

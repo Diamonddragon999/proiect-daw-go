@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
+import BackgroundArtwork from "@/components/BackgroundArtwork";
 import { courses, lessons } from "@/data/courseCatalog";
 import { readLessonProgress } from "@/data/lessonProgress";
 import { isLanguage, type Language } from "@/i18n";
@@ -33,51 +34,6 @@ function DashboardSearch() {
 				className="h-10 w-full rounded-3xl border border-white/20 bg-(--fmi-accent) pl-10 pr-4 text-sm text-(--text-900) shadow-md outline-none placeholder:text-(--text-600) focus:border-white/60 focus:ring-2 focus:ring-white/30"
 			/>
 		</div>
-	);
-}
-
-function DashboardArtwork() {
-	return (
-		<svg
-			aria-hidden="true"
-			className="pointer-events-none absolute inset-0 z-0 h-full w-full text-(--fmi-light-blue)/45"
-			fill="none"
-			preserveAspectRatio="xMidYMid slice"
-			viewBox="0 0 1000 180"
-		>
-			<g
-				stroke="currentColor"
-				strokeLinecap="round"
-				strokeLinejoin="round"
-				strokeWidth="5"
-			>
-				<g transform="translate(145 48) rotate(-8 42 38)">
-					<path d="M4 10c13-6 26-5 38 2v58c-12-7-25-8-38-2V10Z" />
-					<path d="M42 12c12-7 25-8 38-2v58c-13-6-26-5-38 2V12Z" />
-					<path d="M42 12v58" />
-				</g>
-				<g transform="translate(435 58) rotate(6 42 38)">
-					<path d="M4 10c13-6 26-5 38 2v58c-12-7-25-8-38-2V10Z" />
-					<path d="M42 12c12-7 25-8 38-2v58c-13-6-26-5-38 2V12Z" />
-					<path d="M42 12v58" />
-				</g>
-				<g transform="translate(750 38) rotate(-5 42 38)">
-					<path d="M4 10c13-6 26-5 38 2v58c-12-7-25-8-38-2V10Z" />
-					<path d="M42 12c12-7 25-8 38-2v58c-13-6-26-5-38 2V12Z" />
-					<path d="M42 12v58" />
-				</g>
-			</g>
-			<g
-				stroke="white"
-				strokeLinecap="round"
-				strokeOpacity="0.24"
-				strokeWidth="3"
-			>
-				<path d="m156 68 18-3m-18 12 18-3m-18 12 18-3m37-14 17 3m-17 8 17 3m-17 8 17 3" />
-				<path d="m446 78 18-3m-18 12 18-3m-18 12 18-3m37-14 17 3m-17 8 17 3m-17 8 17 3" />
-				<path d="m761 58 18-3m-18 12 18-3m-18 12 18-3m37-14 17 3m-17 8 17 3m-17 8 17 3" />
-			</g>
-		</svg>
 	);
 }
 
@@ -508,6 +464,7 @@ export default function CreatorDashboard(){
 	return (
 		<main className="grid h-screen w-full grid-rows-[minmax(18rem,0.8fr)_minmax(24rem,1.2fr)] gap-3 bg-background px-2 py-4">
 			<section className="relative isolate h-full w-full overflow-hidden rounded-4xl bg-(--fmi-blue) p-4 shadow-xl">
+				<BackgroundArtwork variant="dashboard-books" />
 				<div className="relative z-10 flex h-full min-h-64 flex-col justify-between gap-8">
 					<div className="grid grid-cols-1 items-center gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(24rem,28rem)_minmax(0,1fr)]">
 						<h1 className="text-3xl text-(--text-white-900) font-bold">	

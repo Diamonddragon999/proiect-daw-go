@@ -21,7 +21,7 @@ export default function Hero({ text, language }: { text: Dictionary; language: L
                             <Link to={`/${language}/courses`} className="px-6.5 py-3.5 rounded-4xl bg-(--navbar-gray) text-(--text-900) font-normal shadow-lg hover:bg-(--navbar-gray-highlight) transition-all duration-200 cursor-pointer">
                                 {text.hero.cta_courses}
                             </Link>
-                            <Link to={`/${language}/contribute`} className="px-6.5 py-3.5 rounded-4xl hover:bg-(--navbar-gray-highlight)/50 dark:hover:bg-slate-700/80 backdrop-blur-md border border-(--navbar-gray) dark:border-2 dark:border-(--fmi-accent) text-(--text-white-900) font-normal transition-all duration-200 cursor-pointer">
+                            <Link to={`/${language}/contribute`} className="px-6.5 py-3.5 rounded-4xl hover:bg-(--navbar-gray-highlight)/50 dark:hover:bg-slate-700/80 backdrop-blur-md border border-(--navbar-gray) dark:border-(--fmi-accent) text-(--text-white-900) font-normal transition-all duration-200 cursor-pointer">
                                 {text.hero.cta_contribute}
                             </Link>
                         </div>

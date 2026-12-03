@@ -1,108 +1,142 @@
 {
     "nav": {
-      "home": "Home",
-      "about": "About",
-      "courses": "Courses",
-      "contribute": "Contribute"
+        "home": "Home",
+        "about": "About",
+        "courses": "Courses",
+        "contribute": "Contribute"
     },
     "courses": {
-      "title": "Courses",
-      "description": "Browse courses and learning materials",
-      "search": "Search courses...",
-      "all": "All courses",
-      "empty": "No courses are available.",
-      "noResults": "No courses match your search.",
-      "year": "Year",
-      "semester": "Semester",
-      "optionals": "Optional courses",
-      "other": "Other courses",
-      "recommendedRepositories": "Recommended GitHub repositories",
-      "license": "License"
+        "title": "Courses",
+        "description": "Browse courses and learning materials",
+        "search": "Search courses...",
+        "all": "All courses",
+        "empty": "No courses are available.",
+        "noResults": "No courses match your search.",
+        "year": "Year",
+        "semester": "Semester",
+        "optionals": "Optional courses",
+        "other": "Other courses",
+        "recommendedRepositories": "Recommended GitHub repositories",
+        "license": "License"
     },
     "home": {
-        "description_title":"What's FMI-lib?",
-        "description_paragraph":"FMI-lib is",
-        "courses":"Courses",
-        "more":"View all",
-        "courses_eyebrow":"THE COURSE LIBRARY",
-        "courses_title":"Find the course. Follow the curiosity.",
-        "courses_description":"Browse the subjects you are studying, then open a course to find its materials, repositories, and lessons.",
-        "course_count":"courses to explore",
-        "course_cta":"Explore this course",
-        "all_courses":"See all courses",
-        "challenge_eyebrow":"A QUICK THINK",
-        "challenge_title":"Learning sticks when you do the thinking.",
-        "challenge_description":"Take a guess, check your reasoning, and see how a small idea can make a big problem feel manageable.",
-        "challenge_label":"Quick challenge",
-        "challenge_prompt":"A sorted list has 64 items. How many times can you halve it before one remains?",
-        "challenge_reveal":"Reveal the reasoning",
-        "challenge_answer":"Six splits: 64 → 32 → 16 → 8 → 4 → 2 → 1. That repeated halving is why binary search needs only a few steps as a sorted list grows.",
-        "lessons_eyebrow":"IDEAS, EXPLAINED STEP BY STEP",
-        "lessons_title":"From a question to an aha.",
-        "lessons_description":"Focused walkthroughs make tricky concepts easier to follow, one clear example at a time.",
-        "read_lesson":"Read the lesson",
-        "no_lessons":"New lessons are on the way. Explore course materials in the meantime.",
-        "challenge_course_link":"Explore algorithms",
-        "community_eyebrow":"MAKE IT BETTER TOGETHER",
-        "community_title":"Your next insight could help someone else.",
-        "community_description":"Share a resource that helped you, write an original lesson, or improve course details for the next student.",
-        "contribute_eyebrow":"HELP YOUR PEERS LEARN",
-        "contribute_panel_title":"A useful resource should never stay lost in a chat.",
-        "contribute_cta":"Share a resource"
+        "description_title": "What's FMI-lib?",
+        "description_paragraph": "FMI-lib is",
+        "courses": "Courses",
+        "more": "View all",
+        "courses_title": "Quality course material, built to be used.",
+        "courses_description": "Each course brings together its original sources, attribution, and lessons written for students, so you can go from a topic to a clear explanation without digging through chats and folders.",
+        "stat_courses": "courses, each linked to its original sources",
+        "stat_lessons": "step-by-step lessons written for students",
+        "stat_languages": "languages, English and Romanian",
+        "course_cta": "Explore this course",
+        "all_courses": "See all courses",
+        "topics_title": "Whatever you study, it's here.",
+        "topics_description": "From programming to physics, every subject in your curriculum has its place in one library, so you never have to look anywhere else.",
+        "topics_more": "and every other subject in your years at FMI",
+        "game_title": "Introducing ideas you can feel, not just read.",
+        "game_description": "Some ideas never click until your own hands move them. Split a list, sieve out primes, wire a gate, and watch understanding arrive one step at a time.",
+        "game_1_title": "Halve the search",
+        "game_1_body": "Each comparison throws away half of what remains. Sixty-four items take just six steps.",
+        "game_2_title": "Sieve out the primes",
+        "game_2_body": "Cross out multiples one number at a time until only the primes are left.",
+        "game_3_title": "Build with logic gates",
+        "game_3_body": "AND, OR and XOR are enough to build an adder. Flip the inputs and watch the output follow.",
+        "game_card_title": "Learn by doing",
+        "agent_title": "Meet Doxys, your personal learning assistant.",
+        "agent_point_1_title": "Reads your steps",
+        "agent_point_1_body": "Tracks how you work through each lesson.",
+        "agent_point_2_title": "Adapts the pace",
+        "agent_point_2_body": "Smaller steps for hard ideas, fewer for ones you know.",
+        "agent_point_3_title": "Stays grounded",
+        "agent_point_3_body": "Every hint links back to the course material.",
+        "account_title": "Start now. Log in.",
+        "account_description": "Sign in or create an account to get started. Explore what is already here, then help make the library more useful for the students who come after you.",
+        "account_cta": "Log in or sign up",
+        "account_personal_title": "For your own learning",
+        "account_personal_description": "Find course resources and clear, focused lessons when you need them.",
+        "account_community_title": "For the next student",
+        "account_community_description": "Share a useful resource or lesson. The contribution section below shows how to help.",
+        "lessons_title": "From a question to an aha.",
+        "lessons_description": "Focused walkthroughs make tricky concepts easier to follow, one clear example at a time.",
+        "read_lesson": "Read the lesson",
+        "no_lessons": "New lessons are on the way. Explore course materials in the meantime.",
+        "community_title": "Your next insight could help someone else.",
+        "community_description": "Share a resource that helped you, write an original lesson, or improve course details for the next student.",
+        "contribute_panel_title": "A useful resource should never stay lost in a chat.",
+        "contribute_cta": "Share a resource"
     },
-    "hero":{
-      "main_text":"Your study essentials, all in one place",
-      "secondary_text":"FMI-lib is your centralized platform for everything related to university. From GitHub repositories to personalized lessons, this is the place where you will find them.",
-      "cta_courses":"Explore courses",
-      "cta_contribute":"Contribute materials",
-      "scroll_prompt":"Scroll to discover"
+    "hero": {
+        "main_text": "Your study essentials, all in one place",
+        "secondary_text": "FMI-lib is your centralized platform for everything related to university. From GitHub repositories to personalized lessons, this is the place where you will find them.",
+        "cta_courses": "Explore courses",
+        "cta_contribute": "Contribute materials",
+        "scroll_prompt": "Scroll to discover"
     },
     "about": {
-      "title": "About FMI-lib",
-      "description": "FMI-lib is a bilingual resource library for students at the Faculty of Mathematics and Informatics.",
-      "mission_title": "Learning resources, easier to find",
-      "mission_description": "Our goal is to bring course materials and student-created lessons together in one clear, easy-to-browse place, so you can spend less time searching and more time learning.",
-      "materials_title": "A growing library",
-      "materials_description": "Browse materials organized by course, explore recommended repositories, and find lessons written for the website. Course pages link to their original sources and keep attribution close to the materials.",
-      "principles_title": "Built for students",
-      "principles": [
-        "Resources are organized by course and available in English and Romanian.",
-        "Materials stay linked to their original sources, with licensing and attribution respected.",
-        "The library grows through reviewed contributions from the student community."
-      ],
-      "learn_more": "Learn more about FMI-lib",
-      "courses_link": "Explore courses"
+        "title": "About FMI-lib",
+        "description": "FMI-lib is a bilingual resource library for students at the Faculty of Mathematics and Informatics.",
+        "mission_title": "Learning resources, easier to find",
+        "mission_description": "Our goal is to bring course materials and student-created lessons together in one clear, easy-to-browse place, so you can spend less time searching and more time learning.",
+        "materials_title": "A growing library",
+        "materials_description": "Browse materials organized by course, explore recommended repositories, and find lessons written for the website. Course pages link to their original sources and keep attribution close to the materials.",
+        "principles_title": "Built for students",
+        "principles": [
+            "Resources are organized by course and available in English and Romanian.",
+            "Materials stay linked to their original sources, with licensing and attribution respected.",
+            "The library grows through reviewed contributions from the student community."
+        ],
+        "learn_more": "Learn more about FMI-lib",
+        "courses_link": "Explore courses"
     },
     "contribute": {
-      "title": "Help make FMI-lib better",
-      "description": "Useful course resources are easier for everyone to find when students share what they know. You can help by suggesting materials, writing a lesson, or improving existing information.",
-      "ways_title": "Ways to contribute",
-      "ways": [
-        {
-          "title": "Share course materials",
-          "description": "Suggest a public repository or resource that would help students in a specific course."
-        },
-        {
-          "title": "Write a lesson",
-          "description": "Create a clear, original explanation or guide that helps students understand a topic."
-        },
-        {
-          "title": "Improve the library",
-          "description": "Report outdated links, missing attribution, or course details that could be clearer."
-        }
-      ],
-      "how_title": "How it works",
-      "steps": [
-        "Choose a course and identify a resource or improvement that is useful to other students.",
-        "Share the source and its attribution, or prepare an original lesson in English or Romanian.",
-        "Propose the change through the project repository so it can be reviewed before publication."
-      ],
-      "guidelines_title": "A few important guidelines",
-      "guidelines": "Only share resources you have permission to share. Link to original repositories instead of copying their files, respect licenses and attribution, and make sure lessons are your own work. Contributions are reviewed before they are published.",
-      "courses_link": "Browse courses",
-      "repository_link": "Contribute on GitHub",
-      "preview_title": "Have something useful to share?",
-      "preview_description": "Help fellow students by suggesting materials, writing a lesson, or improving course information.",
-      "preview_link": "How to contribute"
+        "title": "Help make FMI-lib better",
+        "description": "Useful course resources are easier for everyone to find when students share what they know. You can help by suggesting materials, writing a lesson, or improving existing information.",
+        "ways_title": "Ways to contribute",
+        "ways": [
+            {
+                "title": "Share course materials",
+                "description": "Point classmates to a useful public resource. Include the course it supports and link directly to its original source."
+            },
+            {
+                "title": "Write a lesson",
+                "description": "Turn a tricky topic into a focused, original walkthrough, with examples students can follow in English or Romanian."
+            },
+            {
+                "title": "Improve the library",
+                "description": "Flag broken links, missing credits, or inaccurate course details so the next student finds reliable material."
+            }
+        ],
+        "how_title": "How it works",
+        "steps": [
+            "Choose a course and identify a resource or improvement that is useful to other students.",
+            "Share the source and its attribution, or prepare an original lesson in English or Romanian.",
+            "Propose the change through the project repository so it can be reviewed before publication."
+        ],
+        "guidelines_title": "A few important guidelines",
+        "guidelines": "Only share resources you have permission to share. Link to original repositories instead of copying their files, respect licenses and attribution, and make sure lessons are your own work. Contributions are reviewed before they are published.",
+        "courses_link": "Browse courses",
+        "repository_link": "Contribute on GitHub",
+        "preview_title": "Have something useful to share?",
+        "preview_description": "Help fellow students by suggesting materials, writing a lesson, or improving course information.",
+        "preview_link": "How to contribute"
+    },
+    "login": {
+        "title": "Sign in to FMI-lib",
+        "email_label": "Email",
+        "email_placeholder": "you@student.unibuc.ro",
+        "password_label": "Password",
+        "password_placeholder": "Enter your password",
+        "submit": "Sign in",
+        "forgot_password": "Forgot password?",
+        "no_account": "Don't have an account?",
+        "sign_up": "Sign up",
+        "signup_title": "Create your account",
+        "name_label": "Name",
+        "name_placeholder": "Your name",
+        "signup_submit": "Create account",
+        "have_account": "Already have an account?",
+        "sign_in": "Sign in",
+        "mock_notice": "Mock sign-in only. No account was checked, so nothing was saved."
     }
-  }
+}

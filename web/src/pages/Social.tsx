@@ -10,6 +10,7 @@ import {
   UsersRound,
   X,
 } from "lucide-react";
+import BackgroundArtwork from "@/components/BackgroundArtwork";
 import { Link, useParams } from "react-router-dom";
 import { isLanguage } from "@/i18n";
 
@@ -172,11 +173,7 @@ export default function Social() {
     <main className="min-h-screen w-full bg-background px-2 py-4">
       <div className="mx-auto flex w-full max-w-[1500px] flex-col gap-4">
         <section className="relative isolate overflow-hidden rounded-4xl bg-(--fmi-blue) p-6 text-white shadow-xl sm:p-8 lg:p-10">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-16 -top-32 size-72 rounded-full border-[42px] border-white/5"
-          />
-          <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 right-1/4 size-56 rounded-full border border-white/10" />
+          <BackgroundArtwork variant="social-rings" />
           <div className="relative z-10 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <p className="mb-3 text-xs font-semibold tracking-[0.18em] text-white/60">

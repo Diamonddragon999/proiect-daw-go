@@ -5,6 +5,7 @@ import HomeExperience from "@/components/HomeExperience";
 import About from "@/pages/About";
 import Courses from "@/pages/Courses";
 import Contribute from "@/pages/Contribute";
+import Login from "@/pages/Login";
 import CourseDetail from "@/pages/CourseDetail";
 import LessonDetail from "@/pages/LessonDetail";
 import LessonEditor from "@/pages/LessonEditor";
@@ -13,12 +14,12 @@ import CreatorDashboard from "@/pages/Dashboard";
 import StudioLayout from "@/components/StudioLayout";
 import { dictionaries, isLanguage } from "@/i18n";
 
-function LanguageLayout() {
+function LanguageLayout({ withNavbar = true }: { withNavbar?: boolean }) {
   const { lang } = useParams();
   if (!isLanguage(lang)) return <Navigate to="/en" replace />;
   return (
     <>
-      <Navbar hasScrollAnimation text={dictionaries[lang]} />
+      {withNavbar && <Navbar hasScrollAnimation text={dictionaries[lang]} />}
       <Outlet />
     </>
   );
@@ -56,9 +57,12 @@ export default function App() {
         <Route index element={<Home />} />
         <Route path="about" element={<About />} />
         <Route path="courses" element={<Courses />} />
-        <Route path="courses/:courseId" element={<CourseDetail />} />
         <Route path="courses/:courseId/:lessonId" element={<LessonDetail />} />
         <Route path="contribute" element={<Contribute />} />
+      </Route>
+      <Route path="/:lang" element={<LanguageLayout withNavbar={false} />}>
+        <Route path="courses/:courseId" element={<CourseDetail />} />
+        <Route path="login" element={<Login />} />
       </Route>
       <Route path="/:lang/studio" element={<StudioLayout />}>
         <Route index element={<CreatorDashboard />} />

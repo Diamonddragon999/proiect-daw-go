@@ -1,108 +1,142 @@
 {
     "nav": {
-      "home": "Acasă",
-      "about": "Despre",
-      "courses": "Cursuri",
-      "contribute": "Contribuie"
+        "home": "Acasă",
+        "about": "Despre",
+        "courses": "Cursuri",
+        "contribute": "Contribuie"
     },
     "courses": {
-      "title": "Cursuri",
-      "description": "Răsfoiește cursurile și materialele de studiu",
-      "search": "Caută cursuri...",
-      "all": "Toate cursurile",
-      "empty": "Nu există cursuri disponibile.",
-      "noResults": "Nu s-au găsit cursuri pentru această căutare.",
-      "year": "Anul",
-      "semester": "Semestrul",
-      "optionals": "Cursuri opționale",
-      "other": "Alte cursuri",
-      "recommendedRepositories": "Repository-uri GitHub recomandate",
-      "license": "Licență"
+        "title": "Cursuri",
+        "description": "Răsfoiește cursurile și materialele de studiu",
+        "search": "Caută cursuri...",
+        "all": "Toate cursurile",
+        "empty": "Nu există cursuri disponibile.",
+        "noResults": "Nu s-au găsit cursuri pentru această căutare.",
+        "year": "Anul",
+        "semester": "Semestrul",
+        "optionals": "Cursuri opționale",
+        "other": "Alte cursuri",
+        "recommendedRepositories": "Repository-uri GitHub recomandate",
+        "license": "Licență"
     },
     "home": {
-        "description_title":"Ce este Fmi-lib?",
-        "description_paragraph":"FMI-lib este platforma ta centralizată pentru tot ce ține de facultate. Aici găsești resurse complete, ghiduri de studiu și materiale esențiale structurate clar, astfel încât să îți optimizezi învățatul și să treci cu bine peste orice sesiune. ",
-        "courses":"Cursuri",
-        "more":"Vezi tot",
-        "courses_eyebrow":"BIBLIOTECA DE CURSURI",
-        "courses_title":"Alege cursul. Urmează-ți curiozitatea.",
-        "courses_description":"Explorează materiile pe care le studiezi, apoi intră pe pagina unui curs pentru materiale, repository-uri și lecții.",
-        "course_count":"de cursuri de explorat",
-        "course_cta":"Explorează cursul",
-        "all_courses":"Vezi toate cursurile",
-        "challenge_eyebrow":"O MICĂ PROVOCARE",
-        "challenge_title":"Înveți mai bine când gândești singur.",
-        "challenge_description":"Încearcă un răspuns, verifică-ți raționamentul și vezi cum o idee simplă poate face o problemă mare mai ușor de înțeles.",
-        "challenge_label":"Provocare rapidă",
-        "challenge_prompt":"O listă sortată are 64 de elemente. De câte ori o poți înjumătăți până rămâne unul singur?",
-        "challenge_reveal":"Vezi explicația",
-        "challenge_answer":"Șase împărțiri: 64 → 32 → 16 → 8 → 4 → 2 → 1. De aceea, căutarea binară găsește un element în doar câțiva pași, chiar și într-o listă sortată mare.",
-        "lessons_eyebrow":"IDEI EXPLICATE PAS CU PAS",
-        "lessons_title":"De la întrebare la momentul aha.",
-        "lessons_description":"Explicațiile clare și exemplele practice fac conceptele dificile mai ușor de urmărit, pas cu pas.",
-        "read_lesson":"Citește lecția",
-        "no_lessons":"Urmează și lecții noi. Între timp, explorează materialele cursurilor.",
-        "challenge_course_link":"Explorează algoritmii",
-        "community_eyebrow":"FACEM BIBLIOTECA MAI BUNĂ ÎMPREUNĂ",
-        "community_title":"Ideea ta de azi poate ajuta pe altcineva mâine.",
-        "community_description":"Distribuie o resursă utilă, scrie o lecție originală sau clarifică informațiile unui curs pentru următorul student.",
-        "contribute_eyebrow":"AJUTĂ-I PE CEILALȚI SĂ ÎNVEȚE",
-        "contribute_panel_title":"O resursă utilă nu ar trebui să se piardă într-un chat.",
-        "contribute_cta":"Distribuie o resursă"
+        "description_title": "Ce este Fmi-lib?",
+        "description_paragraph": "FMI-lib este platforma ta centralizată pentru tot ce ține de facultate. Aici găsești resurse complete, ghiduri de studiu și materiale esențiale structurate clar, astfel încât să îți optimizezi învățatul și să treci cu bine peste orice sesiune. ",
+        "courses": "Cursuri",
+        "more": "Vezi tot",
+        "courses_title": "Materiale de calitate, făcute să fie folosite.",
+        "courses_description": "Fiecare curs reunește sursele originale, atribuirea și lecțiile scrise pentru studenți, ca să ajungi de la un subiect la o explicație clară fără să cauți prin conversații și foldere.",
+        "stat_courses": "cursuri, fiecare cu link către sursele originale",
+        "stat_lessons": "lecții pas cu pas, scrise pentru studenți",
+        "stat_languages": "limbi, engleză și română",
+        "course_cta": "Explorează cursul",
+        "all_courses": "Vezi toate cursurile",
+        "topics_title": "Orice studiezi, găsești aici.",
+        "topics_description": "De la programare la fizică, fiecare materie din curriculum își are locul într-o singură bibliotecă, așa că nu mai ai nevoie să cauți în altă parte.",
+        "topics_more": "și toate celelalte materii din anii tăi la FMI",
+        "game_title": "Introducem idei pe care le simți, nu doar le citești.",
+        "game_description": "Unele idei nu se luminează până nu le miști tu însuți. Împarte o listă, cerne numerele prime, conectează o poartă și privește înțelegerea sosind, pas cu pas.",
+        "game_1_title": "Înjumătățește căutarea",
+        "game_1_body": "Fiecare comparație elimină jumătate din ce a rămas. 64 de elemente cer doar șase pași.",
+        "game_2_title": "Cernem numerele prime",
+        "game_2_body": "Taie multiplii, un număr pe rând, până rămân doar numerele prime.",
+        "game_3_title": "Construim cu porți logice",
+        "game_3_body": "AND, OR și XOR ajung ca să construiești un sumator. Schimbă intrările și privește cum urmează ieșirea.",
+        "game_card_title": "Învață prin practică",
+        "agent_title": "Cunoaște Doxys, asistentul tău personal de învățare.",
+        "agent_point_1_title": "Citește pașii tăi",
+        "agent_point_1_body": "Urmărește cum parcurgi fiecare lecție.",
+        "agent_point_2_title": "Adaptează ritmul",
+        "agent_point_2_body": "Pași mai mici la ideile grele, mai puțini la cele cunoscute.",
+        "agent_point_3_title": "Rămâne ancorat",
+        "agent_point_3_body": "Fiecare indiciu duce înapoi la materialul de curs.",
+        "account_title": "Începe acum. Autentifică-te.",
+        "account_description": "Autentifică-te sau creează un cont pentru a începe. Explorează resursele existente, apoi ajută la dezvoltarea bibliotecii pentru studenții care vin după tine.",
+        "account_cta": "Autentificare sau cont nou",
+        "account_personal_title": "Pentru studiul tău",
+        "account_personal_description": "Găsește resurse pentru cursuri și lecții clare, bine structurate, atunci când ai nevoie.",
+        "account_community_title": "Pentru următorul student",
+        "account_community_description": "Distribuie o resursă sau o lecție utilă. Secțiunea de mai jos îți arată cum poți contribui.",
+        "lessons_title": "De la întrebare la momentul aha.",
+        "lessons_description": "Explicațiile clare și exemplele practice fac conceptele dificile mai ușor de urmărit, pas cu pas.",
+        "read_lesson": "Citește lecția",
+        "no_lessons": "Urmează și lecții noi. Între timp, explorează materialele cursurilor.",
+        "community_title": "Ideea ta de azi poate ajuta pe altcineva mâine.",
+        "community_description": "Distribuie o resursă utilă, scrie o lecție originală sau clarifică informațiile unui curs pentru următorul student.",
+        "contribute_panel_title": "O resursă utilă nu ar trebui să se piardă într-un chat.",
+        "contribute_cta": "Distribuie o resursă"
     },
-    "hero":{
-        "main_text":"Toate resursele de care ai nevoie, într-un singur loc",
-        "secondary_text":"FMI-lib este platforma ta centralizată pentru tot ce ține de facultate. De la repository-uri de pe GitHub până la lecții personalizate, acesta este locul în care le vei găsi.",
-        "cta_courses":"Descoperă cursurile",
-        "cta_contribute":"Contribuie",
-        "scroll_prompt":"Derulează pentru a descoperi"
+    "hero": {
+        "main_text": "Toate resursele de care ai nevoie, într-un singur loc",
+        "secondary_text": "FMI-lib este platforma ta centralizată pentru tot ce ține de facultate. De la repository-uri de pe GitHub până la lecții personalizate, acesta este locul în care le vei găsi.",
+        "cta_courses": "Descoperă cursurile",
+        "cta_contribute": "Contribuie",
+        "scroll_prompt": "Derulează pentru a descoperi"
     },
     "about": {
-      "title": "Despre FMI-lib",
-      "description": "FMI-lib este o bibliotecă bilingvă de resurse pentru studenții Facultății de Matematică și Informatică.",
-      "mission_title": "Resurse de studiu, mai ușor de găsit",
-      "mission_description": "Ne dorim să adunăm materialele pentru cursuri și lecțiile create de studenți într-un singur loc, ușor de explorat, ca să petreci mai puțin timp căutând și mai mult timp învățând.",
-      "materials_title": "O bibliotecă în continuă creștere",
-      "materials_description": "Explorează materiale organizate pe cursuri, repository-uri recomandate și lecții create pentru site. Paginile cursurilor păstrează legătura cu sursele originale și oferă informații despre atribuirea materialelor.",
-      "principles_title": "Creat pentru studenți",
-      "principles": [
-        "Resursele sunt organizate pe cursuri și sunt disponibile în română și engleză.",
-        "Materialele rămân conectate la sursele originale, cu respectarea licențelor și a atribuirii.",
-        "Biblioteca crește prin contribuții verificate din comunitatea studenților."
-      ],
-      "learn_more": "Află mai multe despre FMI-lib",
-      "courses_link": "Explorează cursurile"
+        "title": "Despre FMI-lib",
+        "description": "FMI-lib este o bibliotecă bilingvă de resurse pentru studenții Facultății de Matematică și Informatică.",
+        "mission_title": "Resurse de studiu, mai ușor de găsit",
+        "mission_description": "Ne dorim să adunăm materialele pentru cursuri și lecțiile create de studenți într-un singur loc, ușor de explorat, ca să petreci mai puțin timp căutând și mai mult timp învățând.",
+        "materials_title": "O bibliotecă în continuă creștere",
+        "materials_description": "Explorează materiale organizate pe cursuri, repository-uri recomandate și lecții create pentru site. Paginile cursurilor păstrează legătura cu sursele originale și oferă informații despre atribuirea materialelor.",
+        "principles_title": "Creat pentru studenți",
+        "principles": [
+            "Resursele sunt organizate pe cursuri și sunt disponibile în română și engleză.",
+            "Materialele rămân conectate la sursele originale, cu respectarea licențelor și a atribuirii.",
+            "Biblioteca crește prin contribuții verificate din comunitatea studenților."
+        ],
+        "learn_more": "Află mai multe despre FMI-lib",
+        "courses_link": "Explorează cursurile"
     },
     "contribute": {
-      "title": "Ajută la dezvoltarea FMI-lib",
-      "description": "Resursele utile pentru cursuri sunt mai ușor de găsit atunci când studenții le împărtășesc. Poți contribui sugerând materiale, scriind o lecție sau îmbunătățind informațiile existente.",
-      "ways_title": "Cum poți contribui",
-      "ways": [
-        {
-          "title": "Distribuie materiale pentru cursuri",
-          "description": "Sugerează un repository public sau o resursă utilă pentru studenții unui anumit curs."
-        },
-        {
-          "title": "Scrie o lecție",
-          "description": "Creează o explicație sau un ghid original și clar, care îi ajută pe studenți să înțeleagă un subiect."
-        },
-        {
-          "title": "Îmbunătățește biblioteca",
-          "description": "Semnalează linkuri care nu mai funcționează, atribuiri lipsă sau informații despre cursuri care pot fi clarificate."
-        }
-      ],
-      "how_title": "Cum funcționează",
-      "steps": [
-        "Alege un curs și identifică o resursă sau o îmbunătățire utilă și pentru alți studenți.",
-        "Trimite sursa și atribuirea necesară sau pregătește o lecție originală în română ori engleză.",
-        "Propune modificarea prin repository-ul proiectului, pentru a putea fi verificată înainte de publicare."
-      ],
-      "guidelines_title": "Câteva recomandări importante",
-      "guidelines": "Distribuie doar resurse pe care ai permisiunea să le partajezi. Pune link către repository-urile originale în loc să le copiezi fișierele, respectă licențele și atribuirea și asigură-te că lecțiile sunt create de tine. Contribuțiile sunt verificate înainte de publicare.",
-      "courses_link": "Vezi cursurile",
-      "repository_link": "Contribuie pe GitHub",
-      "preview_title": "Ai ceva util de împărtășit?",
-      "preview_description": "Ajută-i pe ceilalți studenți sugerând materiale, scriind o lecție sau îmbunătățind informațiile despre cursuri.",
-      "preview_link": "Cum poți contribui"
+        "title": "Ajută la dezvoltarea FMI-lib",
+        "description": "Resursele utile pentru cursuri sunt mai ușor de găsit atunci când studenții le împărtășesc. Poți contribui sugerând materiale, scriind o lecție sau îmbunătățind informațiile existente.",
+        "ways_title": "Cum poți contribui",
+        "ways": [
+            {
+                "title": "Distribuie materiale pentru cursuri",
+                "description": "Arată-le colegilor o resursă publică utilă. Menționează cursul pentru care este relevantă și trimite către sursa originală."
+            },
+            {
+                "title": "Scrie o lecție",
+                "description": "Transformă un subiect dificil într-o explicație originală și concentrată, cu exemple ușor de urmărit, în română sau engleză."
+            },
+            {
+                "title": "Îmbunătățește biblioteca",
+                "description": "Semnalează linkuri nefuncționale, atribuiri lipsă sau informații incorecte, pentru ca următorul student să găsească materiale de încredere."
+            }
+        ],
+        "how_title": "Cum funcționează",
+        "steps": [
+            "Alege un curs și identifică o resursă sau o îmbunătățire utilă și pentru alți studenți.",
+            "Trimite sursa și atribuirea necesară sau pregătește o lecție originală în română ori engleză.",
+            "Propune modificarea prin repository-ul proiectului, pentru a putea fi verificată înainte de publicare."
+        ],
+        "guidelines_title": "Câteva recomandări importante",
+        "guidelines": "Distribuie doar resurse pe care ai permisiunea să le partajezi. Pune link către repository-urile originale în loc să le copiezi fișierele, respectă licențele și atribuirea și asigură-te că lecțiile sunt create de tine. Contribuțiile sunt verificate înainte de publicare.",
+        "courses_link": "Vezi cursurile",
+        "repository_link": "Contribuie pe GitHub",
+        "preview_title": "Ai ceva util de împărtășit?",
+        "preview_description": "Ajută-i pe ceilalți studenți sugerând materiale, scriind o lecție sau îmbunătățind informațiile despre cursuri.",
+        "preview_link": "Cum poți contribui"
+    },
+    "login": {
+        "title": "Autentifică-te în FMI-lib",
+        "email_label": "Email",
+        "email_placeholder": "you@student.unibuc.ro",
+        "password_label": "Parolă",
+        "password_placeholder": "Introdu parola",
+        "submit": "Autentifică-te",
+        "forgot_password": "Ai uitat parola?",
+        "no_account": "Nu ai cont?",
+        "sign_up": "Înregistrează-te",
+        "signup_title": "Creează-ți contul",
+        "name_label": "Nume",
+        "name_placeholder": "Numele tău",
+        "signup_submit": "Creează cont",
+        "have_account": "Ai deja un cont?",
+        "sign_in": "Autentifică-te",
+        "mock_notice": "Doar autentificare de test. Nu s-a verificat niciun cont, deci nimic nu a fost salvat."
     }
-  }
+}
