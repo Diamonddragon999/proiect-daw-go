@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project scope checklist | FMI-lib</title>
+  <style>
+    @font-face {
+      font-family: "Mona Sans";
+      src: url("web/src/fonts/MonaSansVF.woff2") format("woff2");
+      font-weight: 200 900;
+      font-display: swap;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f5f7fb;
+      color: #17233a;
+      font-family: "Mona Sans", system-ui, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: #075fb9; }
+    a:focus-visible { outline: 3px solid #68aaff; outline-offset: 3px; }
+    .wrap { max-width: 1080px; margin: auto; padding: 32px 24px 72px; }
+    .hero {
+      padding: clamp(24px, 5vw, 48px);
+      border-radius: 28px;
+      background: #123d72;
+      color: white;
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #b7d8ff;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.12; }
+    .intro { max-width: 720px; margin: 14px 0 28px; color: #d7e8fb; }
+    .hero a { color: white; }
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: baseline;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .progress-labels strong { font-size: 1.3rem; }
+    progress {
+      display: block;
+      width: 100%;
+      height: 12px;
+      border: 0;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #456b98;
+      accent-color: #8bd1ff;
+    }
+    progress::-webkit-progress-bar { background: #456b98; }
+    progress::-webkit-progress-value { background: #8bd1ff; border-radius: 999px; }
+    progress::-moz-progress-bar { background: #8bd1ff; border-radius: 999px; }
+    .note { margin: 12px 0 0; color: #d7e8fb; font-size: .875rem; }
+    .summary { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0 32px; }
+    .pill {
+      padding: 7px 13px;
+      border: 1px solid #dce5f0;
+      border-radius: 999px;
+      background: white;
+      font-size: .875rem;
+      font-weight: 600;
+    }
+    h2 { margin: 0 0 16px; font-size: 1.55rem; line-height: 1.25; }
+    h3 { margin: 0 0 18px; font-size: 1.1rem; }
+    section { margin-top: 40px; }
+    .card {
+      margin-top: 16px;
+      padding: 24px;
+      border: 1px solid #e0e7f0;
+      border-radius: 20px;
+      background: white;
+      box-shadow: 0 8px 24px #17233a08;
+    }
+    .tasks { list-style: none; padding: 0; margin: 0; }
+    .tasks li { display: flex; gap: 14px; padding: 15px 0; }
+    .tasks li + li { border-top: 1px solid #edf1f6; }
+    .tasks li:first-child { padding-top: 0; }
+    .tasks li:last-child { padding-bottom: 0; }
+    .marker {
+      display: grid;
+      flex: 0 0 24px;
+      height: 24px;
+      place-items: center;
+      margin-top: 2px;
+      border: 2px solid #aebdd0;
+      border-radius: 50%;
+      color: white;
+      font-size: .8rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .done .marker { border-color: #16835d; background: #16835d; }
+    .tasks strong { color: #17233a; }
+    .tasks p { margin: 3px 0 0; color: #526179; font-size: .94rem; }
+    code { overflow-wrap: anywhere; font-size: .9em; }
+    .order { margin: 0; padding-left: 1.4em; color: #526179; }
+    .order li + li { margin-top: 10px; }
+    @media (max-width: 600px) {
+      .wrap { padding: 16px 16px 48px; }
+      .hero { border-radius: 20px; }
+      .card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow">FMI-lib / Project status</p>
+      <h1>Project scope checklist</h1>
+      <p class="intro">A snapshot of what is in place and what remains, based on the <a href="TODO.md">project checklist</a> and the <a href="docs/Cerin%C8%9Be%20Proiect%20Dezvoltarea%20Aplica%C8%9Biilor%20Web%20%C3%AEn%20Golang.pdf">project requirements</a>.</p>
+      <div class="progress-labels">
+        <span>Checklist progress</span>
+        <strong>30%</strong>
+      </div>
+      <progress value="9" max="30" aria-label="Checklist progress: 9 of 30 items completed">30%</progress>
+      <p class="note">9 of 30 checklist items completed. Each item counts equally; this is not an estimate of effort. Snapshot updated 5 December 2026.</p>
+    </header>
+
+    <div class="summary" aria-label="Status summary">
+      <span class="pill">9 completed</span>
+      <span class="pill">21 remaining</span>
+      <span class="pill">Source: TODO.md</span>
+    </div>
+
+    <section aria-labelledby="done-heading">
+      <h2 id="done-heading">What is already in place</h2>
+      <div class="card">
+        <ul class="tasks done">
+          <li><span class="marker" aria-hidden="true">&#10003;</span><div><strong>Go/Gin backend</strong><p>Routes and handlers are in <a href="backend/application/App.go"><code>App.go</code></a>; database operations and models are in <a href="backend/database/DatabaseManager.go"><code>DatabaseManager.go</code></a>.</p></div></li>
+          <li><span class="marker" aria-hidden="true">&#10003;</span><div><strong>Relational database and migrations</strong><p>SQLite is accessed through <code>database/sql</code>; <code>golang-migrate</code> applies embedded <a href="backend/database/migrations/">migrations</a> at startup.</p></div></li>
+          <li><span class="marker" aria-hidden="true">&#10003;</span><div><strong>Health endpoint and read-only course API</strong><p>Health and course list/detail routes are registered. Course listing validates queries and supports title search, title/newest ordering, and pagination.</p></div></li>
+          <li><span class="marker" aria-hidden="true">&#10003;</span><div><strong>Course catalogue seed data</strong><p>The initial migration inserts 59 course records.</p></div></li>
+          <li><span class="marker" aria-hidden="true">&#10003;</span><div><strong>Guest-facing learning experience</strong><p>A bilingual landing page, local course catalogue/search, course pages, and published Markdown lessons from bundled files are available.</p></div></li>
+          <li><span class="marker" aria-hidden="true">&#10003;</span><div><strong>Course Markdown presentation</strong><p>Descriptions render as styled Markdown; the course hero title uses a smaller semibold style.</p></div></li>
+          <li><span class="marker" aria-hidden="true">&#10003;</span><div><strong>Lesson editor API</strong><p>Lessons can be listed, created and updated in SQLite through the API and studio editor. Public lesson pages still use bundled files.</p></div></li>
+          <li><span class="marker" aria-hidden="true">&#10003;</span><div><strong>Basic client-side learning state</strong><p>Reading progress uses browser local storage. Unsaved editor changes remain in the current editor session, not a persisted user account.</p></div></li>
+          <li><span class="marker" aria-hidden="true">&#10003;</span><div><strong>Build and deployment checks</strong><p>CI runs Go vet, tests and build, plus the frontend build; deployment is gated on CI. A database test covers the seeded README lesson.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="remaining-heading">
+      <h2 id="remaining-heading">Requirements and remaining work</h2>
+      <div class="card">
+        <h3>1. Users, authentication, and access control</h3>
+        <ul class="tasks">
+          <li><span class="marker" aria-hidden="true"></span><div><strong>Implement account storage and registration/sign-in.</strong><p>The login/sign-up screen and Google/Microsoft options are UI-only; there is no user model or authentication endpoint.</p></div></li>
+          <li><span class="marker" aria-hidden="true"></span><div><strong>Add secure authentication.</strong><p>Implement JWT or encrypted sessions, password hashing, session validation middleware, and logout/expiry behavior.</p></div></li>
+          <li><span class="marker" aria-hidden="true"></span><div><strong>Add roles and RBAC.</strong><p>Define Guest, Member, and Administrator permissions and enforce them in middleware and protected routes.</p></div></li>
+          <li><span class="marker" aria-hidden="true"></span><div><strong>Add profile management.</strong><p>Persist and edit name, email, description, and profile image; implement public/private visibility rules.</p></div></li>
+          <li><span class="marker" aria-hidden="true"></span><div><strong>Add user relationships.</strong><p>Implement following and/or join requests and enforce private-profile access rules.</p></div></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>2. Search, filtering, sorting, and pagination</h3>
+        <ul class="tasks">
+          <li><span class="marker" aria-hidden="true"></span><div><strong>Connect the catalogue page to <code>GET /api/courses</code>.</strong><p>The current page filters a bundled static catalogue in the browser.</p></div></li>
+          <li><span class="marker" aria-hidden="true"></span><div><strong>Add domain-appropriate filters and sort options.</strong><p>The API supports title matching and title/newest ordering. Add applicable category/year/semester filters and modification-date ordering; popularity, votes, price, or rating need a defined product model.</p></div></li>
+          <li><span class="marker" aria-hidden="true"></span><div><strong>Expose pagination in the frontend.</strong><p>The API accepts <code>page</code> and <code>per_page</code>, but the course UI does not request or display paged results.</p></div></li>
+          <li><span class="marker" aria-hidden="true"></span><div><strong>Handle loading, empty, and API error states.</strong><p>The shared <code>useFetch</code> helper converts failed requests to <code>null</code> without exposing the error.</p></div></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>3. Landing page, validation, and test data</h3>
+        <ul class="tasks">
+          <li><span class="marker" aria-hidden="true"></span><div><strong>Make landing-page “latest” or “popular” content data-driven.</strong><p>The landing page currently presents static catalogue information and promotional sections.</p></div></li>
+          <li><span class="marker" aria-hidden="true"></span><div><strong>Complete write-payload validation on both client and server.</strong><p>Lesson create/update endpoints have server-side validation; verify client-side validation and add validation for future resources.</p></div></li>
+          <li><span class="marker" aria-hidden="true"></span><div><strong>Expand coherent seed data with the domain model.</strong><p>Course rows and one README lesson are seeded, but users, roles, profiles, artifacts, and relationships are not persisted or seeded.</p></div></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>4. Backend API and project readiness</h3>
+        <ul class="tasks">
+          <li><span class="marker" aria-hidden="true"></span><div><strong>Complete the core resource API.</strong><p>Course reads and lesson list/create/read/update exist; define remaining operations, including lesson deletion and artifacts if applicable, with ownership and administrator checks.</p></div></li>
+          <li><span class="marker" aria-hidden="true"></span><div><strong>Complete standardized API errors.</strong><p>Return consistent responses for not-found, internal, authentication, and authorization failures; some handlers currently use a panic helper.</p></div></li>
+          <li><span class="marker" aria-hidden="true"></span><div><strong>Expand automated tests.</strong><p>Add focused tests for validation, pagination, CRUD, authentication, and authorization beyond the seeded README database test.</p></div></li>
+          <li><span class="marker" aria-hidden="true"></span><div><strong>Keep API documentation current.</strong><p>Update <a href="backend/api_doc.md"><code>backend/api_doc.md</code></a> to match implemented routes, payloads, and status codes.</p></div></li>
+          <li><span class="marker" aria-hidden="true"></span><div><strong>Connect public lessons to persisted content.</strong><p>The editor saves to the backend, but public course and lesson pages still load their lesson list and content from bundled MDX files.</p></div></li>
+          <li><span class="marker" aria-hidden="true"></span><div><strong>Connect course repositories.</strong><p>The repositories tab currently shows a placeholder rather than configured external materials.</p></div></li>
+          <li><span class="marker" aria-hidden="true"></span><div><strong>Complete course description localization.</strong><p>The API selects a <code>README.md</code> lesson without language filtering. Define and implement language selection and fallback; missing descriptions and request errors now have distinct frontend states.</p></div></li>
+          <li><span class="marker" aria-hidden="true"></span><div><strong>Use a consistent database location.</strong><p>The default <code>DATA_DIR</code> depends on the backend's working directory. Document and enforce a consistent configuration without overwriting existing data.</p></div></li>
+          <li><span class="marker" aria-hidden="true"></span><div><strong>Replace prototype dashboard/social data.</strong><p>Connect these screens and the editor to authenticated user data once the account and content APIs exist.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="order-heading">
+      <h2 id="order-heading">Suggested implementation order</h2>
+      <div class="card">
+        <ol class="order">
+          <li>Agree on the persisted resource model and ownership rules; add migrations and expanded seed data.</li>
+          <li>Implement registration/sign-in, password hashing, token/session middleware, and role-based access tests.</li>
+          <li>Add profile and content CRUD endpoints with validation, consistent errors, and ownership/admin authorization.</li>
+          <li>Wire catalogue search, filters, sorting, and pagination to the API; add data-driven landing sections.</li>
+          <li>Connect the editor, dashboard, and social/profile screens to persisted user data.</li>
+          <li>Fill the test gaps and update the API documentation as each feature lands.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

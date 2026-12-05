@@ -31,6 +31,7 @@ export interface Lesson {
   language: Language;
   title: string;
   description: string;
+  category?: string;
   order: number;
   body: string;
 }
@@ -127,6 +128,7 @@ function parseLesson(filePath: string, source: string): Lesson | null {
     language: rawLanguage,
     title: fields.title,
     description: fields.description,
+    category: fields.category || undefined,
     order,
     body: source.slice(frontmatter[0].length).trim(),
   };

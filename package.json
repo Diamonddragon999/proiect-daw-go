@@ -4,6 +4,7 @@
   "description": "Test commit",
   "main": "index.js",
   "scripts": {
+    "erd:pdf": "node generate-erd-pdf.mjs",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {

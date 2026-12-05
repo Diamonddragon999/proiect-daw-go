@@ -14,10 +14,14 @@ Each file must start with frontmatter:
 ---
 title: Lesson title
 description: Short summary shown in the lesson list
+category: Optional group name shown in the course's category sidebar
 order: 1
 published: true
 ---
 ```
+
+Lessons without a `category` are grouped under "General". Lessons in the same
+category share a group, and each language file sets its own category label.
 
 Set `published` to `false` to keep a lesson out of the public catalog. A lesson is
 only listed when its file exists for the requested language.

@@ -123,6 +123,9 @@
     },
     "login": {
         "title": "Autentifică-te în FMI-lib",
+        "welcome_back": "Bine ai revenit",
+        "auth_description": "Ne bucurăm că ai revenit. Autentifică-te și continuă de unde ai rămas.",
+        "or_email": "SAU CONTINUĂ CU EMAIL",
         "email_label": "Email",
         "email_placeholder": "you@student.unibuc.ro",
         "password_label": "Parolă",

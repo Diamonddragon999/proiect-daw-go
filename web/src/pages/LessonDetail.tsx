@@ -2,6 +2,7 @@ import { ArrowLeft } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import { useEffect, useRef } from "react";
 import { Link, useParams } from "react-router-dom";
+import CourseMessage, { courseMessageActionClass } from "@/components/CourseMessage";
 import { courses, lessons } from "@/data/courseCatalog";
 import { readLessonProgress, saveLessonProgress } from "@/data/lessonProgress";
 import { isLanguage } from "@/i18n";
@@ -73,9 +74,17 @@ export default function LessonDetail() {
   if (!course || !lesson) {
     return (
       <main className="min-h-screen bg-background px-6 pb-12 pt-32">
-        <p className="mx-auto max-w-4xl text-(--text-600)">
-          {lang === "ro" ? "Lecția nu a fost găsită." : "Lesson not found."}
-        </p>
+        <div className="mx-auto max-w-4xl">
+          <CourseMessage
+            title={lang === "ro" ? "Lecția nu a fost găsită" : "Lesson not found"}
+            description={lang === "ro" ? "Este posibil ca lecția să nu fie disponibilă în această limbă sau adresa să fie greșită." : "This lesson may not be available in this language, or the address may be incorrect."}
+            action={
+              <Link className={courseMessageActionClass} to={course ? `/${lang}/courses/${course.slug}` : `/${lang}/courses`}>
+                {course ? (lang === "ro" ? "Înapoi la curs" : "Back to course") : (lang === "ro" ? "Toate cursurile" : "All courses")}
+              </Link>
+            }
+          />
+        </div>
       </main>
     );
   }

@@ -1,0 +1,23 @@
+erDiagram
+    courses {
+        INTEGER id PK
+        TEXT slug
+        TEXT title
+        TEXT description
+        DATETIME created_at
+        DATETIME updated_at
+    }
+    lesson {
+        INTEGER id PK
+        INTEGER course_id FK
+        TEXT title
+        TEXT slug
+        TEXT description
+        TEXT content
+        INTEGER duration_minutes
+        INTEGER order_index
+        BOOLEAN is_published
+        DATETIME created_at
+        DATETIME updated_at
+    }
+    courses ||--o{ lesson : "course_id"

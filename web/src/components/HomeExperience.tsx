@@ -74,10 +74,10 @@ export default function HomeExperience({
 
             <section className="px-6 pt-4 pb-16 sm:pb-24">
                 <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
-                    <div className="order-2 flex items-center justify-center lg:order-2">
+                    <div className="order-2 flex items-center justify-center lg:order-1">
                         <LearningAgentLogo className="h-auto w-full max-w-[20rem] sm:max-w-[28rem]" />
                     </div>
-                    <div className="order-1 max-w-xl lg:order-1">
+                    <div className="order-1 max-w-xl lg:order-2">
                         <h2 className="text-4xl leading-[1.05] font-normal tracking-tight text-(--text-900) text-balance sm:text-5xl">
                             {text.home.agent_title}
                         </h2>

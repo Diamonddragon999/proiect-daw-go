@@ -108,11 +108,76 @@ body {
   font-family: var(--font-mona-sans), sans-serif;
 }
 
+.course-learning-nav {
+  border: 1px solid var(--border);
+  background: var(--fmi-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.course-learning-nav-item {
+  color: var(--text-800);
+}
+
+.course-learning-nav-back {
+  background: var(--navbar-gray);
+}
+
+.course-learning-nav-item:hover {
+  background: var(--navbar-gray-highlight);
+  color: var(--text-900);
+}
+
+.course-learning-nav-item.is-active {
+  background: var(--navbar-gray-highlight);
+  box-shadow: var(--shadow-sm);
+  color: var(--text-900);
+}
+
+.course-learning-nav-item:focus-visible {
+  outline: 2px solid var(--fmi-blue);
+  outline-offset: 2px;
+}
+
+.course-primary-button {
+  background: var(--fmi-blue);
+}
+
+.course-primary-button:hover {
+  opacity: .9;
+}
+
+.course-hero-meta {
+  color: #dbeafe;
+}
+
+.course-hero-button {
+  background: #fff;
+  color: var(--fmi-blue);
+}
+
+.course-hero-button:hover {
+  background: #dbeafe;
+}
+
+.course-outline {
+  background: #172554;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .doxys-logo-animated .doxys-logo-rings {
     transform-box: view-box;
     transform-origin: center;
-    animation: doxys-orbit 10s ease-in-out infinite alternate;
+    animation: doxys-orbit 4.5s ease-in-out infinite alternate;
+  }
+
+  .doxys-logo-animated .doxys-logo-rings path {
+    transform-box: view-box;
+    transform-origin: 60px 44px;
+    animation: doxys-ring-wave 2.8s ease-in-out infinite alternate;
+  }
+
+  .doxys-logo-animated .doxys-logo-rings path:nth-child(even) {
+    animation-delay: -1.4s;
   }
 }
 
@@ -124,6 +189,15 @@ body {
   to {
     opacity: 1;
     transform: rotate(3deg) scale(1.025);
+  }
+}
+
+@keyframes doxys-ring-wave {
+  from {
+    transform: rotate(-.45deg) scale(.98);
+  }
+  to {
+    transform: rotate(.45deg) scale(1.02);
   }
 }
 
@@ -153,4 +227,13 @@ body {
     border-color: var(--border);
     border-width: 1px;
   }
+}
+
+.editor-scrollbar-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.editor-scrollbar-hidden::-webkit-scrollbar {
+  display: none;
 }
