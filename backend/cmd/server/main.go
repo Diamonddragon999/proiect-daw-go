@@ -1,20 +1,20 @@
 package main
 
 import (
-	"log"
 	"os"
 
-	"backend/application"
-	"backend/database"
+	App "backend/application"
 )
 
 func main() {
-	db, err := database.Open(env("DATA_DIR", "data"))
+	app, err := App.Get_app_instance(env("DATA_DIR", "data"), env("WEB_DIR", "../web/dist"))
 	if err != nil {
-		log.Fatal(err)
+		panic(err)
 	}
-	r := application.NewRouter(db, env("WEB_DIR", "../web/dist"))
-	log.Fatal(r.Run(":" + env("PORT", "8080")))
+	defer app.Close()
+	if err := app.Run(":" + env("PORT", "8080")); err != nil {
+		panic(err)
+	}
 }
 
 func env(key, fallback string) string {
