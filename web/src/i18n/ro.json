@@ -121,6 +121,11 @@
         "preview_description": "Ajută-i pe ceilalți studenți sugerând materiale, scriind o lecție sau îmbunătățind informațiile despre cursuri.",
         "preview_link": "Cum poți contribui"
     },
+    "notFound": {
+        "title": "Pagina nu a fost găsită",
+        "description": "Pagina pe care o cauți nu există.",
+        "home": "Mergi la pagina principală"
+    },
     "login": {
         "title": "Autentifică-te în FMI-lib",
         "welcome_back": "Bine ai revenit",

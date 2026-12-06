@@ -121,6 +121,11 @@
         "preview_description": "Help fellow students by suggesting materials, writing a lesson, or improving course information.",
         "preview_link": "How to contribute"
     },
+    "notFound": {
+        "title": "Page not found",
+        "description": "The page you’re looking for doesn’t exist.",
+        "home": "Go to homepage"
+    },
     "login": {
         "title": "Sign in to FMI-lib",
         "welcome_back": "Welcome back",

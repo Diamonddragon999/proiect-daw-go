@@ -13,6 +13,7 @@ import Social from "@/pages/Social";
 import CreatorDashboard from "@/pages/Dashboard";
 import StudioLayout from "@/components/StudioLayout";
 import { dictionaries, isLanguage } from "@/i18n";
+import NotFound from "@/pages/NotFound";
 
 function LanguageLayout({ withNavbar = true }: { withNavbar?: boolean }) {
   const { lang } = useParams();
@@ -75,6 +76,7 @@ export default function App() {
         path="/:lang/contribute/lesson-editor"
         element={<LegacyLessonEditorRedirect />}
       />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }
