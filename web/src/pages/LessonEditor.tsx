@@ -87,6 +87,7 @@ const copy = {
     creating: "Creating…",
     discard: "This lesson has unsaved changes. Close it anyway?",
     noLessons: "No lessons for this course yet.",
+    yourLessons: "Your lessons",
     loading: "Loading…",
     duplicate: "A lesson with this title already exists for this course and language.",
     courseMissing: "The selected course does not exist.",
@@ -99,6 +100,12 @@ const copy = {
     contentPlaceholder: "Start writing...",
     previewTitle: "Lesson title",
     searchCourses: "Search courses",
+    searchLessons: "Search lessons...",
+    allLessons: "All my lessons",
+    partialLoad: "Some lessons could not be loaded. Check your connection and try again.",
+    noLessonMatch: "No lessons match your search.",
+    emptyAllLessons: "No lessons are available yet.",
+    courseOverview: "Course overview",
   },
   ro: {
     explorer: "Lecții",
@@ -152,6 +159,7 @@ const copy = {
     creating: "Se creează…",
     discard: "Această lecție are modificări nesalvate. O închizi oricum?",
     noLessons: "Nu există încă lecții pentru acest curs.",
+    yourLessons: "Lecțiile tale",
     loading: "Se încarcă…",
     duplicate: "Există deja o lecție cu acest titlu pentru acest curs și această limbă.",
     courseMissing: "Cursul selectat nu există.",
@@ -164,6 +172,12 @@ const copy = {
     contentPlaceholder: "Începe să scrii...",
     previewTitle: "Titlul lecției",
     searchCourses: "Caută cursuri",
+    searchLessons: "Caută lecții...",
+    allLessons: "Toate lecțiile mele",
+    partialLoad: "Unele lecții nu au putut fi încărcate. Verifică conexiunea și încearcă din nou.",
+    noLessonMatch: "Nicio lecție nu corespunde căutării.",
+    emptyAllLessons: "Nu există încă lecții disponibile.",
+    courseOverview: "Prezentarea cursului",
   },
 } as const;
 
@@ -203,8 +217,18 @@ export default function LessonEditor() {
   const [browseOpen, setBrowseOpen] = useState(false);
   const [browseCourse, setBrowseCourse] = useState(courses[0]?.slug ?? "");
   const [newLessonOpen, setNewLessonOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches,
+  );
 
   const active = activeSlug ? documents[activeSlug] : undefined;
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 767px)");
+    const updateViewport = () => setIsMobile(mediaQuery.matches);
+    mediaQuery.addEventListener("change", updateViewport);
+    return () => mediaQuery.removeEventListener("change", updateViewport);
+  }, []);
 
   const openLesson = (lesson: ApiLesson) => {
     setDocuments((prev) =>
@@ -273,7 +297,7 @@ export default function LessonEditor() {
   };
 
   return (
-    <div className="h-screen overflow-hidden bg-background px-3 py-5 sm:px-4 sm:py-6">
+    <div className="h-[calc(100dvh-7rem)] overflow-hidden bg-background px-2 py-2 sm:px-4 sm:py-4 md:h-screen md:px-3 md:py-5">
       <div className="grid h-full gap-3 md:grid-cols-[280px_minmax(420px,1fr)]">
         <aside className="hidden min-h-0 flex-col md:flex">
           <div className="mb-4 flex h-16 shrink-0 items-center justify-between px-1">
@@ -336,11 +360,19 @@ export default function LessonEditor() {
           </nav>
         </aside>
 
-        <section className="flex min-h-0 flex-col overflow-hidden rounded-3xl border border-(--border) bg-(--fmi-accent) p-4 shadow-sm sm:p-6">
+        <section className="flex min-h-0 flex-col overflow-hidden rounded-none border-0 bg-transparent p-0 shadow-none md:rounded-3xl md:border md:border-(--border) md:bg-(--fmi-accent) md:p-4 md:shadow-sm lg:p-6">
           {!active ? (
-            <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
+            <div className="hidden flex-1 flex-col items-center justify-center gap-3 text-center md:flex">
               <h2 className="text-xl font-semibold text-(--text-900)">{t.noOpen}</h2>
               <p className="max-w-sm text-sm text-(--text-600)">{t.noOpenHint}</p>
+              <button
+                type="button"
+                onClick={() => setBrowseOpen(true)}
+                className="mt-2 inline-flex items-center gap-2 rounded-4xl border border-(--border) px-5 py-2.5 text-sm font-medium text-(--text-800) transition-colors hover:bg-(--navbar-gray)"
+              >
+                <FolderOpen aria-hidden="true" className="size-4" />
+                {t.browse}
+              </button>
               <button
                 type="button"
                 onClick={() => setNewLessonOpen(true)}
@@ -442,6 +474,16 @@ export default function LessonEditor() {
               )}
             </>
           )}
+          {isMobile && (
+            <div className={`${active ? "hidden" : "flex"} min-h-0 flex-1 flex-col`}>
+              <MobileLessonsExplorer
+                language={language}
+                documents={documents}
+                onOpenLesson={openLesson}
+                onNewLesson={() => setNewLessonOpen(true)}
+              />
+            </div>
+          )}
         </section>
       </div>
 
@@ -450,7 +492,13 @@ export default function LessonEditor() {
           language={language}
           course={browseCourse}
           onCourseChange={setBrowseCourse}
-          onClose={() => setBrowseOpen(false)}
+          onClose={() => {
+            setBrowseOpen(false);
+          }}
+          onNewLesson={() => {
+            setBrowseOpen(false);
+            setNewLessonOpen(true);
+          }}
           onOpenLesson={(lesson) => {
             openLesson(lesson);
             setBrowseOpen(false);
@@ -480,6 +528,164 @@ function IconButton({ label, icon: Icon, onClick }: { label: string; icon: Lucid
     >
       <Icon aria-hidden="true" className="size-5" strokeWidth={1.8} />
     </button>
+  );
+}
+
+function MobileLessonsExplorer({
+  language,
+  documents,
+  onOpenLesson,
+  onNewLesson,
+}: {
+  language: Language;
+  documents: Record<string, OpenDocument>;
+  onOpenLesson: (lesson: ApiLesson) => void;
+  onNewLesson: () => void;
+}) {
+  const t = copy[language];
+  const [lessons, setLessons] = useState<ApiLesson[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [search, setSearch] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    setError(null);
+    Promise.all(
+      courses.map(async (course) => {
+        try {
+          return {
+            courseSlug: course.slug,
+            items: await listLessons(course.slug),
+          };
+        } catch (loadError) {
+          return { courseSlug: course.slug, error: loadError };
+        }
+      }),
+    )
+      .then((results) => {
+        if (cancelled) return;
+        const failures = results.filter((result) => "error" in result);
+        for (const failure of failures) {
+          console.error(`Failed to load lessons for course "${failure.courseSlug}"`, failure.error);
+        }
+        setError(failures.length > 0 ? t.partialLoad : null);
+        setLessons(
+          results.flatMap((result) =>
+            "items" in result ? result.items ?? [] : [],
+          ),
+        );
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [language, t.partialLoad]);
+
+  const query = search.trim().toLocaleLowerCase();
+  const visibleLessons = lessons.filter((lesson) => {
+    const course = courses.find((item) => item.slug === lesson.course_slug);
+    return [
+      lesson.title,
+      lesson.description,
+      lesson.category,
+      course?.title[language] ?? "",
+    ].some((value) => value.toLocaleLowerCase().includes(query));
+  });
+  return (
+    <div className="flex min-h-0 flex-1 flex-col">
+      <header className="pb-12 pt-4">
+        <div className="flex justify-end gap-2">
+          <button
+            aria-expanded={searchOpen}
+            aria-label={t.searchLessons}
+            className="grid size-12 place-items-center rounded-2xl bg-(--fmi-accent) text-(--text-700) shadow-sm transition-colors hover:bg-(--navbar-gray)"
+            onClick={() => {
+              if (searchOpen) {
+                setSearch("");
+                setSearchOpen(false);
+              } else {
+                setSearchOpen(true);
+              }
+            }}
+            type="button"
+          >
+            <Search aria-hidden="true" className="size-5" />
+          </button>
+          <button
+            aria-label={t.newLesson}
+            className="grid size-12 place-items-center rounded-2xl border border-(--fmi-blue) bg-(--fmi-blue) text-white shadow-sm transition-colors hover:brightness-110"
+            onClick={onNewLesson}
+            type="button"
+          >
+            <Plus aria-hidden="true" className="size-5" />
+          </button>
+        </div>
+        <h2 className="mt-8 text-center text-5xl font-semibold tracking-tight text-(--text-900)">{t.yourLessons}</h2>
+      </header>
+      {searchOpen && (
+        <label className="mb-3 flex items-center gap-3 rounded-2xl border border-(--border) bg-background px-4 py-3 text-(--text-600)">
+          <Search aria-hidden="true" className="size-4 shrink-0" />
+          <input
+            aria-label={t.searchLessons}
+            autoFocus
+            className="min-w-0 flex-1 bg-transparent text-sm text-(--text-900) outline-none placeholder:text-(--text-500)"
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder={t.searchLessons}
+            type="search"
+            value={search}
+          />
+        </label>
+      )}
+      <div aria-live="polite" className="min-h-0 flex-1 overflow-y-auto pb-2">
+        {error && <p className="rounded-xl bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-300" role="alert">{error}</p>}
+        {loading && <p className="py-4 text-center text-sm text-(--text-600)" role="status">{t.loading}</p>}
+        {!loading && lessons.length === 0 && !error && (
+          <div className="flex min-h-64 flex-1 items-center justify-center px-6 text-center">
+            <p className="max-w-sm text-2xl font-semibold tracking-tight text-(--text-700)">{t.emptyAllLessons}</p>
+          </div>
+        )}
+        {!loading && lessons.length > 0 && visibleLessons.length === 0 && (
+          <p className="py-10 text-center text-lg font-medium text-(--text-600)">{t.noLessonMatch}</p>
+        )}
+        <ul className="grid auto-rows-min grid-cols-2 content-start gap-3">
+          {visibleLessons.map((lesson) => {
+            const isCourseOverview = lesson.title === "README.md";
+            return (
+              <li key={`${lesson.course_slug}/${lesson.slug}`}>
+                <button
+                    className="group flex h-full min-h-36 w-full flex-col items-start justify-between gap-4 rounded-2xl bg-(--fmi-accent) p-4 text-left shadow-md transition-[background-color,box-shadow] hover:bg-white hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--fmi-light-blue) dark:hover:bg-(--fmi-accent)"
+                    onClick={() => onOpenLesson(lesson)}
+                    type="button"
+                  >
+                    <span className="min-w-0 w-full">
+                      <span className="flex items-start justify-between gap-2">
+                        <span className="min-w-0 flex-1 line-clamp-2 text-base font-semibold leading-snug text-(--text-900) group-hover:text-(--fmi-blue)">
+                          {isCourseOverview ? t.courseOverview : lesson.title}
+                        </span>
+                        <span className="shrink-0 rounded-lg bg-(--navbar-gray) px-2 py-1 text-[10px] font-semibold uppercase text-(--text-600)">
+                          {lesson.language}
+                        </span>
+                      </span>
+                      {documents[lesson.slug] && isDirty(documents[lesson.slug]) && (
+                        <span aria-label={t.unsaved} className="mt-1 block size-2 rounded-full bg-amber-400" />
+                      )}
+                      {(lesson.description || isCourseOverview) && (
+                        <span className="mt-2 block line-clamp-2 text-xs leading-snug text-(--text-600)">{lesson.description || t.courseOverview}</span>
+                      )}
+                    </span>
+                  </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
   );
 }
 
@@ -525,6 +731,7 @@ function ModalFrame({
   onClose,
   onSubmit,
   footer,
+  headerAction,
   sizeClass,
   children,
 }: {
@@ -533,12 +740,13 @@ function ModalFrame({
   onClose: () => void;
   onSubmit?: () => void;
   footer?: ReactNode;
+  headerAction?: ReactNode;
   sizeClass: string;
   children: ReactNode;
 }) {
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-[3px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-0 backdrop-blur-[3px] md:p-4"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -551,18 +759,21 @@ function ModalFrame({
           event.preventDefault();
           onSubmit?.();
         }}
-        className={`flex flex-col overflow-hidden rounded-[2rem] bg-(--fmi-accent) text-(--text-900) shadow-2xl ${sizeClass}`}
+        className={`flex flex-col overflow-hidden rounded-none bg-(--fmi-accent) text-(--text-900) shadow-2xl md:rounded-[2rem] ${sizeClass}`}
       >
-        <header className="flex items-center justify-between gap-4 px-7 py-5">
-          <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label={closeLabel}
-            className="rounded-full p-1.5 text-(--text-600) transition-colors hover:bg-(--navbar-gray-highlight) hover:text-(--text-900)"
-          >
-            <X aria-hidden="true" className="size-4" />
-          </button>
+        <header className="flex items-center justify-between gap-4 px-4 py-3 md:px-7 md:py-5">
+          <h2 className="text-xl font-semibold tracking-tight md:text-2xl">{title}</h2>
+          <div className="flex items-center gap-2">
+            {headerAction}
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={closeLabel}
+              className="rounded-full p-2 text-(--text-600) transition-colors hover:bg-(--navbar-gray-highlight) hover:text-(--text-900)"
+            >
+              <X aria-hidden="true" className="size-4" />
+            </button>
+          </div>
         </header>
         <div className="flex min-h-0 flex-1 flex-col">{children}</div>
         {footer && <footer className="px-7 py-4">{footer}</footer>}
@@ -576,12 +787,14 @@ function BrowseLessonsModal({
   course,
   onCourseChange,
   onClose,
+  onNewLesson,
   onOpenLesson,
 }: {
   language: Language;
   course: string;
   onCourseChange: (slug: string) => void;
   onClose: () => void;
+  onNewLesson: () => void;
   onOpenLesson: (lesson: ApiLesson) => void;
 }) {
   const t = copy[language];
@@ -665,10 +878,20 @@ function BrowseLessonsModal({
       title={t.browse}
       closeLabel={t.close}
       onClose={onClose}
-      sizeClass="h-[46rem] max-h-[86vh] w-[76rem] max-w-[92vw]"
+      headerAction={
+        <button
+          type="button"
+          onClick={onNewLesson}
+          className="inline-flex items-center gap-2 rounded-full bg-(--fmi-blue) px-3 py-2 text-sm font-medium text-white transition-colors hover:brightness-110"
+        >
+          <Plus aria-hidden="true" className="size-4" />
+          <span className="hidden sm:inline">{t.newLesson}</span>
+        </button>
+      }
+      sizeClass="h-dvh max-h-dvh w-full max-w-full md:h-[46rem] md:max-h-[86vh] md:w-[76rem] md:max-w-[92vw]"
     >
-      <div className="flex min-h-0 flex-1">
-        <aside className="flex w-80 shrink-0 flex-col gap-4 border-r border-(--border) bg-(--fmi-accent) p-5">
+      <div className="flex min-h-0 flex-1 flex-col md:flex-row">
+        <aside className="flex max-h-[36vh] w-full shrink-0 flex-col gap-3 border-b border-(--border) bg-(--fmi-accent) p-4 md:max-h-none md:w-80 md:gap-4 md:border-b-0 md:border-r md:p-5">
           <label className="flex items-center gap-2 rounded-2xl bg-(--navbar-gray) px-3 py-2 text-sm text-(--text-600) shadow-sm">
             <Search aria-hidden="true" className="size-4 shrink-0" />
             <input
@@ -707,12 +930,12 @@ function BrowseLessonsModal({
           </div>
         </aside>
 
-        <section className="flex min-w-0 flex-1 flex-col">
-          <div className="border-b-[0.5px] border-(--border) px-9 py-6">
+        <section className="flex min-h-0 min-w-0 flex-1 flex-col">
+          <div className="border-b-[0.5px] border-(--border) px-4 py-4 md:px-9 md:py-6">
             <p className="text-xs font-semibold uppercase tracking-wide text-(--text-600)">{t.course}</p>
             <h3 className="text-xl font-normal">{selected?.title[language]}</h3>
           </div>
-          <div className="editor-scrollbar-hidden min-h-0 flex-1 overflow-y-auto px-9 py-7 shadow-[inset_0_-8px_10px_-10px_rgba(15,23,42,0.28)]">
+          <div className="editor-scrollbar-hidden min-h-0 flex-1 overflow-y-auto px-4 py-4 md:px-9 md:py-7 shadow-[inset_0_-8px_10px_-10px_rgba(15,23,42,0.28)]">
             {loading && <p className="text-sm text-(--text-600)">{t.loading}</p>}
             {error && <p className="text-sm text-red-600">{error}</p>}
             {!loading && !error && lessons.length === 0 && !readme && (

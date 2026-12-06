@@ -10,6 +10,7 @@ import CourseDetail from "@/pages/CourseDetail";
 import LessonDetail from "@/pages/LessonDetail";
 import LessonEditor from "@/pages/LessonEditor";
 import Social from "@/pages/Social";
+import StudioCourses from "@/pages/StudioCourses";
 import CreatorDashboard from "@/pages/Dashboard";
 import StudioLayout from "@/components/StudioLayout";
 import { dictionaries, isLanguage } from "@/i18n";
@@ -69,6 +70,7 @@ export default function App() {
         <Route index element={<CreatorDashboard />} />
         <Route path="editor" element={<LessonEditor />} />
         <Route path="social" element={<Social />} />
+        <Route path="courses" element={<StudioCourses />} />
       </Route>
       <Route path="/:lang/dashboard" element={<LegacyDashboardRedirect />} />
       <Route path="/:lang/dashboard/lesson-editor" element={<LegacyLessonEditorRedirect />} />
