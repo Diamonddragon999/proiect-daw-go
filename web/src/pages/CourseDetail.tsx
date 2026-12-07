@@ -7,7 +7,7 @@ import { MarkdownFormater } from "@/components/MarkdownFormater";
 import { courses, lessons, type Course, type Lesson } from "@/data/courseCatalog";
 import { getCourseDescription } from "@/data/courseApi";
 import { readLessonProgress } from "@/data/lessonProgress";
-import { isLanguage, type Language } from "@/i18n";
+import { dictionaries, isLanguage, type Language } from "@/i18n";
 
 type CourseTab = "main" | "repositories" | "lessons";
 
@@ -38,7 +38,7 @@ export default function CourseDetail() {
       );
     }
     if (tab === "repositories") {
-      return <div>nothing here yet</div>;
+      return <div>{dictionaries[lang].courseDetail.repositories_empty}</div>;
     }
     return (
       <div className="flex flex-col gap-2">
@@ -78,19 +78,20 @@ function LearningSpacesNavigation({
   language: Language;
   onTabChange: (tab: CourseTab) => void;
 }) {
+  const text = dictionaries[language].courseDetail;
   const items = [
     {
-      label: language === "ro" ? "Pagina principală" : "Main page",
+      label: text.main_page,
       tab: "main" as const,
       icon: <House aria-hidden="true" className="size-4" />,
     },
     {
-      label: language === "ro" ? "Repository-uri" : "Repositories",
+      label: text.repositories,
       tab: "repositories" as const,
       icon: <FolderGit2 aria-hidden="true" className="size-4" />,
     },
     {
-      label: language === "ro" ? "Lecții" : "Lessons",
+      label: text.lessons,
       tab: "lessons" as const,
       icon: <BookOpen aria-hidden="true" className="size-4" />,
     },
@@ -103,10 +104,10 @@ function LearningSpacesNavigation({
         to={`/${language}/courses`}
       >
         <ArrowLeft aria-hidden="true" className="size-4" />
-        {language === "ro" ? "Toate cursurile" : "All courses"}
+        {text.all_courses}
       </Link>
       <nav
-        aria-label={language === "ro" ? "Navigare curs" : "Course navigation"}
+        aria-label={text.course_navigation}
         className="flex min-w-max shrink-0 items-center gap-1 rounded-4xl bg-(--navbar-gray) p-1"
         role="tablist"
       >
@@ -131,12 +132,10 @@ function LearningSpacesNavigation({
   );
 }
 
-const DEFAULT_LESSON_CATEGORY = "General";
-
-function groupLessonsByCategory(courseLessons: Lesson[]) {
+function groupLessonsByCategory(courseLessons: Lesson[], defaultCategory: string) {
   const groups = new Map<string, Lesson[]>();
   for (const lesson of courseLessons) {
-    const name = lesson.category ?? DEFAULT_LESSON_CATEGORY;
+    const name = lesson.category ?? defaultCategory;
     groups.set(name, [...(groups.get(name) ?? []), lesson]);
   }
   return [...groups].map(([name, groupLessons]) => ({ name, lessons: groupLessons }));
@@ -164,7 +163,8 @@ function CourseLessonsWorkspace({
   language: Language;
   lessons: Lesson[];
 }) {
-  const groups = groupLessonsByCategory(courseLessons);
+  const text = dictionaries[language].courseDetail;
+  const groups = groupLessonsByCategory(courseLessons, text.default_category);
   const [selectedCategory, setSelectedCategory] = useState<string | undefined>(
     groups[0]?.name,
   );
@@ -173,13 +173,11 @@ function CourseLessonsWorkspace({
   if (!activeGroup) {
     return (
       <CourseMessage
-        title={language === "ro" ? "Nu există lecții încă" : "No lessons yet"}
-        description={language === "ro"
-          ? "Nu există lecții publicate pentru acest curs în limba română. Ajută-ne să adăugăm prima lecție."
-          : "There are no published lessons for this course in English yet. Help us add the first one."}
+        title={text.no_lessons_title}
+        description={text.no_lessons_description}
         action={
           <Link className={courseMessageActionClass} to={`/${language}/contribute`}>
-            {language === "ro" ? "Află cum poți contribui" : "Learn how to contribute"}
+            {text.contribute_link}
           </Link>
         }
       />
@@ -187,9 +185,9 @@ function CourseLessonsWorkspace({
   }
 
   const statusLabels = {
-    completed: language === "ro" ? "Finalizată" : "Completed",
-    "in-progress": language === "ro" ? "În lucru" : "In progress",
-    "not-started": language === "ro" ? "Nepornită" : "Not started",
+    completed: text.status_completed,
+    "in-progress": text.status_in_progress,
+    "not-started": text.status_not_started,
   };
 
   return (
@@ -199,12 +197,12 @@ function CourseLessonsWorkspace({
         <div className="relative z-10">
           <p className="truncate text-sm font-medium text-white/75">{course.title[language]}</p>
           <h2 className="mt-1 text-2xl font-bold tracking-tight">
-            {language === "ro" ? "Categorii" : "Categories"}
+            {text.categories}
             <span className="ml-2 text-base font-medium text-white/60">({groups.length})</span>
           </h2>
         </div>
         <nav
-          aria-label={language === "ro" ? "Categorii de lecții" : "Lesson categories"}
+          aria-label={text.lesson_categories}
           className="relative z-10 flex flex-col gap-2"
         >
           {groups.map((group) => {
@@ -240,9 +238,7 @@ function CourseLessonsWorkspace({
           <div className="min-w-0">
             <h3 className="truncate text-2xl font-bold tracking-tight">{activeGroup.name}</h3>
             <p className="mt-1 text-sm text-(--text-600)">
-              {language === "ro"
-                ? `${activeGroup.lessons.length} lecții`
-                : `${activeGroup.lessons.length} lessons`}
+              {activeGroup.lessons.length} {text.lessons_unit}
             </p>
           </div>
         </div>
@@ -294,6 +290,7 @@ type DescriptionState =
   | { status: "error" };
 
 function CourseDescription({ courseSlug, language }: { courseSlug: string; language: Language }) {
+  const text = dictionaries[language].courseDetail;
   const [state, setState] = useState<DescriptionState>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
 
@@ -315,20 +312,20 @@ function CourseDescription({ courseSlug, language }: { courseSlug: string; langu
   }, [courseSlug, attempt]);
 
   if (state.status === "loading") {
-    return <p role="status" className="px-2 py-4 text-(--text-600)">{language === "ro" ? "Se încarcă descrierea cursului…" : "Loading course description…"}</p>;
+    return <p role="status" className="px-2 py-4 text-(--text-600)">{text.description_loading}</p>;
   }
   if (state.status === "error") {
     return (
       <CourseMessage
         error
-        title={language === "ro" ? "Descrierea cursului nu a putut fi încărcată" : "Couldn't load the course description"}
-        description={language === "ro" ? "Verifică conexiunea și încearcă din nou." : "Check your connection and try again."}
+        title={text.description_error_title}
+        description={text.description_error_body}
         action={
           <button className={courseMessageActionClass} type="button" onClick={() => {
             setState({ status: "loading" });
             setAttempt((value) => value + 1);
           }}>
-            {language === "ro" ? "Încearcă din nou" : "Try again"}
+            {text.retry}
           </button>
         }
       />
@@ -337,11 +334,11 @@ function CourseDescription({ courseSlug, language }: { courseSlug: string; langu
   if (!state.description) {
     return (
       <CourseMessage
-        title={language === "ro" ? "Acest curs nu are încă o descriere" : "This course doesn't have a description yet"}
-        description={language === "ro" ? "Ajută-ne să scriem o prezentare pentru acest curs." : "Help us write an overview for this course."}
+        title={text.description_empty_title}
+        description={text.description_empty_body}
         action={
           <Link className={courseMessageActionClass} to={`/${language}/contribute`}>
-            {language === "ro" ? "Află cum poți contribui" : "Learn how to contribute"}
+            {text.contribute_link}
           </Link>
         }
       />
@@ -351,13 +348,14 @@ function CourseDescription({ courseSlug, language }: { courseSlug: string; langu
 }
 
 function CourseNotFound({ language }: { language: Language }) {
+  const text = dictionaries[language].courseDetail;
   return (
     <main className="min-h-screen bg-background px-6 py-32">
       <div className="mx-auto max-w-4xl">
         <CourseMessage
-          title={language === "ro" ? "Cursul nu a fost găsit" : "Course not found"}
-          description={language === "ro" ? "Verifică adresa sau explorează lista de cursuri." : "Check the address or explore the course list."}
-          action={<Link className={courseMessageActionClass} to={`/${language}/courses`}>{language === "ro" ? "Toate cursurile" : "All courses"}</Link>}
+          title={text.not_found_title}
+          description={text.not_found_body}
+          action={<Link className={courseMessageActionClass} to={`/${language}/courses`}>{text.all_courses}</Link>}
         />
       </div>
     </main>
@@ -375,6 +373,7 @@ function CourseHero({
   language: Language;
   lessonCount: number;
 }) {
+  const text = dictionaries[language].courseDetail;
   const term = [course.academicYear, course.semester].filter(Boolean).join(" · ");
 
   return (
@@ -392,7 +391,7 @@ function CourseHero({
                 to={firstLessonHref}
               >
                 <CirclePlay aria-hidden="true" className="size-4" />
-                {language === "ro" ? "Începe să înveți" : "Start learning"}
+                {text.start_learning}
               </Link>
             )}
           </div>
@@ -415,13 +414,14 @@ function CourseStats({
   language: Language;
   lessonCount: number;
 }) {
+  const text = dictionaries[language].courseDetail;
   const stats = [
     {
-      label: language === "ro" ? "Lecții" : "Lessons",
+      label: text.lessons,
       value: String(lessonCount),
     },
     {
-      label: language === "ro" ? "Repository-uri" : "Repositories",
+      label: text.repositories,
       value: String(course.sources.length),
     },
   ];

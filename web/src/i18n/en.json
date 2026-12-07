@@ -3,7 +3,12 @@
         "home": "Home",
         "about": "About",
         "courses": "Courses",
-        "contribute": "Contribute"
+        "contribute": "Contribute",
+        "toggle_theme": "Toggle theme",
+        "change_language": "Change language",
+        "account": "Account",
+        "open_menu": "Open menu",
+        "close_menu": "Close menu"
     },
     "courses": {
         "title": "Courses",
@@ -62,14 +67,47 @@
         "community_title": "Your next insight could help someone else.",
         "community_description": "Share a resource that helped you, write an original lesson, or improve course details for the next student.",
         "contribute_panel_title": "A useful resource should never stay lost in a chat.",
-        "contribute_cta": "Share a resource"
+        "contribute_cta": "Share a resource",
+        "topics_previous": "Previous topics",
+        "topics_next": "Next topics",
+        "topics": {
+            "oop": {
+                "name": "Object-oriented programming",
+                "tagline": "Classes, inheritance, design"
+            },
+            "algorithms": {
+                "name": "Algorithms",
+                "tagline": "Structures, search, complexity"
+            },
+            "calculus": {
+                "name": "Calculus",
+                "tagline": "Limits, derivatives, integrals"
+            },
+            "algebra": {
+                "name": "Algebra",
+                "tagline": "Matrices, groups, vector spaces"
+            },
+            "probabilities": {
+                "name": "Probabilities",
+                "tagline": "Chance, distributions, statistics"
+            },
+            "physics": {
+                "name": "Physics",
+                "tagline": "Mechanics, waves, the quantum"
+            },
+            "low_level": {
+                "name": "Low-level programming",
+                "tagline": "Memory, bits, the machine"
+            }
+        }
     },
     "hero": {
         "main_text": "Your study essentials, all in one place",
         "secondary_text": "FMI-lib is your centralized platform for everything related to university. From GitHub repositories to personalized lessons, this is the place where you will find them.",
         "cta_courses": "Explore courses",
         "cta_contribute": "Contribute materials",
-        "scroll_prompt": "Scroll to discover"
+        "scroll_prompt": "Scroll to discover",
+        "image_alt": "FMI Platform Preview"
     },
     "about": {
         "title": "About FMI-lib",
@@ -117,7 +155,9 @@
         "repository_link": "Contribute on GitHub",
         "preview_title": "Have something useful to share?",
         "preview_description": "Help fellow students by suggesting materials, writing a lesson, or improving course information.",
-        "preview_link": "How to contribute"
+        "preview_link": "How to contribute",
+        "open_editor": "Open lesson editor",
+        "creator_dashboard": "Creator dashboard"
     },
     "notFound": {
         "title": "Page not found",
@@ -144,5 +184,279 @@
         "have_account": "Already have an account?",
         "sign_in": "Sign in",
         "mock_notice": "Mock sign-in only. No account was checked, so nothing was saved."
+    },
+    "social": {
+        "eyebrow": "LEARN TOGETHER",
+        "title": "Your study community",
+        "subtitle": "Find classmates, follow their progress, and see what they are learning.",
+        "demo": "Preview with sample data",
+        "demoDetail": "Actions are for demonstration only and reset when you reload the page.",
+        "search": "Search people or courses...",
+        "discover": "Discover",
+        "following": "Following",
+        "requests": "Requests",
+        "suggestions": "Suggested for you",
+        "noResults": "No people match your search.",
+        "noFollowing": "You aren't following anyone yet. Discover classmates to get started.",
+        "clearSearch": "Clear search",
+        "follow": "Follow",
+        "followingAction": "Following",
+        "lessons": "lessons",
+        "followers": "followers",
+        "feed": "From the community",
+        "latest": "Recent activity",
+        "requestsTitle": "Follow requests",
+        "requestsHint": "Accepted people can see your complete private profile.",
+        "accept": "Accept",
+        "decline": "Decline",
+        "emptyRequests": "You're all caught up.",
+        "explore": "Find course materials",
+        "activity": "completed a lesson",
+        "shared": "published a new lesson",
+        "firstTime": "2 hours ago",
+        "secondTime": "5 hours ago",
+        "firstLesson": "Normalisation and dependencies",
+        "secondLesson": "A visual guide to merge sort",
+        "results": "people",
+        "person": "person",
+        "community_title": "Your community",
+        "friends": "Friends",
+        "friends_count": "friends",
+        "add_friend": "Add friend",
+        "study_group": "Study group",
+        "group_name": "Advanced algorithms",
+        "view_group": "View group",
+        "activity_title": "Activity",
+        "activity_image_alt": "Illustration of a study desk at sunset",
+        "first_tags": [
+            "algorithms",
+            "study session"
+        ],
+        "second_tags": [
+            "new lesson",
+            "learning"
+        ],
+        "sections_label": "Community sections",
+        "request_wants": "Wants to follow your profile",
+        "learning_now": "3 classmates learning now",
+        "people": {
+            "mira": {
+                "course": "Fundamental algorithms",
+                "bio": "Building intuition, one problem at a time."
+            },
+            "alex": {
+                "course": "Databases",
+                "bio": "Databases, systems, and too many study notes."
+            },
+            "david": {
+                "course": "Artificial intelligence",
+                "bio": "Learning in public and sharing useful examples."
+            },
+            "ana": {
+                "course": "Computer graphics",
+                "bio": "Visual explanations for complicated ideas."
+            }
+        }
+    },
+    "studio": {
+        "dashboard": "Dashboard",
+        "courses": "Courses",
+        "lessons": "Lessons",
+        "social": "Social",
+        "navigation": "Studio navigation",
+        "account_settings": "Account settings",
+        "account": "Account",
+        "account_menu": "Account menu",
+        "light_mode": "Light mode",
+        "dark_mode": "Dark mode",
+        "language_to_ro": "Change language to Romanian",
+        "language_to_en": "Change language to English",
+        "exit": "Exit studio",
+        "close_settings": "Close account settings"
+    },
+    "courseDetail": {
+        "main_page": "Main page",
+        "repositories": "Repositories",
+        "lessons": "Lessons",
+        "all_courses": "All courses",
+        "course_navigation": "Course navigation",
+        "no_lessons_title": "No lessons yet",
+        "no_lessons_description": "There are no published lessons for this course in English yet. Help us add the first one.",
+        "contribute_link": "Learn how to contribute",
+        "status_completed": "Completed",
+        "status_in_progress": "In progress",
+        "status_not_started": "Not started",
+        "categories": "Categories",
+        "lesson_categories": "Lesson categories",
+        "description_loading": "Loading course description…",
+        "description_error_title": "Couldn't load the course description",
+        "description_error_body": "Check your connection and try again.",
+        "retry": "Try again",
+        "description_empty_title": "This course doesn't have a description yet",
+        "description_empty_body": "Help us write an overview for this course.",
+        "not_found_title": "Course not found",
+        "not_found_body": "Check the address or explore the course list.",
+        "start_learning": "Start learning",
+        "lessons_unit": "lessons",
+        "repositories_empty": "nothing here yet",
+        "default_category": "General"
+    },
+    "dashboard": {
+        "search_label": "Search lessons",
+        "search_placeholder": "Search lessons...",
+        "lessons": "Lessons",
+        "courses": "Courses",
+        "study_time": "Study time",
+        "today": "Today",
+        "weekly": "Weekly",
+        "monthly": "Monthly",
+        "yearly": "Yearly",
+        "your_stats": "Your stats",
+        "stat_type": "Stat type",
+        "stats_period": "Stats period",
+        "chart_label": "{type} by {period}",
+        "period_names": {
+            "today": "today",
+            "weekly": "weekly",
+            "monthly": "monthly",
+            "yearly": "yearly"
+        },
+        "axis": {
+            "today": [
+                "08",
+                "10",
+                "12",
+                "14",
+                "16",
+                "18"
+            ],
+            "weekly": [
+                "M",
+                "T",
+                "W",
+                "T",
+                "F",
+                "S",
+                "S"
+            ],
+            "monthly": [
+                "W1",
+                "W2",
+                "W3",
+                "W4"
+            ],
+            "yearly": [
+                "Ja",
+                "Fe",
+                "Ma",
+                "Ap",
+                "Ma",
+                "Ju",
+                "Jl",
+                "Au",
+                "Se",
+                "Oc",
+                "No",
+                "De"
+            ]
+        },
+        "friends": "Friends",
+        "view_community": "View community",
+        "lessons_unit": "lessons",
+        "your_courses": "Your courses",
+        "view_all_courses": "View all courses",
+        "progress": "progress",
+        "resume_lessons": "Resume lessons",
+        "no_lessons": "No lessons are available yet.",
+        "previous_lesson": "Previous lesson",
+        "next_lesson": "Next lesson",
+        "choose_lesson": "Choose a lesson",
+        "show_lesson": "Show lesson",
+        "reading_progress": "Reading progress",
+        "lesson_reading_progress": "Lesson reading progress",
+        "welcome": "Welcome, Stefan!",
+        "quick_actions": "Quick actions",
+        "browse_courses": "Browse courses",
+        "browse_courses_description": "Explore the course library",
+        "create_lesson": "Create a lesson",
+        "create_lesson_description": "Start a new lesson draft"
+    },
+    "lessonDetail": {
+        "not_found_title": "Lesson not found",
+        "not_found_body": "This lesson may not be available in this language, or the address may be incorrect.",
+        "back_to_course": "Back to course",
+        "all_courses": "All courses"
+    },
+    "lessonEditor": {
+        "explorer": "Lessons",
+        "openLessons": "Open",
+        "browse": "Select a lesson",
+        "newLesson": "New lesson",
+        "noOpen": "No lesson open",
+        "noOpenHint": "Pick a lesson from the folder or create a new one.",
+        "edit": "Edit",
+        "preview": "Preview",
+        "save": "Save",
+        "saving": "Saving…",
+        "unsaved": "Unsaved changes",
+        "saved": "All changes saved",
+        "title": "Title",
+        "category": "Category",
+        "description": "Description",
+        "course": "Course",
+        "language": "Language",
+        "lessonType": "Lesson type",
+        "simpleLesson": "Simple lesson",
+        "simpleLessonHint": "A flexible, standard lesson.",
+        "materialDescriptionLesson": "Material description",
+        "materialDescriptionLessonHint": "Describe or introduce course material.",
+        "review": "Review your lesson",
+        "courseStageTitle": "Choose a course",
+        "basicsStageTitle": "Name and format",
+        "metadataStageTitle": "Add metadata",
+        "summaryStageTitle": "Ready to create",
+        "courseArtTitle": "Start with a course",
+        "courseArtHint": "Every lesson belongs somewhere in your learning library.",
+        "basicsArtTitle": "Give your lesson an identity",
+        "basicsArtHint": "Choose a clear title and the format that fits.",
+        "metadataArtTitle": "Add useful context",
+        "metadataArtHint": "Help learners understand what this lesson covers.",
+        "summaryArtTitle": "Everything in place",
+        "summaryArtHint": "Review the details before creating your lesson.",
+        "noCourseMatch": "No courses match your search.",
+        "summaryDescriptionEmpty": "No description added",
+        "autoTranslate": "Automatically translate the description",
+        "autoTranslateHint": "Translation is a visual preference for now.",
+        "enabled": "On",
+        "disabled": "Off",
+        "general": "General",
+        "classification": "Classification",
+        "details": "Details",
+        "cancel": "Cancel",
+        "back": "Back",
+        "next": "Continue",
+        "create": "Create lesson",
+        "creating": "Creating…",
+        "discard": "This lesson has unsaved changes. Close it anyway?",
+        "noLessons": "No lessons for this course yet.",
+        "yourLessons": "Your lessons",
+        "loading": "Loading…",
+        "duplicate": "A lesson with this title already exists for this course and language.",
+        "courseMissing": "The selected course does not exist.",
+        "genericError": "Something went wrong. Please try again.",
+        "titlePlaceholder": "e.g. Introduction to limits",
+        "descriptionPlaceholder": "Short summary shown on the course page",
+        "close": "Close",
+        "untitled": "Untitled lesson",
+        "contentLabel": "Lesson content",
+        "contentPlaceholder": "Start writing...",
+        "previewTitle": "Lesson title",
+        "searchCourses": "Search courses",
+        "searchLessons": "Search lessons...",
+        "allLessons": "All my lessons",
+        "partialLoad": "Some lessons could not be loaded. Check your connection and try again.",
+        "noLessonMatch": "No lessons match your search.",
+        "emptyAllLessons": "No lessons are available yet.",
+        "courseOverview": "Course overview"
     }
 }

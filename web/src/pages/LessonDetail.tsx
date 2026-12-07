@@ -5,7 +5,7 @@ import { Link, useParams } from "react-router-dom";
 import CourseMessage, { courseMessageActionClass } from "@/components/CourseMessage";
 import { courses, lessons } from "@/data/courseCatalog";
 import { readLessonProgress, saveLessonProgress } from "@/data/lessonProgress";
-import { isLanguage } from "@/i18n";
+import { dictionaries, isLanguage } from "@/i18n";
 
 export default function LessonDetail() {
   const { lang, courseId, lessonId } = useParams();
@@ -71,16 +71,18 @@ export default function LessonDetail() {
 
   if (!isLanguage(lang) || !courseId || !lessonId) return null;
 
+  const text = dictionaries[lang].lessonDetail;
+
   if (!course || !lesson) {
     return (
       <main className="min-h-screen bg-background px-6 pb-12 pt-32">
         <div className="mx-auto max-w-4xl">
           <CourseMessage
-            title={lang === "ro" ? "Lecția nu a fost găsită" : "Lesson not found"}
-            description={lang === "ro" ? "Este posibil ca lecția să nu fie disponibilă în această limbă sau adresa să fie greșită." : "This lesson may not be available in this language, or the address may be incorrect."}
+            title={text.not_found_title}
+            description={text.not_found_body}
             action={
               <Link className={courseMessageActionClass} to={course ? `/${lang}/courses/${course.slug}` : `/${lang}/courses`}>
-                {course ? (lang === "ro" ? "Înapoi la curs" : "Back to course") : (lang === "ro" ? "Toate cursurile" : "All courses")}
+                {course ? text.back_to_course : text.all_courses}
               </Link>
             }
           />
@@ -104,7 +106,7 @@ export default function LessonDetail() {
               aria-hidden="true"
               className="size-4 transition group-hover:-translate-x-0.5"
             />
-            {lang === "ro" ? "Înapoi la curs" : "Back to course"}
+            {text.back_to_course}
           </Link>
 
           <div className="flex flex-col gap-5 text-base leading-7 text-(--text-800) [&_h1]:mb-2 [&_h1]:mt-8 [&_h1]:text-3xl [&_h1]:font-bold [&_h1]:tracking-tight [&_h2]:mt-10 [&_h2]:border-b [&_h2]:border-(--border) [&_h2]:pb-2 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:tracking-tight [&_h3]:mt-7 [&_h3]:text-xl [&_h3]:font-bold [&_p]:leading-8 [&_a]:font-semibold [&_a]:text-sky-700 [&_a]:underline [&_a]:underline-offset-4 [&_strong]:font-bold [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-2 [&_ol]:flex [&_ol]:flex-col [&_ol]:gap-2 [&_li]:ml-6 [&_li]:list-disc [&_ol_li]:list-decimal [&_blockquote]:rounded-r-xl [&_blockquote]:border-l-4 [&_blockquote]:border-sky-500 [&_blockquote]:bg-sky-500/5 [&_blockquote]:px-5 [&_blockquote]:py-3 [&_blockquote]:text-(--text-600) [&_pre]:overflow-x-auto [&_pre]:rounded-2xl [&_pre]:border [&_pre]:border-white/10 [&_pre]:bg-slate-950 [&_pre]:p-5 [&_pre]:text-sm [&_pre]:leading-6 [&_pre]:text-slate-100 [&_code]:rounded-md [&_code]:bg-(--navbar-gray) [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-sm [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-inherit">

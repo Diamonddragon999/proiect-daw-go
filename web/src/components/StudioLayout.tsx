@@ -12,7 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { Link, Outlet, useLocation, useNavigate, useParams } from "react-router-dom";
-import { isLanguage } from "@/i18n";
+import { dictionaries, isLanguage } from "@/i18n";
 
 function SidebarTooltip({
   label,
@@ -77,25 +77,25 @@ export default function StudioLayout() {
   };
 
   if (!isLanguage(lang)) return null;
-  const ro = lang === "ro";
+  const text = dictionaries[lang].studio;
   const items = [
     {
-      name: ro ? "Panou" : "Dashboard",
+      name: text.dashboard,
       path: `/${lang}/studio`,
       icon: LayoutDashboard,
     },
     {
-      name: ro ? "Cursuri" : "Courses",
+      name: text.courses,
       path: `/${lang}/studio/courses`,
       icon: BookOpen,
     },
     {
-      name: ro ? "Lecții" : "Lessons",
+      name: text.lessons,
       path: `/${lang}/studio/editor`,
       icon: PenLine,
     },
     {
-      name: "Social",
+      name: text.social,
       path: `/${lang}/studio/social`,
       icon: UsersRound,
     },
@@ -104,7 +104,7 @@ export default function StudioLayout() {
   return (
     <main className="min-h-screen bg-background text-(--text-900)">
       <aside className="fixed inset-x-3 bottom-3 top-auto z-40 flex h-auto w-auto flex-row items-center justify-between bg-transparent px-0 py-0 md:bottom-4 md:left-4 md:right-auto md:top-4 md:w-[76px] md:flex-col md:items-center md:rounded-4xl md:bg-(--fmi-accent) md:px-3 md:py-4 md:shadow-sm">
-        <nav className="mr-2 flex flex-1 flex-row justify-between gap-0 rounded-4xl bg-(--fmi-accent) p-2 shadow-lg md:mr-0 md:flex-none md:flex-col md:gap-2 md:rounded-4xl md:bg-(--navbar-gray) md:p-1.5 md:shadow-none" aria-label={ro ? "Navigare studio" : "Studio navigation"}>
+        <nav className="mr-2 flex flex-1 flex-row justify-between gap-0 rounded-4xl bg-(--fmi-accent) p-2 shadow-lg md:mr-0 md:flex-none md:flex-col md:gap-2 md:rounded-4xl md:bg-(--navbar-gray) md:p-1.5 md:shadow-none" aria-label={text.navigation}>
           {items.map((item) => {
             const active =
               item.path === `/${lang}/studio`
@@ -129,8 +129,8 @@ export default function StudioLayout() {
           })}
         </nav>
 
-        <div role="group" aria-label={ro ? "Setări cont" : "Account settings"} className="relative ml-auto flex flex-row-reverse items-center md:ml-0 md:mt-auto md:flex-col-reverse md:rounded-4xl md:bg-(--navbar-gray) md:p-1.5">
-          <SidebarTooltip label={ro ? "Cont" : "Account"}>
+        <div role="group" aria-label={text.account_settings} className="relative ml-auto flex flex-row-reverse items-center md:ml-0 md:mt-auto md:flex-col-reverse md:rounded-4xl md:bg-(--navbar-gray) md:p-1.5">
+          <SidebarTooltip label={text.account}>
             <button
               type="button"
               onClick={() => setAccountOpen((open) => !open)}
@@ -139,7 +139,7 @@ export default function StudioLayout() {
                   ? "bg-(--navbar-gray-highlight) text-(--text-900)"
                   : "text-(--text-600) hover:bg-(--navbar-gray-highlight) hover:text-(--text-900)"
               }`}
-              aria-label={ro ? "Meniu cont" : "Account menu"}
+              aria-label={text.account_menu}
               aria-expanded={accountOpen}
               aria-controls="account-menu"
             >
@@ -156,7 +156,7 @@ export default function StudioLayout() {
             }`}
           >
             <div className="flex flex-col items-center gap-2 py-1 md:pb-2">
-              <SidebarTooltip label={isDark ? (ro ? "Mod luminos" : "Light mode") : (ro ? "Mod întunecat" : "Dark mode")}>
+              <SidebarTooltip label={isDark ? text.light_mode : text.dark_mode}>
                 <button
                   type="button"
                   onClick={() => {
@@ -164,7 +164,7 @@ export default function StudioLayout() {
                     setAccountOpen(false);
                   }}
                   tabIndex={accountOpen ? 0 : -1}
-                  aria-label={isDark ? (ro ? "Mod luminos" : "Light mode") : (ro ? "Mod întunecat" : "Dark mode")}
+                  aria-label={isDark ? text.light_mode : text.dark_mode}
                   aria-pressed={isDark}
                   className="group flex size-12 items-center justify-center rounded-3xl text-(--text-600) transition-colors hover:bg-(--navbar-gray-highlight) hover:text-(--text-900)"
                 >
@@ -178,7 +178,7 @@ export default function StudioLayout() {
                   </span>
                 </button>
               </SidebarTooltip>
-              <SidebarTooltip label={lang === "en" ? "Change language to Romanian" : "Change language to English"}>
+              <SidebarTooltip label={lang === "en" ? text.language_to_ro : text.language_to_en}>
                 <button
                   type="button"
                   onClick={() => {
@@ -186,7 +186,7 @@ export default function StudioLayout() {
                     setAccountOpen(false);
                   }}
                   tabIndex={accountOpen ? 0 : -1}
-                  aria-label={lang === "en" ? "Change language to Romanian" : "Change language to English"}
+                  aria-label={lang === "en" ? text.language_to_ro : text.language_to_en}
                   className="group flex size-12 items-center justify-center rounded-3xl text-(--text-600) text-sm transition-colors hover:bg-(--navbar-gray-highlight) hover:text-(--text-900)"
                 >
                   <span aria-hidden="true" className="relative flex size-7 items-center justify-center font-bold">
@@ -195,7 +195,7 @@ export default function StudioLayout() {
                   </span>
                 </button>
               </SidebarTooltip>
-              <SidebarTooltip label={ro ? "Setări cont" : "Account settings"}>
+              <SidebarTooltip label={text.account_settings}>
                 <button
                   type="button"
                   onClick={() => {
@@ -203,17 +203,17 @@ export default function StudioLayout() {
                     setAccountSettingsOpen(true);
                   }}
                   tabIndex={accountOpen ? 0 : -1}
-                  aria-label={ro ? "Setări cont" : "Account settings"}
+                  aria-label={text.account_settings}
                   className="flex size-12 items-center justify-center rounded-3xl text-(--text-600) transition-colors hover:bg-(--navbar-gray-highlight) hover:text-(--text-900)"
                 >
                   <Settings aria-hidden="true" className="size-5" />
                 </button>
               </SidebarTooltip>
-              <SidebarTooltip label={ro ? "Ieșire din studio" : "Exit studio"}>
+              <SidebarTooltip label={text.exit}>
                 <Link
                   to={`/${lang}/contribute`}
                   tabIndex={accountOpen ? 0 : -1}
-                  aria-label={ro ? "Ieșire din studio" : "Exit studio"}
+                  aria-label={text.exit}
                   className="flex size-12 items-center justify-center rounded-3xl text-(--text-600) transition-colors hover:bg-(--navbar-gray-highlight) hover:text-(--text-900)"
                   onClick={() => setAccountOpen(false)}
                 >
@@ -239,13 +239,13 @@ export default function StudioLayout() {
             className="relative min-h-40 w-full max-w-md rounded-4xl bg-(--fmi-accent) shadow-xl"
           >
             <h2 id="account-settings-title" className="sr-only">
-              {ro ? "Setări cont" : "Account settings"}
+              {text.account_settings}
             </h2>
             <button
               type="button"
               autoFocus
               onClick={() => setAccountSettingsOpen(false)}
-              aria-label={ro ? "Închide setările contului" : "Close account settings"}
+              aria-label={text.close_settings}
               className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full text-(--text-600) transition-colors hover:bg-(--navbar-gray) hover:text-(--text-900)"
             >
               <X aria-hidden="true" className="size-5" />

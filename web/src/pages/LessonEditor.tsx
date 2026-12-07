@@ -26,160 +26,13 @@ import {
   type LessonUpdateInput,
   type NewLessonInput,
 } from "@/data/lessonApi";
-import { isLanguage, type Language } from "@/i18n";
+import { dictionaries, isLanguage, type Language } from "@/i18n";
 
 interface OpenDocument {
   lesson: ApiLesson;
   draft: LessonUpdateInput;
   saving: boolean;
 }
-
-const copy = {
-  en: {
-    explorer: "Lessons",
-    openLessons: "Open",
-    browse: "Select a lesson",
-    newLesson: "New lesson",
-    noOpen: "No lesson open",
-    noOpenHint: "Pick a lesson from the folder or create a new one.",
-    edit: "Edit",
-    preview: "Preview",
-    save: "Save",
-    saving: "Saving…",
-    unsaved: "Unsaved changes",
-    saved: "All changes saved",
-    title: "Title",
-    category: "Category",
-    description: "Description",
-    course: "Course",
-    language: "Language",
-    lessonType: "Lesson type",
-    simpleLesson: "Simple lesson",
-    simpleLessonHint: "A flexible, standard lesson.",
-    materialDescriptionLesson: "Material description",
-    materialDescriptionLessonHint: "Describe or introduce course material.",
-    review: "Review your lesson",
-    courseStageTitle: "Choose a course",
-    basicsStageTitle: "Name and format",
-    metadataStageTitle: "Add metadata",
-    summaryStageTitle: "Ready to create",
-    courseArtTitle: "Start with a course",
-    courseArtHint: "Every lesson belongs somewhere in your learning library.",
-    basicsArtTitle: "Give your lesson an identity",
-    basicsArtHint: "Choose a clear title and the format that fits.",
-    metadataArtTitle: "Add useful context",
-    metadataArtHint: "Help learners understand what this lesson covers.",
-    summaryArtTitle: "Everything in place",
-    summaryArtHint: "Review the details before creating your lesson.",
-    noCourseMatch: "No courses match your search.",
-    summaryDescriptionEmpty: "No description added",
-    autoTranslate: "Automatically translate the description",
-    autoTranslateHint: "Translation is a visual preference for now.",
-    enabled: "On",
-    disabled: "Off",
-    general: "General",
-    classification: "Classification",
-    details: "Details",
-    cancel: "Cancel",
-    back: "Back",
-    next: "Continue",
-    create: "Create lesson",
-    creating: "Creating…",
-    discard: "This lesson has unsaved changes. Close it anyway?",
-    noLessons: "No lessons for this course yet.",
-    yourLessons: "Your lessons",
-    loading: "Loading…",
-    duplicate: "A lesson with this title already exists for this course and language.",
-    courseMissing: "The selected course does not exist.",
-    genericError: "Something went wrong. Please try again.",
-    titlePlaceholder: "e.g. Introduction to limits",
-    descriptionPlaceholder: "Short summary shown on the course page",
-    close: "Close",
-    untitled: "Untitled lesson",
-    contentLabel: "Lesson content",
-    contentPlaceholder: "Start writing...",
-    previewTitle: "Lesson title",
-    searchCourses: "Search courses",
-    searchLessons: "Search lessons...",
-    allLessons: "All my lessons",
-    partialLoad: "Some lessons could not be loaded. Check your connection and try again.",
-    noLessonMatch: "No lessons match your search.",
-    emptyAllLessons: "No lessons are available yet.",
-    courseOverview: "Course overview",
-  },
-  ro: {
-    explorer: "Lecții",
-    openLessons: "Deschise",
-    browse: "Selectează o lecție",
-    newLesson: "Lecție nouă",
-    noOpen: "Nicio lecție deschisă",
-    noOpenHint: "Alege o lecție din folder sau creează una nouă.",
-    edit: "Editare",
-    preview: "Previzualizare",
-    save: "Salvează",
-    saving: "Se salvează…",
-    unsaved: "Modificări nesalvate",
-    saved: "Toate modificările sunt salvate",
-    title: "Titlu",
-    category: "Categorie",
-    description: "Descriere",
-    course: "Curs",
-    language: "Limbă",
-    lessonType: "Tipul lecției",
-    simpleLesson: "Lecție simplă",
-    simpleLessonHint: "O lecție standard, flexibilă.",
-    materialDescriptionLesson: "Descriere material",
-    materialDescriptionLessonHint: "Descrie sau prezintă materialul cursului.",
-    review: "Verifică lecția",
-    courseStageTitle: "Alege un curs",
-    basicsStageTitle: "Nume și format",
-    metadataStageTitle: "Adaugă metadate",
-    summaryStageTitle: "Gata de creat",
-    courseArtTitle: "Începe cu un curs",
-    courseArtHint: "Fiecare lecție aparține unui loc din biblioteca de învățare.",
-    basicsArtTitle: "Oferă lecției o identitate",
-    basicsArtHint: "Alege un titlu clar și formatul potrivit.",
-    metadataArtTitle: "Adaugă context util",
-    metadataArtHint: "Ajută cursanții să înțeleagă subiectul lecției.",
-    summaryArtTitle: "Totul este pregătit",
-    summaryArtHint: "Verifică detaliile înainte de a crea lecția.",
-    noCourseMatch: "Niciun curs nu corespunde căutării.",
-    summaryDescriptionEmpty: "Nu a fost adăugată o descriere",
-    autoTranslate: "Tradu automat descrierea",
-    autoTranslateHint: "Traducerea este momentan doar o preferință vizuală.",
-    enabled: "Activat",
-    disabled: "Dezactivat",
-    general: "General",
-    classification: "Clasificare",
-    details: "Detalii",
-    cancel: "Anulează",
-    back: "Înapoi",
-    next: "Continuă",
-    create: "Creează lecția",
-    creating: "Se creează…",
-    discard: "Această lecție are modificări nesalvate. O închizi oricum?",
-    noLessons: "Nu există încă lecții pentru acest curs.",
-    yourLessons: "Lecțiile tale",
-    loading: "Se încarcă…",
-    duplicate: "Există deja o lecție cu acest titlu pentru acest curs și această limbă.",
-    courseMissing: "Cursul selectat nu există.",
-    genericError: "Ceva nu a mers. Încearcă din nou.",
-    titlePlaceholder: "ex. Introducere în limite",
-    descriptionPlaceholder: "Scurtă descriere afișată pe pagina cursului",
-    close: "Închide",
-    untitled: "Lecție fără titlu",
-    contentLabel: "Conținut lecție",
-    contentPlaceholder: "Începe să scrii...",
-    previewTitle: "Titlul lecției",
-    searchCourses: "Caută cursuri",
-    searchLessons: "Caută lecții...",
-    allLessons: "Toate lecțiile mele",
-    partialLoad: "Unele lecții nu au putut fi încărcate. Verifică conexiunea și încearcă din nou.",
-    noLessonMatch: "Nicio lecție nu corespunde căutării.",
-    emptyAllLessons: "Nu există încă lecții disponibile.",
-    courseOverview: "Prezentarea cursului",
-  },
-} as const;
 
 function errorMessage(error: unknown, fallback: string): string {
   return error instanceof Error ? error.message : fallback;
@@ -206,7 +59,7 @@ function isDirty(doc: OpenDocument): boolean {
 export default function LessonEditor() {
   const { lang } = useParams();
   const language: Language = isLanguage(lang) ? lang : "en";
-  const t = copy[language];
+  const t = dictionaries[language].lessonEditor;
 
   const [documents, setDocuments] = useState<Record<string, OpenDocument>>({});
   const [openSlugs, setOpenSlugs] = useState<string[]>([]);
@@ -542,7 +395,7 @@ function MobileLessonsExplorer({
   onOpenLesson: (lesson: ApiLesson) => void;
   onNewLesson: () => void;
 }) {
-  const t = copy[language];
+  const t = dictionaries[language].lessonEditor;
   const [lessons, setLessons] = useState<ApiLesson[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -807,7 +660,7 @@ function BrowseLessonsModal({
   onNewLesson: () => void;
   onOpenLesson: (lesson: ApiLesson) => void;
 }) {
-  const t = copy[language];
+  const t = dictionaries[language].lessonEditor;
   const [lessons, setLessons] = useState<ApiLesson[]>([]);
   const [readme, setReadme] = useState<ApiLesson | null>(null);
   const [loading, setLoading] = useState(false);
@@ -1049,7 +902,7 @@ function NewLessonModal({
   onClose: () => void;
   onCreated: (lesson: ApiLesson) => void;
 }) {
-  const t = copy[language];
+  const t = dictionaries[language].lessonEditor;
   const [section, setSection] = useState<SettingsSection>("course");
   const [title, setTitle] = useState("");
   const [lessonType, setLessonType] = useState<LessonType>("simple");

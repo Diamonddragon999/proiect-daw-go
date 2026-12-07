@@ -84,13 +84,13 @@ export default function Contribute() {
             to={`/${lang}/studio/editor`}
             className="rounded-4xl bg-white px-6 py-3.5 font-semibold text-(--fmi-blue) ring-1 ring-inset ring-white/30 transition-opacity hover:opacity-90"
           >
-            {lang === "ro" ? "Deschide editorul de lecții" : "Open lesson editor"}
+            {text.open_editor}
           </Link>
           <Link
             to={`/${lang}/studio`}
             className="text-sm font-semibold text-(--text-600) underline decoration-(--border) underline-offset-4 transition-colors hover:text-(--text-900)"
           >
-            {lang === "ro" ? "Panou creator" : "Creator dashboard"}
+            {text.creator_dashboard}
           </Link>
           <Link
             to={`/${lang}/courses`}

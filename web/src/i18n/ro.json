@@ -3,7 +3,12 @@
         "home": "Acasă",
         "about": "Despre",
         "courses": "Cursuri",
-        "contribute": "Contribuie"
+        "contribute": "Contribuie",
+        "toggle_theme": "Schimbă tema",
+        "change_language": "Schimbă limba",
+        "account": "Cont",
+        "open_menu": "Deschide meniul",
+        "close_menu": "Închide meniul"
     },
     "courses": {
         "title": "Cursuri",
@@ -62,14 +67,47 @@
         "community_title": "Ideea ta de azi poate ajuta pe altcineva mâine.",
         "community_description": "Distribuie o resursă utilă, scrie o lecție originală sau clarifică informațiile unui curs pentru următorul student.",
         "contribute_panel_title": "O resursă utilă nu ar trebui să se piardă într-un chat.",
-        "contribute_cta": "Distribuie o resursă"
+        "contribute_cta": "Distribuie o resursă",
+        "topics_previous": "Subiecte precedente",
+        "topics_next": "Următoarele subiecte",
+        "topics": {
+            "oop": {
+                "name": "Programare orientată obiect",
+                "tagline": "Clase, moștenire, design"
+            },
+            "algorithms": {
+                "name": "Algoritmi",
+                "tagline": "Structuri, căutare, complexitate"
+            },
+            "calculus": {
+                "name": "Analiză matematică",
+                "tagline": "Limite, derivate, integrale"
+            },
+            "algebra": {
+                "name": "Algebră",
+                "tagline": "Matrici, grupuri, spații vectoriale"
+            },
+            "probabilities": {
+                "name": "Probabilități",
+                "tagline": "Șansă, distribuții, statistică"
+            },
+            "physics": {
+                "name": "Fizică",
+                "tagline": "Mecanică, unde, cuantică"
+            },
+            "low_level": {
+                "name": "Programare de nivel jos",
+                "tagline": "Memorie, biți, mașina"
+            }
+        }
     },
     "hero": {
         "main_text": "Toate resursele de care ai nevoie, într-un singur loc",
         "secondary_text": "FMI-lib este platforma ta centralizată pentru tot ce ține de facultate. De la repository-uri de pe GitHub până la lecții personalizate, acesta este locul în care le vei găsi.",
         "cta_courses": "Descoperă cursurile",
         "cta_contribute": "Contribuie",
-        "scroll_prompt": "Derulează pentru a descoperi"
+        "scroll_prompt": "Derulează pentru a descoperi",
+        "image_alt": "Previzualizare a platformei FMI"
     },
     "about": {
         "title": "Despre FMI-lib",
@@ -117,7 +155,9 @@
         "repository_link": "Contribuie pe GitHub",
         "preview_title": "Ai ceva util de împărtășit?",
         "preview_description": "Ajută-i pe ceilalți studenți sugerând materiale, scriind o lecție sau îmbunătățind informațiile despre cursuri.",
-        "preview_link": "Cum poți contribui"
+        "preview_link": "Cum poți contribui",
+        "open_editor": "Deschide editorul de lecții",
+        "creator_dashboard": "Panou creator"
     },
     "notFound": {
         "title": "Pagina nu a fost găsită",
@@ -144,5 +184,279 @@
         "have_account": "Ai deja un cont?",
         "sign_in": "Autentifică-te",
         "mock_notice": "Doar autentificare de test. Nu s-a verificat niciun cont, deci nimic nu a fost salvat."
+    },
+    "social": {
+        "eyebrow": "ÎNVAȚĂ ÎMPREUNĂ",
+        "title": "Comunitatea ta de studiu",
+        "subtitle": "Găsește colegi, urmărește progresul lor și descoperă ce învață.",
+        "demo": "Previzualizare cu date fictive",
+        "demoDetail": "Acțiunile sunt doar demonstrative și se resetează la reîncărcarea paginii.",
+        "search": "Caută persoane sau cursuri...",
+        "discover": "Descoperă",
+        "following": "Urmărești",
+        "requests": "Cereri",
+        "suggestions": "Sugestii pentru tine",
+        "noResults": "Nicio persoană nu corespunde căutării.",
+        "noFollowing": "Nu urmărești pe nimeni încă. Descoperă colegi pentru a începe.",
+        "clearSearch": "Șterge căutarea",
+        "follow": "Urmărește",
+        "followingAction": "Urmărești",
+        "lessons": "lecții",
+        "followers": "urmăritori",
+        "feed": "Din comunitate",
+        "latest": "Activitate recentă",
+        "requestsTitle": "Cereri de urmărire",
+        "requestsHint": "Persoanele acceptate vor putea vedea profilul tău privat.",
+        "accept": "Acceptă",
+        "decline": "Respinge",
+        "emptyRequests": "Ai gestionat toate cererile.",
+        "explore": "Caută materiale pentru curs",
+        "activity": "a terminat o lecție",
+        "shared": "a publicat o lecție nouă",
+        "firstTime": "acum 2 ore",
+        "secondTime": "acum 5 ore",
+        "firstLesson": "Normalizare și dependențe",
+        "secondLesson": "Un ghid vizual pentru sortarea prin interclasare",
+        "results": "persoane",
+        "person": "persoană",
+        "community_title": "Comunitatea ta",
+        "friends": "Prieteni",
+        "friends_count": "prieteni",
+        "add_friend": "Adaugă prieten",
+        "study_group": "Grup de studiu",
+        "group_name": "Algoritmi avansați",
+        "view_group": "Vezi grupul",
+        "activity_title": "Activitate",
+        "activity_image_alt": "Ilustrație cu un birou de studiu la apus",
+        "first_tags": [
+            "algoritmi",
+            "studiu"
+        ],
+        "second_tags": [
+            "lecție nouă",
+            "învățare"
+        ],
+        "sections_label": "Secțiuni comunitate",
+        "request_wants": "Vrea să-ți urmărească profilul",
+        "learning_now": "3 colegi învață acum",
+        "people": {
+            "mira": {
+                "course": "Algoritmi fundamentali",
+                "bio": "Construiesc intuiție, câte o problemă pe rând."
+            },
+            "alex": {
+                "course": "Baze de date",
+                "bio": "Baze de date, sisteme și multe notițe de studiu."
+            },
+            "david": {
+                "course": "Inteligență artificială",
+                "bio": "Învăț alături de ceilalți și împărtășesc exemple utile."
+            },
+            "ana": {
+                "course": "Grafică pe calculator",
+                "bio": "Explicații vizuale pentru idei complicate."
+            }
+        }
+    },
+    "studio": {
+        "dashboard": "Panou",
+        "courses": "Cursuri",
+        "lessons": "Lecții",
+        "social": "Social",
+        "navigation": "Navigare studio",
+        "account_settings": "Setări cont",
+        "account": "Cont",
+        "account_menu": "Meniu cont",
+        "light_mode": "Mod luminos",
+        "dark_mode": "Mod întunecat",
+        "language_to_ro": "Schimbă limba în română",
+        "language_to_en": "Schimbă limba în engleză",
+        "exit": "Ieșire din studio",
+        "close_settings": "Închide setările contului"
+    },
+    "courseDetail": {
+        "main_page": "Pagina principală",
+        "repositories": "Repository-uri",
+        "lessons": "Lecții",
+        "all_courses": "Toate cursurile",
+        "course_navigation": "Navigare curs",
+        "no_lessons_title": "Nu există lecții încă",
+        "no_lessons_description": "Nu există lecții publicate pentru acest curs în limba română. Ajută-ne să adăugăm prima lecție.",
+        "contribute_link": "Află cum poți contribui",
+        "status_completed": "Finalizată",
+        "status_in_progress": "În lucru",
+        "status_not_started": "Nepornită",
+        "categories": "Categorii",
+        "lesson_categories": "Categorii de lecții",
+        "description_loading": "Se încarcă descrierea cursului…",
+        "description_error_title": "Descrierea cursului nu a putut fi încărcată",
+        "description_error_body": "Verifică conexiunea și încearcă din nou.",
+        "retry": "Încearcă din nou",
+        "description_empty_title": "Acest curs nu are încă o descriere",
+        "description_empty_body": "Ajută-ne să scriem o prezentare pentru acest curs.",
+        "not_found_title": "Cursul nu a fost găsit",
+        "not_found_body": "Verifică adresa sau explorează lista de cursuri.",
+        "start_learning": "Începe să înveți",
+        "lessons_unit": "lecții",
+        "repositories_empty": "nimic aici încă",
+        "default_category": "General"
+    },
+    "dashboard": {
+        "search_label": "Caută lecții",
+        "search_placeholder": "Caută lecții...",
+        "lessons": "Lecții",
+        "courses": "Cursuri",
+        "study_time": "Timp de studiu",
+        "today": "Azi",
+        "weekly": "Săptămânal",
+        "monthly": "Lunar",
+        "yearly": "Anual",
+        "your_stats": "Statisticile tale",
+        "stat_type": "Tip de statistică",
+        "stats_period": "Perioada statisticilor",
+        "chart_label": "{type}, {period}",
+        "period_names": {
+            "today": "azi",
+            "weekly": "săptămânal",
+            "monthly": "lunar",
+            "yearly": "anual"
+        },
+        "axis": {
+            "today": [
+                "08",
+                "10",
+                "12",
+                "14",
+                "16",
+                "18"
+            ],
+            "weekly": [
+                "L",
+                "M",
+                "M",
+                "J",
+                "V",
+                "S",
+                "D"
+            ],
+            "monthly": [
+                "S1",
+                "S2",
+                "S3",
+                "S4"
+            ],
+            "yearly": [
+                "Ia",
+                "Fe",
+                "Ma",
+                "Ap",
+                "Ma",
+                "Iu",
+                "Iu",
+                "Au",
+                "Se",
+                "Oc",
+                "No",
+                "De"
+            ]
+        },
+        "friends": "Prieteni",
+        "view_community": "Vezi comunitatea",
+        "lessons_unit": "lecții",
+        "your_courses": "Cursurile tale",
+        "view_all_courses": "Vezi toate cursurile",
+        "progress": "progres",
+        "resume_lessons": "Continuă lecțiile",
+        "no_lessons": "Nu există încă lecții disponibile.",
+        "previous_lesson": "Lecția anterioară",
+        "next_lesson": "Lecția următoare",
+        "choose_lesson": "Alege o lecție",
+        "show_lesson": "Arată lecția",
+        "reading_progress": "Progres de citire",
+        "lesson_reading_progress": "Progresul de citire al lecției",
+        "welcome": "Bun venit, Stefan!",
+        "quick_actions": "Acțiuni rapide",
+        "browse_courses": "Explorează cursurile",
+        "browse_courses_description": "Răsfoiește biblioteca de cursuri",
+        "create_lesson": "Creează o lecție",
+        "create_lesson_description": "Începe o nouă schiță de lecție"
+    },
+    "lessonDetail": {
+        "not_found_title": "Lecția nu a fost găsită",
+        "not_found_body": "Este posibil ca lecția să nu fie disponibilă în această limbă sau adresa să fie greșită.",
+        "back_to_course": "Înapoi la curs",
+        "all_courses": "Toate cursurile"
+    },
+    "lessonEditor": {
+        "explorer": "Lecții",
+        "openLessons": "Deschise",
+        "browse": "Selectează o lecție",
+        "newLesson": "Lecție nouă",
+        "noOpen": "Nicio lecție deschisă",
+        "noOpenHint": "Alege o lecție din folder sau creează una nouă.",
+        "edit": "Editare",
+        "preview": "Previzualizare",
+        "save": "Salvează",
+        "saving": "Se salvează…",
+        "unsaved": "Modificări nesalvate",
+        "saved": "Toate modificările sunt salvate",
+        "title": "Titlu",
+        "category": "Categorie",
+        "description": "Descriere",
+        "course": "Curs",
+        "language": "Limbă",
+        "lessonType": "Tipul lecției",
+        "simpleLesson": "Lecție simplă",
+        "simpleLessonHint": "O lecție standard, flexibilă.",
+        "materialDescriptionLesson": "Descriere material",
+        "materialDescriptionLessonHint": "Descrie sau prezintă materialul cursului.",
+        "review": "Verifică lecția",
+        "courseStageTitle": "Alege un curs",
+        "basicsStageTitle": "Nume și format",
+        "metadataStageTitle": "Adaugă metadate",
+        "summaryStageTitle": "Gata de creat",
+        "courseArtTitle": "Începe cu un curs",
+        "courseArtHint": "Fiecare lecție aparține unui loc din biblioteca de învățare.",
+        "basicsArtTitle": "Oferă lecției o identitate",
+        "basicsArtHint": "Alege un titlu clar și formatul potrivit.",
+        "metadataArtTitle": "Adaugă context util",
+        "metadataArtHint": "Ajută cursanții să înțeleagă subiectul lecției.",
+        "summaryArtTitle": "Totul este pregătit",
+        "summaryArtHint": "Verifică detaliile înainte de a crea lecția.",
+        "noCourseMatch": "Niciun curs nu corespunde căutării.",
+        "summaryDescriptionEmpty": "Nu a fost adăugată o descriere",
+        "autoTranslate": "Tradu automat descrierea",
+        "autoTranslateHint": "Traducerea este momentan doar o preferință vizuală.",
+        "enabled": "Activat",
+        "disabled": "Dezactivat",
+        "general": "General",
+        "classification": "Clasificare",
+        "details": "Detalii",
+        "cancel": "Anulează",
+        "back": "Înapoi",
+        "next": "Continuă",
+        "create": "Creează lecția",
+        "creating": "Se creează…",
+        "discard": "Această lecție are modificări nesalvate. O închizi oricum?",
+        "noLessons": "Nu există încă lecții pentru acest curs.",
+        "yourLessons": "Lecțiile tale",
+        "loading": "Se încarcă…",
+        "duplicate": "Există deja o lecție cu acest titlu pentru acest curs și această limbă.",
+        "courseMissing": "Cursul selectat nu există.",
+        "genericError": "Ceva nu a mers. Încearcă din nou.",
+        "titlePlaceholder": "ex. Introducere în limite",
+        "descriptionPlaceholder": "Scurtă descriere afișată pe pagina cursului",
+        "close": "Închide",
+        "untitled": "Lecție fără titlu",
+        "contentLabel": "Conținut lecție",
+        "contentPlaceholder": "Începe să scrii...",
+        "previewTitle": "Titlul lecției",
+        "searchCourses": "Caută cursuri",
+        "searchLessons": "Caută lecții...",
+        "allLessons": "Toate lecțiile mele",
+        "partialLoad": "Unele lecții nu au putut fi încărcate. Verifică conexiunea și încearcă din nou.",
+        "noLessonMatch": "Nicio lecție nu corespunde căutării.",
+        "emptyAllLessons": "Nu există încă lecții disponibile.",
+        "courseOverview": "Prezentarea cursului"
     }
 }

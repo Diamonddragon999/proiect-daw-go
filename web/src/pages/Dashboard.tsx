@@ -8,15 +8,16 @@ import { Link, useParams } from "react-router-dom";
 import { useState } from "react";
 import { courses, lessons } from "@/data/courseCatalog";
 import { readLessonProgress } from "@/data/lessonProgress";
-import { isLanguage, type Language } from "@/i18n";
+import { dictionaries, isLanguage, type Language } from "@/i18n";
 
-function DashboardSearch() {
+function DashboardSearch({ language }: { language: Language }) {
+	const text = dictionaries[language].dashboard;
 	const [query, setQuery] = useState("");
 
 	return (
 		<div className="relative w-full max-w-80">
 			<label className="sr-only" htmlFor="dashboard-search">
-				Search lessons
+				{text.search_label}
 			</label>
 			<Search
 				aria-hidden="true"
@@ -27,7 +28,7 @@ function DashboardSearch() {
 				type="search"
 				value={query}
 				onChange={(event) => setQuery(event.target.value)}
-				placeholder="Search lessons..."
+				placeholder={text.search_placeholder}
 				autoComplete="off"
 				className="h-10 w-full rounded-3xl border border-white/20 bg-(--fmi-accent) pl-10 pr-4 text-sm text-(--text-900) shadow-md outline-none placeholder:text-(--text-600) focus:border-white/60 focus:ring-2 focus:ring-white/30"
 			/>
@@ -68,27 +69,28 @@ function QuickActionCard({
 type ProgressPeriod = "today" | "weekly" | "monthly" | "yearly";
 type ProgressType = "lessons" | "courses" | "studyTime";
 
-function WeeklyProgressCard() {
+function WeeklyProgressCard({ language }: { language: Language }) {
+	const text = dictionaries[language].dashboard;
 	const [progressType, setProgressType] = useState<ProgressType>("lessons");
 	const [period, setPeriod] = useState<ProgressPeriod>("weekly");
-	const statsByType: Record<ProgressType, Record<ProgressPeriod, { value: string; goal: string; values: number[]; labels: string[] }>> = {
+	const statsByType: Record<ProgressType, Record<ProgressPeriod, { value: string; goal: string; values: number[] }>> = {
 		lessons: {
-			today: { value: "3", goal: "5 lessons", values: [0, 1, 0, 1, 0, 1], labels: ["08", "10", "12", "14", "16", "18"] },
-			weekly: { value: "18", goal: "25 lessons", values: [2, 3, 1, 4, 2, 3, 3], labels: ["M", "T", "W", "T", "F", "S", "S"] },
-			monthly: { value: "62", goal: "80 lessons", values: [12, 18, 14, 18], labels: ["W1", "W2", "W3", "W4"] },
-			yearly: { value: "248", goal: "300 lessons", values: [14, 18, 16, 23, 19, 21, 17, 26, 24, 22, 20, 28], labels: ["Ja", "Fe", "Ma", "Ap", "Ma", "Ju", "Jl", "Au", "Se", "Oc", "No", "De"] },
+			today: { value: "3", goal: "5 lessons", values: [0, 1, 0, 1, 0, 1] },
+			weekly: { value: "18", goal: "25 lessons", values: [2, 3, 1, 4, 2, 3, 3] },
+			monthly: { value: "62", goal: "80 lessons", values: [12, 18, 14, 18] },
+			yearly: { value: "248", goal: "300 lessons", values: [14, 18, 16, 23, 19, 21, 17, 26, 24, 22, 20, 28] },
 		},
 		courses: {
-			today: { value: "1", goal: "2 courses", values: [0, 1, 0, 0, 0, 0], labels: ["08", "10", "12", "14", "16", "18"] },
-			weekly: { value: "3", goal: "4 courses", values: [0, 1, 0, 1, 0, 0, 1], labels: ["M", "T", "W", "T", "F", "S", "S"] },
-			monthly: { value: "8", goal: "10 courses", values: [1, 3, 2, 2], labels: ["W1", "W2", "W3", "W4"] },
-			yearly: { value: "19", goal: "24 courses", values: [1, 2, 1, 2, 2, 1, 2, 1, 2, 2, 1, 2], labels: ["Ja", "Fe", "Ma", "Ap", "Ma", "Ju", "Jl", "Au", "Se", "Oc", "No", "De"] },
+			today: { value: "1", goal: "2 courses", values: [0, 1, 0, 0, 0, 0] },
+			weekly: { value: "3", goal: "4 courses", values: [0, 1, 0, 1, 0, 0, 1] },
+			monthly: { value: "8", goal: "10 courses", values: [1, 3, 2, 2] },
+			yearly: { value: "19", goal: "24 courses", values: [1, 2, 1, 2, 2, 1, 2, 1, 2, 2, 1, 2] },
 		},
 		studyTime: {
-			today: { value: "1", goal: "2 hours", values: [0.1, 0.2, 0.1, 0.3, 0.1, 0.2], labels: ["08", "10", "12", "14", "16", "18"] },
-			weekly: { value: "6", goal: "8 hours", values: [0.5, 1.2, 0.8, 1.1, 0.7, 0.9, 0.8], labels: ["M", "T", "W", "T", "F", "S", "S"] },
-			monthly: { value: "24", goal: "32 hours", values: [5, 7, 6, 6], labels: ["W1", "W2", "W3", "W4"] },
-			yearly: { value: "180", goal: "240 hours", values: [12, 14, 15, 13, 16, 17, 12, 15, 18, 16, 19, 13], labels: ["Ja", "Fe", "Ma", "Ap", "Ma", "Ju", "Jl", "Au", "Se", "Oc", "No", "De"] },
+			today: { value: "1", goal: "2 hours", values: [0.1, 0.2, 0.1, 0.3, 0.1, 0.2] },
+			weekly: { value: "6", goal: "8 hours", values: [0.5, 1.2, 0.8, 1.1, 0.7, 0.9, 0.8] },
+			monthly: { value: "24", goal: "32 hours", values: [5, 7, 6, 6] },
+			yearly: { value: "180", goal: "240 hours", values: [12, 14, 15, 13, 16, 17, 12, 15, 18, 16, 19, 13] },
 		},
 	};
 	const stat = statsByType[progressType][period];
@@ -96,23 +98,26 @@ function WeeklyProgressCard() {
 	const chartPlot = { x: 28, y: 8, width: 326, height: 54 };
 	const slotWidth = chartPlot.width / stat.values.length;
 	const progressTypes: Array<{ value: ProgressType; label: string }> = [
-		{ value: "lessons", label: "Lessons" },
-		{ value: "courses", label: "Courses" },
-		{ value: "studyTime", label: "Study time" },
+		{ value: "lessons", label: text.lessons },
+		{ value: "courses", label: text.courses },
+		{ value: "studyTime", label: text.study_time },
 	];
+	const chartLabel = text.chart_label
+		.replace("{type}", progressTypes.find((option) => option.value === progressType)?.label ?? "")
+		.replace("{period}", text.period_names[period]);
 	const periodOptions: Array<{ value: ProgressPeriod; label: string }> = [
-		{ value: "today", label: "Today" },
-		{ value: "weekly", label: "Weekly" },
-		{ value: "monthly", label: "Monthly" },
-		{ value: "yearly", label: "Yearly" },
+		{ value: "today", label: text.today },
+		{ value: "weekly", label: text.weekly },
+		{ value: "monthly", label: text.monthly },
+		{ value: "yearly", label: text.yearly },
 	];
 
 	return (
 		<section className="rounded-4xl border border-(--border) bg-(--fmi-accent) p-5 shadow-md lg:flex-1">
 			<div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-				<h2 className="text-xl font-semibold text-(--text-900)">Your stats</h2>
+				<h2 className="text-xl font-semibold text-(--text-900)">{text.your_stats}</h2>
 				<div className="flex flex-wrap items-center justify-between gap-3">
-					<div aria-label="Stat type" className="flex flex-wrap gap-1 rounded-full bg-(--navbar-gray) p-1" role="group">
+					<div aria-label={text.stat_type} className="flex flex-wrap gap-1 rounded-full bg-(--navbar-gray) p-1" role="group">
 						{progressTypes.map((option) => (
 							<button
 								aria-pressed={progressType === option.value}
@@ -125,7 +130,7 @@ function WeeklyProgressCard() {
 							</button>
 						))}
 					</div>
-					<div aria-label="Stats period" className="flex flex-wrap gap-1 rounded-full bg-(--navbar-gray) p-1" role="group">
+					<div aria-label={text.stats_period} className="flex flex-wrap gap-1 rounded-full bg-(--navbar-gray) p-1" role="group">
 						{periodOptions.map((option) => (
 							<button
 								aria-pressed={period === option.value}
@@ -142,12 +147,12 @@ function WeeklyProgressCard() {
 			</div>
 			<div className="mt-3 min-w-0">
 				<svg
-					aria-label={`${progressTypes.find((option) => option.value === progressType)?.label} by ${period}`}
+					aria-label={chartLabel}
 					className="block h-auto w-full overflow-visible text-(--fmi-blue)"
 					role="img"
 					viewBox="0 0 360 88"
 				>
-					<title>{`${progressTypes.find((option) => option.value === progressType)?.label} by ${period}`}</title>
+					<title>{chartLabel}</title>
 					<defs>
 						<linearGradient id="dashboard-chart-bars" x1="0" x2="0" y1="0" y2="1">
 							<stop offset="0%" stopColor="currentColor" stopOpacity="0.9" />
@@ -186,7 +191,7 @@ function WeeklyProgressCard() {
 						const x = chartPlot.x + index * slotWidth + (slotWidth - barWidth) / 2;
 						const trackHeight = chartPlot.height;
 						return (
-							<g key={`${stat.labels[index]}-${index}`}>
+							<g key={`${text.axis[period][index]}-${index}`}>
 								<rect
 									x={x}
 									y={chartPlot.y}
@@ -211,9 +216,9 @@ function WeeklyProgressCard() {
 									className="fill-(--text-500)"
 									fontSize="8"
 								>
-									{stat.labels[index]}
+									{text.axis[period][index]}
 								</text>
-								<title>{`${stat.labels[index]}: ${value}`}</title>
+								<title>{`${text.axis[period][index]}: ${value}`}</title>
 							</g>
 						);
 					})}
@@ -224,6 +229,7 @@ function WeeklyProgressCard() {
 }
 
 function FriendsListCard({ language }: { language: Language }) {
+	const text = dictionaries[language].dashboard;
 	const friends = [
 		{ name: "Alex Morgan", lessons: 24, initials: "AM" },
 		{ name: "Mira Ionescu", lessons: 18, initials: "MI" },
@@ -233,9 +239,9 @@ function FriendsListCard({ language }: { language: Language }) {
 	return (
 		<div id="friends-list" className="flex w-full flex-col rounded-4xl border border-(--border) bg-(--fmi-accent) p-4 shadow-md lg:flex-1">
 			<div className="flex items-center justify-between gap-3">
-				<h2 className="font-semibold text-(--text-900) text-xl">Friends</h2>
+				<h2 className="font-semibold text-(--text-900) text-xl">{text.friends}</h2>
 				<Link
-					aria-label="View community"
+					aria-label={text.view_community}
 					className="grid size-9 place-items-center rounded-full text-(--text-600) transition-colors hover:bg-(--navbar-gray) hover:text-(--text-900)"
 					to={`/${language}/studio/social`}
 				>
@@ -255,7 +261,7 @@ function FriendsListCard({ language }: { language: Language }) {
 							{friend.name}
 						</span>
 						<span className="shrink-0 text-xs text-(--text-500)">
-							{friend.lessons} lessons
+							{friend.lessons} {text.lessons_unit}
 						</span>
 					</li>
 				))}
@@ -265,6 +271,7 @@ function FriendsListCard({ language }: { language: Language }) {
 }
 
 function CurrentCourseCard({ language }: { language: Language }) {
+	const text = dictionaries[language].dashboard;
 	const courseCards = courses.slice(0, 3).map((course) => {
 		const courseLessons = lessons.filter(
 			(lesson) => lesson.language === language && lesson.courseSlug === course.slug,
@@ -288,10 +295,10 @@ function CurrentCourseCard({ language }: { language: Language }) {
 		<section className="flex flex-col rounded-4xl border border-(--border) bg-(--fmi-accent) p-5 shadow-md lg:flex-1">
 			<div className="mb-4 flex items-end justify-between gap-3">
 				<div>
-					<h2 className="text-xl font-semibold text-(--text-900)">Your courses</h2>
+					<h2 className="text-xl font-semibold text-(--text-900)">{text.your_courses}</h2>
 				</div>
 				<Link
-					aria-label="View all courses"
+					aria-label={text.view_all_courses}
 					className="grid size-9 shrink-0 place-items-center rounded-full text-(--text-600) transition-colors hover:bg-(--navbar-gray) hover:text-(--text-900)"
 					to={`/${language}/studio/courses`}
 				>
@@ -303,7 +310,7 @@ function CurrentCourseCard({ language }: { language: Language }) {
 					const subtitle = course.description[language];
 					const courseInfo = [
 						[course.academicYear, course.semester].filter(Boolean).join(" · "),
-						`${completed}/${lessonCount} lessons`,
+						`${completed}/${lessonCount} ${text.lessons_unit}`,
 					].filter(Boolean);
 
 					return (
@@ -318,7 +325,7 @@ function CurrentCourseCard({ language }: { language: Language }) {
 							</span>
 							<span className="flex items-center gap-3">
 								<span
-									aria-label={`${course.title[language]} progress`}
+									aria-label={`${course.title[language]} ${text.progress}`}
 									aria-valuemax={100}
 									aria-valuemin={0}
 									aria-valuenow={progress}
@@ -341,6 +348,7 @@ function CurrentCourseCard({ language }: { language: Language }) {
 }
 
 function ResumeLessonsCard({ language }: { language: Language }) {
+	const text = dictionaries[language].dashboard;
 	const [currentIndex, setCurrentIndex] = useState(0);
 	const availableLessons = lessons
 		.filter((lesson) => lesson.language === language)
@@ -356,8 +364,8 @@ function ResumeLessonsCard({ language }: { language: Language }) {
 	if (availableLessons.length === 0) {
 		return (
 			<section className="flex min-h-64 w-full flex-col rounded-4xl border border-(--border) bg-(--fmi-accent) p-4 shadow-xl lg:col-start-4 lg:row-span-2 lg:h-full">
-				<h2 className="text-xl font-semibold text-(--text-900)">Resume lessons</h2>
-				<p className="mt-4 text-sm text-(--text-600)">No lessons are available yet.</p>
+				<h2 className="text-xl font-semibold text-(--text-900)">{text.resume_lessons}</h2>
+				<p className="mt-4 text-sm text-(--text-600)">{text.no_lessons}</p>
 			</section>
 		);
 	}
@@ -379,7 +387,7 @@ function ResumeLessonsCard({ language }: { language: Language }) {
 		return (
 			<div className="flex items-center justify-between gap-3">
 				<button
-					aria-label="Previous lesson"
+					aria-label={text.previous_lesson}
 					className="grid size-9 shrink-0 place-items-center rounded-full bg-(--navbar-gray) text-(--text-800) transition-colors hover:bg-(--navbar-gray-highlight) disabled:cursor-not-allowed disabled:opacity-40"
 					disabled={availableLessons.length < 2}
 					onClick={showPreviousLesson}
@@ -387,11 +395,11 @@ function ResumeLessonsCard({ language }: { language: Language }) {
 				>
 					<ArrowLeft aria-hidden="true" className="size-4" />
 				</button>
-				<div aria-label="Choose a lesson" className="flex items-center justify-center gap-2">
+				<div aria-label={text.choose_lesson} className="flex items-center justify-center gap-2">
 					{availableLessons.map((entry, index) => (
 						<button
 							aria-current={index === selectedIndex ? "true" : undefined}
-							aria-label={`Show lesson ${index + 1}: ${entry.title}`}
+							aria-label={`${text.show_lesson} ${index + 1}: ${entry.title}`}
 							className={`h-2 rounded-full transition-all ${
 								index === selectedIndex
 									? "w-5 bg-(--fmi-blue)"
@@ -404,7 +412,7 @@ function ResumeLessonsCard({ language }: { language: Language }) {
 					))}
 				</div>
 				<button
-					aria-label="Next lesson"
+					aria-label={text.next_lesson}
 					className="grid size-9 shrink-0 place-items-center rounded-full bg-(--navbar-gray) text-(--text-800) transition-colors hover:bg-(--navbar-gray-highlight) disabled:cursor-not-allowed disabled:opacity-40"
 					disabled={availableLessons.length < 2}
 					onClick={showNextLesson}
@@ -422,7 +430,7 @@ function ResumeLessonsCard({ language }: { language: Language }) {
 			<div className="mb-3 flex items-center justify-between gap-3">
 				<div>
 					<p className="text-md tracking-wide text-(--text-800)">
-						Reading progress
+						{text.reading_progress}
 					</p>
 				</div>
 				<span className="shrink-0 text-xl font-semibold leading-none text-(--fmi-blue) dark:text-(--fmi-light-blue)">
@@ -430,7 +438,7 @@ function ResumeLessonsCard({ language }: { language: Language }) {
 				</span>
 			</div>
 			<div
-				aria-label="Lesson reading progress"
+				aria-label={text.lesson_reading_progress}
 				aria-valuemax={100}
 				aria-valuemin={0}
 				aria-valuenow={progress}
@@ -448,7 +456,7 @@ function ResumeLessonsCard({ language }: { language: Language }) {
 
 	return (
 		<section className="flex min-h-64 w-full flex-col gap-4 rounded-4xl border border-(--border) bg-(--fmi-accent) p-4 shadow-xl lg:flex-1">
-			<h2 className="text-xl font-semibold text-(--text-900)">Resume lessons</h2>
+			<h2 className="text-xl font-semibold text-(--text-900)">{text.resume_lessons}</h2>
 			<Link
 				className="group flex min-h-0 flex-1 flex-col gap-6 rounded-3xl bg-(--fmi-blue) p-5 text-white shadow-xl transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--fmi-light-blue)"
 				to={`/${language}/courses/${lesson.courseSlug}/${lesson.slug}`}
@@ -476,34 +484,35 @@ function ResumeLessonsCard({ language }: { language: Language }) {
 export default function CreatorDashboard(){
 	const { lang } = useParams();
 	const language = isLanguage(lang) ? lang : "en";
+	const text = dictionaries[language].dashboard;
 
 	return (
 		<main className="mx-auto flex min-h-screen w-full max-w-7xl flex-col gap-5 bg-background px-4 py-6">
 			<header className="relative isolate flex w-full flex-wrap items-center justify-between gap-4 overflow-hidden rounded-3xl bg-(--fmi-blue) px-5 py-4 shadow-md sm:px-7">
 				<h1 className="relative z-10 text-xl font-semibold text-(--text-white-900) sm:text-2xl">
-					Welcome, Stefan!
+					{text.welcome}
 				</h1>
 				<div className="relative z-10 ml-auto w-full max-w-80 sm:w-80">
-					<DashboardSearch />
+					<DashboardSearch language={language} />
 				</div>
 			</header>
 			<div className="grid flex-1 grid-cols-1 items-stretch gap-5 lg:grid-cols-[minmax(0,1.55fr)_minmax(18rem,0.85fr)]">
 				<div className="flex min-w-0 flex-col gap-5 lg:h-full">
 					<CurrentCourseCard language={language} />
-					<WeeklyProgressCard />
+					<WeeklyProgressCard language={language} />
 				</div>
 				<aside className="flex min-w-0 flex-col gap-5 lg:h-full">
 					<section className="flex flex-col lg:flex-1">
-						<h2 className="mb-3 text-xl font-semibold text-(--text-900)">Quick actions</h2>
+						<h2 className="mb-3 text-xl font-semibold text-(--text-900)">{text.quick_actions}</h2>
 						<div className="grid flex-1 grid-cols-2 gap-3">
 							<QuickActionCard
-								description="Explore the course library"
-								title="Browse courses"
+								description={text.browse_courses_description}
+								title={text.browse_courses}
 								to={`/${language}/studio/courses`}
 							/>
 							<QuickActionCard
-								description="Start a new lesson draft"
-								title="Create a lesson"
+								description={text.create_lesson_description}
+								title={text.create_lesson}
 								to={`/${language}/studio/editor`}
 							/>
 						</div>

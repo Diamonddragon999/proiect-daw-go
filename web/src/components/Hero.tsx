@@ -28,7 +28,7 @@ export default function Hero({ text, language }: { text: Dictionary; language: L
                     </div>
                     <div className="flex items-center justify-center">
                         <div style={{ "--d": "300ms" } as React.CSSProperties} className="hero-fade w-full max-w-md mx-auto">
-                            <img src={heroImg} alt="FMI Platform Preview" className="w-full h-auto" />
+                            <img src={heroImg} alt={text.hero.image_alt} className="w-full h-auto" />
                         </div>
                     </div>
                 </div>

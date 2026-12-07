@@ -55,7 +55,7 @@ export default function HomeExperience({
                 </div>
             </section>
 
-            <TopicCarousel text={text} language={language} />
+            <TopicCarousel text={text} />
 
             <section className="px-6 pt-10 pb-16 sm:pt-12 sm:pb-24">
                 <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
