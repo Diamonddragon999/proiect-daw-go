@@ -136,7 +136,7 @@ export default function Navbar({ text, hasScrollAnimation = true }: NavbarProps)
                         className={`w-12 cursor-pointer rounded-3xl bg-(--navbar-gray) p-3 transition-all duration-300 hover:bg-(--navbar-gray-highlight) ${
                             !isNavbarScrolled ? 'shadow-sm' : ''
                         }`}
-                        aria-label="Toggle theme"
+                        aria-label={text.nav.toggle_theme}
                     >
                         {!isDark ? <Sun /> : <Moon />}
                     </button>
@@ -145,13 +145,13 @@ export default function Navbar({ text, hasScrollAnimation = true }: NavbarProps)
                         className={`w-12 cursor-pointer rounded-3xl bg-(--navbar-gray) p-3 font-bold uppercase transition-all duration-300 hover:bg-(--navbar-gray-highlight) ${
                             !isNavbarScrolled ? 'shadow-sm' : ''
                         }`}
-                        aria-label="Change language"
+                        aria-label={text.nav.change_language}
                     >
                         <span className="relative">{currentLang}</span>
                     </button>
                     <Link
                         to={`/${currentLang}/login`}
-                        aria-label="Account"
+                        aria-label={text.nav.account}
                         className={`flex w-12 cursor-pointer items-center justify-center rounded-3xl bg-(--navbar-gray) p-3 transition-all duration-300 hover:bg-(--navbar-gray-highlight) ${
                             !isNavbarScrolled ? 'shadow-sm' : ''
                         }`}
@@ -164,7 +164,7 @@ export default function Navbar({ text, hasScrollAnimation = true }: NavbarProps)
                     type="button"
                     onClick={() => setIsMenuOpen((open) => !open)}
                     className="relative z-20 flex size-11 items-center justify-center justify-self-end rounded-full text-(--text-800) transition-colors hover:bg-(--navbar-gray) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--fmi-blue) md:hidden"
-                    aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+                    aria-label={isMenuOpen ? text.nav.close_menu : text.nav.open_menu}
                     aria-expanded={isMenuOpen}
                     aria-controls="mobile-navigation"
                 >
@@ -203,7 +203,7 @@ export default function Navbar({ text, hasScrollAnimation = true }: NavbarProps)
                             type="button"
                             onClick={toggleTheme}
                             tabIndex={isMenuOpen ? 0 : -1}
-                            aria-label="Toggle theme"
+                            aria-label={text.nav.toggle_theme}
                             className="flex size-14 items-center justify-center rounded-full bg-(--navbar-gray) transition-colors hover:bg-(--navbar-gray-highlight)"
                         >
                             {!isDark ? <Sun size={24} /> : <Moon size={24} />}
@@ -212,7 +212,7 @@ export default function Navbar({ text, hasScrollAnimation = true }: NavbarProps)
                             type="button"
                             onClick={toggleLanguage}
                             tabIndex={isMenuOpen ? 0 : -1}
-                            aria-label="Change language"
+                            aria-label={text.nav.change_language}
                             className="h-14 min-w-14 rounded-full bg-(--navbar-gray) px-4 text-base font-bold uppercase transition-colors hover:bg-(--navbar-gray-highlight)"
                         >
                             {currentLang}
@@ -222,7 +222,7 @@ export default function Navbar({ text, hasScrollAnimation = true }: NavbarProps)
                         to={`/${currentLang}/login`}
                         onClick={() => setIsMenuOpen(false)}
                         tabIndex={isMenuOpen ? 0 : -1}
-                        aria-label="Account"
+                        aria-label={text.nav.account}
                         className="flex size-14 items-center justify-center rounded-full bg-(--navbar-gray) transition-colors hover:bg-(--navbar-gray-highlight)"
                     >
                         <User size={24} />

@@ -15,17 +15,17 @@ import BackgroundArtwork from "@/components/BackgroundArtwork";
 import SocialDesktopCommunity from "@/components/SocialDesktopCommunity";
 import studyActivityArt from "@/assets/study-activity-art.png";
 import { Link, useParams } from "react-router-dom";
-import { isLanguage } from "@/i18n";
+import { dictionaries, isLanguage } from "@/i18n";
+
+type PersonId = "mira" | "alex" | "david" | "ana";
 
 type Tab = "discover" | "following" | "requests";
 
-const people = [
+const people: { id: PersonId; name: string; initials: string; lessons: number; followers: number; color: string }[] = [
   {
     id: "mira",
     name: "Mira Ionescu",
     initials: "MI",
-    course: { en: "Fundamental algorithms", ro: "Algoritmi fundamentali" },
-    bio: { en: "Building intuition, one problem at a time.", ro: "Construiesc intuiție, câte o problemă pe rând." },
     lessons: 18,
     followers: 124,
     color: "bg-(--navbar-gray-highlight) text-(--text-700)",
@@ -34,8 +34,6 @@ const people = [
     id: "alex",
     name: "Alex Morgan",
     initials: "AM",
-    course: { en: "Databases", ro: "Baze de date" },
-    bio: { en: "Databases, systems, and too many study notes.", ro: "Baze de date, sisteme și multe notițe de studiu." },
     lessons: 24,
     followers: 98,
     color: "bg-(--navbar-gray-highlight) text-(--text-700)",
@@ -44,8 +42,6 @@ const people = [
     id: "david",
     name: "David Pop",
     initials: "DP",
-    course: { en: "Artificial intelligence", ro: "Inteligență artificială" },
-    bio: { en: "Learning in public and sharing useful examples.", ro: "Învăț alături de ceilalți și împărtășesc exemple utile." },
     lessons: 12,
     followers: 76,
     color: "bg-(--navbar-gray-highlight) text-(--text-700)",
@@ -54,8 +50,6 @@ const people = [
     id: "ana",
     name: "Ana Marinescu",
     initials: "AM",
-    course: { en: "Computer graphics", ro: "Grafică pe calculator" },
-    bio: { en: "Visual explanations for complicated ideas.", ro: "Explicații vizuale pentru idei complicate." },
     lessons: 9,
     followers: 61,
     color: "bg-(--navbar-gray-highlight) text-(--text-700)",
@@ -67,82 +61,13 @@ const initialRequests = new Set(["diana", "rares"]);
 
 export default function Social() {
   const { lang } = useParams();
-  const ro = lang === "ro";
   const language = isLanguage(lang) ? lang : "en";
   const [tab, setTab] = useState<Tab>("discover");
   const [query, setQuery] = useState("");
   const [following, setFollowing] = useState(initialFollowing);
   const [requests, setRequests] = useState(initialRequests);
 
-  const copy = ro
-    ? {
-        eyebrow: "ÎNVAȚĂ ÎMPREUNĂ",
-        title: "Comunitatea ta de studiu",
-        subtitle: "Găsește colegi, urmărește progresul lor și descoperă ce învață.",
-        demo: "Previzualizare cu date fictive",
-        demoDetail: "Acțiunile sunt doar demonstrative și se resetează la reîncărcarea paginii.",
-        search: "Caută persoane sau cursuri...",
-        discover: "Descoperă",
-        following: "Urmărești",
-        requests: "Cereri",
-        suggestions: "Sugestii pentru tine",
-        noResults: "Nicio persoană nu corespunde căutării.",
-        noFollowing: "Nu urmărești pe nimeni încă. Descoperă colegi pentru a începe.",
-        clearSearch: "Șterge căutarea",
-        follow: "Urmărește",
-        followingAction: "Urmărești",
-        lessons: "lecții",
-        followers: "urmăritori",
-        feed: "Din comunitate",
-        latest: "Activitate recentă",
-        requestsTitle: "Cereri de urmărire",
-        requestsHint: "Persoanele acceptate vor putea vedea profilul tău privat.",
-        accept: "Acceptă",
-        decline: "Respinge",
-        emptyRequests: "Ai gestionat toate cererile.",
-        explore: "Caută materiale pentru curs",
-        activity: "a terminat o lecție",
-        shared: "a publicat o lecție nouă",
-        firstTime: "acum 2 ore",
-        secondTime: "acum 5 ore",
-        firstLesson: "Normalizare și dependențe",
-        secondLesson: "Un ghid vizual pentru sortarea prin interclasare",
-        results: "persoane",
-      }
-    : {
-        eyebrow: "LEARN TOGETHER",
-        title: "Your study community",
-        subtitle: "Find classmates, follow their progress, and see what they are learning.",
-        demo: "Preview with sample data",
-        demoDetail: "Actions are for demonstration only and reset when you reload the page.",
-        search: "Search people or courses...",
-        discover: "Discover",
-        following: "Following",
-        requests: "Requests",
-        suggestions: "Suggested for you",
-        noResults: "No people match your search.",
-        noFollowing: "You aren't following anyone yet. Discover classmates to get started.",
-        clearSearch: "Clear search",
-        follow: "Follow",
-        followingAction: "Following",
-        lessons: "lessons",
-        followers: "followers",
-        feed: "From the community",
-        latest: "Recent activity",
-        requestsTitle: "Follow requests",
-        requestsHint: "Accepted people can see your complete private profile.",
-        accept: "Accept",
-        decline: "Decline",
-        emptyRequests: "You're all caught up.",
-        explore: "Find course materials",
-        activity: "completed a lesson",
-        shared: "published a new lesson",
-        firstTime: "2 hours ago",
-        secondTime: "5 hours ago",
-        firstLesson: "Normalisation and dependencies",
-        secondLesson: "A visual guide to merge sort",
-        results: "people",
-      };
+  const copy = dictionaries[language].social;
 
   const visiblePeople = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase();
@@ -150,10 +75,10 @@ export default function Social() {
       const matchesTab = tab !== "following" || following.has(person.id);
       const matchesQuery =
         !normalized ||
-        `${person.name} ${person.course[language]} ${person.bio[language]}`.toLocaleLowerCase().includes(normalized);
+        `${person.name} ${copy.people[person.id].course} ${copy.people[person.id].bio}`.toLocaleLowerCase().includes(normalized);
       return matchesTab && matchesQuery;
     });
-  }, [following, language, query, tab]);
+  }, [copy, following, query, tab]);
 
   const toggleFollow = (id: string) => {
     setFollowing((current) => {
@@ -177,14 +102,14 @@ export default function Social() {
       <div className="mx-auto flex w-full max-w-[1500px] flex-col gap-6 px-1 md:hidden">
         <header className="px-2 pt-2">
           <h1 className="text-center text-5xl font-semibold tracking-tight text-(--text-900)">
-            {ro ? "Comunitatea ta" : "Your community"}
+            {copy.community_title}
           </h1>
         </header>
 
         <section aria-labelledby="mobile-friends-title" className="min-w-0">
           <div className="mb-2 flex items-center justify-between px-2">
-            <h2 id="mobile-friends-title" className="text-xl font-semibold">{ro ? "Prieteni" : "Friends"}</h2>
-            <span className="text-xs text-(--text-500)">{following.size} {ro ? "prieteni" : "friends"}</span>
+            <h2 id="mobile-friends-title" className="text-xl font-semibold">{copy.friends}</h2>
+            <span className="text-xs text-(--text-500)">{following.size} {copy.friends_count}</span>
           </div>
           <div className="editor-scrollbar-hidden flex gap-4 overflow-x-auto px-2 pb-2">
             <button
@@ -195,7 +120,7 @@ export default function Social() {
               <span className="grid size-14 place-items-center rounded-full bg-(--fmi-blue) text-(--text-white-900) shadow-sm">
                 <UserPlus aria-hidden="true" className="size-6" />
               </span>
-              <span className="w-full text-xs font-medium leading-4 text-(--text-800)">{ro ? "Adaugă prieten" : "Add friend"}</span>
+              <span className="w-full text-xs font-medium leading-4 text-(--text-800)">{copy.add_friend}</span>
             </button>
             {people.filter((person) => following.has(person.id)).map((person) => (
               <div
@@ -212,10 +137,10 @@ export default function Social() {
         </section>
 
         <section aria-labelledby="mobile-study-group-heading">
-          <h2 id="mobile-study-group-heading" className="mb-2 px-2 text-xl font-bold text-(--text-900)">{ro ? "Grup de studiu" : "Study group"}</h2>
+          <h2 id="mobile-study-group-heading" className="mb-2 px-2 text-xl font-bold text-(--text-900)">{copy.study_group}</h2>
           <article className="relative rounded-3xl border border-(--border) bg-(--fmi-accent) p-4 shadow-sm">
-            <h3 id="mobile-group-title" className="mt-1 pr-12 text-lg font-bold">{ro ? "Algoritmi avansați" : "Advanced algorithms"}</h3>
-            <Link aria-label={ro ? "Vezi grupul" : "View group"} className="absolute right-4 top-4 grid size-10 place-items-center rounded-full bg-(--navbar-gray) text-(--text-600) transition hover:bg-(--navbar-gray-highlight)" to={`/${language}/courses`}>
+            <h3 id="mobile-group-title" className="mt-1 pr-12 text-lg font-bold">{copy.group_name}</h3>
+            <Link aria-label={copy.view_group} className="absolute right-4 top-4 grid size-10 place-items-center rounded-full bg-(--navbar-gray) text-(--text-600) transition hover:bg-(--navbar-gray-highlight)" to={`/${language}/courses`}>
               <ArrowUpRight aria-hidden="true" className="size-5" />
             </Link>
             <div className="mt-4 flex items-center justify-between">
@@ -232,13 +157,13 @@ export default function Social() {
 
         <section aria-labelledby="mobile-activity-title">
           <div className="mb-2 flex items-center justify-between px-2">
-            <h2 id="mobile-activity-title" className="text-xl font-semibold">{ro ? "Activitate" : "Activity"}</h2>
+            <h2 id="mobile-activity-title" className="text-xl font-semibold">{copy.activity_title}</h2>
             <Clock3 aria-hidden="true" className="size-4 text-(--text-500)" />
           </div>
           <div className="flex flex-col gap-2">
             {[
-              { initials: "AM", name: "Alex Morgan", time: copy.firstTime, action: copy.activity, lesson: copy.firstLesson, tags: ro ? ["algoritmi", "studiu"] : ["algorithms", "study session"] },
-              { initials: "MI", name: "Mira Ionescu", time: copy.secondTime, action: copy.shared, lesson: copy.secondLesson, tags: ro ? ["lecție nouă", "învățare"] : ["new lesson", "learning"] },
+              { initials: "AM", name: "Alex Morgan", time: copy.firstTime, action: copy.activity, lesson: copy.firstLesson, tags: copy.first_tags },
+              { initials: "MI", name: "Mira Ionescu", time: copy.secondTime, action: copy.shared, lesson: copy.secondLesson, tags: copy.second_tags },
             ].map((item) => (
               <article className="overflow-hidden rounded-3xl border border-(--border) bg-(--fmi-accent) p-2 shadow-md" key={item.name}>
                 <div className="flex items-center gap-3 py-2">
@@ -249,7 +174,7 @@ export default function Social() {
                   <p className="shrink-0 text-xs text-(--text-500)">{item.time}</p>
                 </div>
                 <div className="relative aspect-[1.25] overflow-hidden rounded-2xl">
-                  <img alt={ro ? "Ilustrație cu un birou de studiu la apus" : "Illustration of a study desk at sunset"} className="size-full object-cover" src={studyActivityArt} />
+                  <img alt={copy.activity_image_alt} className="size-full object-cover" src={studyActivityArt} />
                   <div className="social-image-overlay absolute inset-x-0 bottom-0 px-4 pb-4 pt-20">
                     <p className="text-lg font-bold leading-6">{item.action}</p>
                     <p className="mt-1 text-sm leading-5 text-(--text-white-900)">{item.lesson}</p>
@@ -268,7 +193,7 @@ export default function Social() {
       <SocialDesktopCommunity
         friends={people.filter((person) => following.has(person.id))}
         language={language}
-        ro={ro}
+        text={copy}
         onAddFriend={() => setTab("discover")}
       />
       <div className="hidden">
@@ -308,7 +233,7 @@ export default function Social() {
           <section className="min-w-0 rounded-4xl border border-(--border) bg-(--fmi-accent) p-4 shadow-md sm:p-5">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div
-                aria-label={ro ? "Secțiuni comunitate" : "Community sections"}
+                aria-label={copy.sections_label}
                 className="flex min-w-0 flex-wrap gap-1 rounded-3xl bg-(--navbar-gray) p-1.5"
                 role="group"
               >
@@ -370,7 +295,7 @@ export default function Social() {
                           <div className="min-w-24 flex-1">
                             <h3 className="truncate font-semibold">{name}</h3>
                             <p className="text-xs text-(--text-500)">
-                              {ro ? "Vrea să-ți urmărească profilul" : "Wants to follow your profile"}
+                              {copy.request_wants}
                             </p>
                           </div>
                           <button
@@ -411,7 +336,7 @@ export default function Social() {
                   </h2>
                   <span className="flex items-center gap-2 text-xs text-(--text-500)">
                     <UsersRound aria-hidden="true" className="size-4" />
-                    {visiblePeople.length} {visiblePeople.length === 1 ? (ro ? "persoană" : "person") : copy.results}
+                    {visiblePeople.length} {visiblePeople.length === 1 ? copy.person : copy.results}
                   </span>
                 </div>
                 {visiblePeople.length ? (
@@ -431,11 +356,11 @@ export default function Social() {
                             </span>
                             <div className="min-w-0 flex-1">
                               <h3 className="truncate font-semibold">{person.name}</h3>
-                              <p className="truncate text-xs text-(--text-500)">{person.course[language]}</p>
+                              <p className="truncate text-xs text-(--text-500)">{copy.people[person.id].course}</p>
                             </div>
                           </div>
                           <p className="mt-4 line-clamp-2 min-h-10 text-sm leading-5 text-(--text-600)">
-                            {person.bio[language]}
+                            {copy.people[person.id].bio}
                           </p>
                           <div className="mt-4 flex items-center gap-4 text-xs text-(--text-500)">
                             <span><strong className="text-(--text-800)">{person.lessons}</strong> {copy.lessons}</span>
@@ -521,9 +446,9 @@ export default function Social() {
                   <BookOpen aria-hidden="true" className="size-5" />
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold">{ro ? "Algoritmi avansați" : "Advanced algorithms"}</p>
+                  <p className="truncate text-sm font-semibold">{copy.group_name}</p>
                   <p className="mt-1 text-xs text-(--text-500)">
-                    {ro ? "3 colegi învață acum" : "3 classmates learning now"}
+                    {copy.learning_now}
                   </p>
                 </div>
               </div>

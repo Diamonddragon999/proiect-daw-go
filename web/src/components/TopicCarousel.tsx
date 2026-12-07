@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import type { Dictionary, Language } from "@/i18n";
+import type { Dictionary } from "@/i18n";
 
 type TopicKey =
     | "oop"
@@ -20,27 +20,6 @@ const topicOrder: TopicKey[] = [
     "physics",
     "low_level",
 ];
-
-const copy: Record<Language, Record<TopicKey, { name: string; tagline: string }>> = {
-    en: {
-        oop: { name: "Object-oriented programming", tagline: "Classes, inheritance, design" },
-        algorithms: { name: "Algorithms", tagline: "Structures, search, complexity" },
-        calculus: { name: "Calculus", tagline: "Limits, derivatives, integrals" },
-        algebra: { name: "Algebra", tagline: "Matrices, groups, vector spaces" },
-        probabilities: { name: "Probabilities", tagline: "Chance, distributions, statistics" },
-        physics: { name: "Physics", tagline: "Mechanics, waves, the quantum" },
-        low_level: { name: "Low-level programming", tagline: "Memory, bits, the machine" },
-    },
-    ro: {
-        oop: { name: "Programare orientată obiect", tagline: "Clase, moștenire, design" },
-        algorithms: { name: "Algoritmi", tagline: "Structuri, căutare, complexitate" },
-        calculus: { name: "Analiză matematică", tagline: "Limite, derivate, integrale" },
-        algebra: { name: "Algebră", tagline: "Matrici, grupuri, spații vectoriale" },
-        probabilities: { name: "Probabilități", tagline: "Șansă, distribuții, statistică" },
-        physics: { name: "Fizică", tagline: "Mecanică, unde, cuantică" },
-        low_level: { name: "Programare de nivel jos", tagline: "Memorie, biți, mașina" },
-    },
-};
 
 // Three shades derived from the site blue so the rail has rhythm without leaving the palette.
 const shades = [
@@ -144,13 +123,7 @@ const art: Record<TopicKey, ReactNode> = {
     ),
 };
 
-export default function TopicCarousel({
-    text,
-    language,
-}: {
-    text: Dictionary;
-    language: Language;
-}) {
+export default function TopicCarousel({ text }: { text: Dictionary }) {
     const railRef = useRef<HTMLDivElement>(null);
 
     const sectionRef = useRef<HTMLElement>(null);
@@ -210,7 +183,7 @@ export default function TopicCarousel({
                     <button
                         type="button"
                         onClick={() => move(-1)}
-                        aria-label={language === "en" ? "Previous topics" : "Subiecte precedente"}
+                        aria-label={text.home.topics_previous}
                         className="grid size-11 place-items-center rounded-full bg-(--navbar-gray) text-(--text-900) transition-colors hover:bg-(--navbar-gray-highlight)"
                     >
                         <ChevronLeft size={20} />
@@ -218,7 +191,7 @@ export default function TopicCarousel({
                     <button
                         type="button"
                         onClick={() => move(1)}
-                        aria-label={language === "en" ? "Next topics" : "Următoarele subiecte"}
+                        aria-label={text.home.topics_next}
                         className="grid size-11 place-items-center rounded-full bg-(--navbar-gray) text-(--text-900) transition-colors hover:bg-(--navbar-gray-highlight)"
                     >
                         <ChevronRight size={20} />
@@ -240,9 +213,9 @@ export default function TopicCarousel({
                                 {String(index + 1).padStart(2, "0")}
                             </span>
                             <h3 className="mt-3 max-w-[14ch] text-2xl leading-tight font-semibold tracking-tight">
-                                {copy[language][key].name}
+                                {text.home.topics[key].name}
                             </h3>
-                            <p className="mt-2 text-sm text-white/65">{copy[language][key].tagline}</p>
+                            <p className="mt-2 text-sm text-white/65">{text.home.topics[key].tagline}</p>
                         </div>
                         <svg
                             aria-hidden="true"

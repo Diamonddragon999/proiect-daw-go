@@ -42,3 +42,6 @@ backend/data/
 .env
 *.7z
 web/tsconfig.tsbuildinfo
+
+# fisiere locale ale asistentilor AI
+.claude/

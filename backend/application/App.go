@@ -289,5 +289,13 @@ func (app *App) spa(c *gin.Context) {
 			return
 		}
 	}
+	// A missing file (e.g. an old build's CSS after a deploy) must be a real 404: served as
+	// index.html with 200, Cloudflare caches the HTML as that CSS for hours and the site loses its styles.
+	if filepath.Ext(c.Request.URL.Path) != "" {
+		c.String(http.StatusNotFound, "not found")
+		return
+	}
+	// index.html names the current asset hashes, so browsers must not reuse an old copy.
+	c.Header("Cache-Control", "no-cache")
 	c.File(filepath.Join(app.web_dir, "index.html"))
 }
