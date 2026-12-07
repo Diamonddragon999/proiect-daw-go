@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import {
+  ArrowUpRight,
   BookOpen,
   Check,
   ChevronRight,
@@ -11,6 +12,8 @@ import {
   X,
 } from "lucide-react";
 import BackgroundArtwork from "@/components/BackgroundArtwork";
+import SocialDesktopCommunity from "@/components/SocialDesktopCommunity";
+import studyActivityArt from "@/assets/study-activity-art.png";
 import { Link, useParams } from "react-router-dom";
 import { isLanguage } from "@/i18n";
 
@@ -25,7 +28,7 @@ const people = [
     bio: { en: "Building intuition, one problem at a time.", ro: "Construiesc intuiție, câte o problemă pe rând." },
     lessons: 18,
     followers: 124,
-    color: "bg-cyan-100 text-cyan-800 dark:bg-cyan-900/50 dark:text-cyan-200",
+    color: "bg-(--navbar-gray-highlight) text-(--text-700)",
   },
   {
     id: "alex",
@@ -35,7 +38,7 @@ const people = [
     bio: { en: "Databases, systems, and too many study notes.", ro: "Baze de date, sisteme și multe notițe de studiu." },
     lessons: 24,
     followers: 98,
-    color: "bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-200",
+    color: "bg-(--navbar-gray-highlight) text-(--text-700)",
   },
   {
     id: "david",
@@ -45,7 +48,7 @@ const people = [
     bio: { en: "Learning in public and sharing useful examples.", ro: "Învăț alături de ceilalți și împărtășesc exemple utile." },
     lessons: 12,
     followers: 76,
-    color: "bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200",
+    color: "bg-(--navbar-gray-highlight) text-(--text-700)",
   },
   {
     id: "ana",
@@ -55,7 +58,7 @@ const people = [
     bio: { en: "Visual explanations for complicated ideas.", ro: "Explicații vizuale pentru idei complicate." },
     lessons: 9,
     followers: 61,
-    color: "bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200",
+    color: "bg-(--navbar-gray-highlight) text-(--text-700)",
   },
 ];
 
@@ -170,32 +173,130 @@ export default function Social() {
   };
 
   return (
-    <main className="min-h-screen w-full bg-background px-2 py-4">
+    <main className="min-h-screen w-full bg-(--background) px-2 py-4 md:h-screen md:overflow-hidden">
+      <div className="mx-auto flex w-full max-w-[1500px] flex-col gap-6 px-1 md:hidden">
+        <header className="px-2 pt-2">
+          <h1 className="text-center text-5xl font-semibold tracking-tight text-(--text-900)">
+            {ro ? "Comunitatea ta" : "Your community"}
+          </h1>
+        </header>
+
+        <section aria-labelledby="mobile-friends-title" className="min-w-0">
+          <div className="mb-2 flex items-center justify-between px-2">
+            <h2 id="mobile-friends-title" className="text-xl font-semibold">{ro ? "Prieteni" : "Friends"}</h2>
+            <span className="text-xs text-(--text-500)">{following.size} {ro ? "prieteni" : "friends"}</span>
+          </div>
+          <div className="editor-scrollbar-hidden flex gap-4 overflow-x-auto px-2 pb-2">
+            <button
+              className="flex w-16 shrink-0 flex-col items-center gap-2 text-center"
+              onClick={() => setTab("discover")}
+              type="button"
+            >
+              <span className="grid size-14 place-items-center rounded-full bg-(--fmi-blue) text-(--text-white-900) shadow-sm">
+                <UserPlus aria-hidden="true" className="size-6" />
+              </span>
+              <span className="w-full text-xs font-medium leading-4 text-(--text-800)">{ro ? "Adaugă prieten" : "Add friend"}</span>
+            </button>
+            {people.filter((person) => following.has(person.id)).map((person) => (
+              <div
+                className="flex w-16 shrink-0 flex-col items-center gap-2 text-center"
+                key={person.id}
+              >
+                <span className="grid size-14 place-items-center rounded-full bg-(--fmi-accent) text-sm font-bold text-(--text-900)">
+                  {person.initials}
+                </span>
+                <span className="w-full truncate text-xs font-medium text-(--text-800)">{person.name.split(" ")[0]}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="mobile-study-group-heading">
+          <h2 id="mobile-study-group-heading" className="mb-2 px-2 text-xl font-bold text-(--text-900)">{ro ? "Grup de studiu" : "Study group"}</h2>
+          <article className="relative rounded-3xl border border-(--border) bg-(--fmi-accent) p-4 shadow-sm">
+            <h3 id="mobile-group-title" className="mt-1 pr-12 text-lg font-bold">{ro ? "Algoritmi avansați" : "Advanced algorithms"}</h3>
+            <Link aria-label={ro ? "Vezi grupul" : "View group"} className="absolute right-4 top-4 grid size-10 place-items-center rounded-full bg-(--navbar-gray) text-(--text-600) transition hover:bg-(--navbar-gray-highlight)" to={`/${language}/courses`}>
+              <ArrowUpRight aria-hidden="true" className="size-5" />
+            </Link>
+            <div className="mt-4 flex items-center justify-between">
+              <div className="flex -space-x-2">
+                {people.slice(0, 3).map((person) => (
+                  <span className="grid size-8 place-items-center rounded-full border-2 border-(--fmi-accent) bg-(--navbar-gray-highlight) text-[10px] font-bold text-(--text-700)" key={person.id}>
+                    {person.initials}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section aria-labelledby="mobile-activity-title">
+          <div className="mb-2 flex items-center justify-between px-2">
+            <h2 id="mobile-activity-title" className="text-xl font-semibold">{ro ? "Activitate" : "Activity"}</h2>
+            <Clock3 aria-hidden="true" className="size-4 text-(--text-500)" />
+          </div>
+          <div className="flex flex-col gap-2">
+            {[
+              { initials: "AM", name: "Alex Morgan", time: copy.firstTime, action: copy.activity, lesson: copy.firstLesson, tags: ro ? ["algoritmi", "studiu"] : ["algorithms", "study session"] },
+              { initials: "MI", name: "Mira Ionescu", time: copy.secondTime, action: copy.shared, lesson: copy.secondLesson, tags: ro ? ["lecție nouă", "învățare"] : ["new lesson", "learning"] },
+            ].map((item) => (
+              <article className="overflow-hidden rounded-3xl border border-(--border) bg-(--fmi-accent) p-2 shadow-md" key={item.name}>
+                <div className="flex items-center gap-3 py-2">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-(--navbar-gray-highlight) text-xs font-bold text-(--text-700)">{item.initials}</span>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="truncate font-semibold leading-5 text-(--text-900)">{item.name}</h3>
+                  </div>
+                  <p className="shrink-0 text-xs text-(--text-500)">{item.time}</p>
+                </div>
+                <div className="relative aspect-[1.25] overflow-hidden rounded-2xl">
+                  <img alt={ro ? "Ilustrație cu un birou de studiu la apus" : "Illustration of a study desk at sunset"} className="size-full object-cover" src={studyActivityArt} />
+                  <div className="social-image-overlay absolute inset-x-0 bottom-0 px-4 pb-4 pt-20">
+                    <p className="text-lg font-bold leading-6">{item.action}</p>
+                    <p className="mt-1 text-sm leading-5 text-(--text-white-900)">{item.lesson}</p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {item.tags.map((tag) => (
+                        <span className="rounded-full bg-(--fmi-accent) px-3 py-1 text-xs font-medium text-(--text-800)" key={tag}>{tag}</span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      </div>
+      <SocialDesktopCommunity
+        friends={people.filter((person) => following.has(person.id))}
+        language={language}
+        ro={ro}
+        onAddFriend={() => setTab("discover")}
+      />
+      <div className="hidden">
       <div className="mx-auto flex w-full max-w-[1500px] flex-col gap-4">
-        <section className="relative isolate overflow-hidden rounded-4xl bg-(--fmi-blue) p-6 text-white shadow-xl sm:p-8 lg:p-10">
+        <section className="relative isolate overflow-hidden rounded-4xl bg-(--fmi-blue) p-6 text-(--text-white-900) shadow-xl sm:p-8 lg:p-10">
           <BackgroundArtwork variant="social-rings" />
           <div className="relative z-10 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
-              <p className="mb-3 text-xs font-semibold tracking-[0.18em] text-white/60">
+              <p className="mb-3 text-xs font-semibold tracking-[0.18em] text-(--text-white-900)">
                 {copy.eyebrow}
               </p>
               <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">{copy.title}</h1>
-              <p className="mt-3 max-w-xl text-sm leading-6 text-white/75 sm:text-base">
+              <p className="mt-3 max-w-xl text-sm leading-6 text-(--text-white-900) sm:text-base">
                 {copy.subtitle}
               </p>
-              <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white/90">
+              <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-(--fmi-accent) px-3 py-1.5 text-xs font-medium text-(--text-white-900)">
                 <Sparkles aria-hidden="true" className="size-3.5" />
                 {copy.demo}
               </div>
             </div>
             <div className="grid grid-cols-2 gap-3 sm:flex">
-              <div className="rounded-3xl bg-white/10 px-5 py-3 backdrop-blur-sm">
+              <div className="rounded-3xl bg-(--fmi-accent) px-5 py-3 backdrop-blur-sm">
                 <span className="block text-2xl font-bold">{following.size}</span>
-                <span className="text-xs text-white/70">{copy.following}</span>
+                <span className="text-xs text-(--text-white-900)">{copy.following}</span>
               </div>
-              <div className="rounded-3xl bg-white/10 px-5 py-3 backdrop-blur-sm">
+              <div className="rounded-3xl bg-(--fmi-accent) px-5 py-3 backdrop-blur-sm">
                 <span className="block text-2xl font-bold">{requests.size}</span>
-                <span className="text-xs text-white/70">{copy.requests}</span>
+                <span className="text-xs text-(--text-white-900)">{copy.requests}</span>
               </div>
             </div>
           </div>
@@ -225,7 +326,7 @@ export default function Social() {
                   >
                     {copy[item]}
                     {item === "requests" && requests.size > 0 && (
-                      <span className="ml-2 rounded-full bg-(--fmi-blue) px-1.5 py-0.5 text-[10px] text-white">
+                      <span className="ml-2 rounded-full bg-(--fmi-blue) px-1.5 py-0.5 text-[10px] text-(--text-white-900)">
                         {requests.size}
                       </span>
                     )}
@@ -274,7 +375,7 @@ export default function Social() {
                           </div>
                           <button
                             aria-label={`${copy.accept} ${name}`}
-                            className="grid size-9 shrink-0 place-items-center rounded-full bg-(--fmi-blue) text-white transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--fmi-light-blue)"
+                            className="grid size-9 shrink-0 place-items-center rounded-full bg-(--fmi-blue) text-(--text-white-900) transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--fmi-light-blue)"
                             onClick={() => resolveRequest(id)}
                             title={copy.accept}
                             type="button"
@@ -346,7 +447,7 @@ export default function Social() {
                             className={`mt-5 flex h-10 w-full items-center justify-center gap-2 rounded-2xl text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--fmi-light-blue) ${
                               isFollowing
                                 ? "bg-(--navbar-gray) text-(--text-800) hover:bg-(--navbar-gray-highlight)"
-                                : "bg-(--fmi-blue) text-white hover:brightness-110"
+                                : "bg-(--fmi-blue) text-(--text-white-900) hover:brightness-110"
                             }`}
                             onClick={() => toggleFollow(person.id)}
                             type="button"
@@ -374,37 +475,37 @@ export default function Social() {
           </section>
 
           <aside className="flex min-w-0 flex-col gap-4">
-            <section className="rounded-4xl bg-(--fmi-blue) p-5 text-white shadow-xl">
-              <div className="flex items-center gap-2 text-white/65">
+            <section className="rounded-4xl bg-(--fmi-blue) p-5 text-(--text-white-900) shadow-xl">
+              <div className="flex items-center gap-2 text-(--text-white-900)">
                 <Sparkles aria-hidden="true" className="size-4" />
                 <span className="text-xs font-semibold tracking-[0.14em]">{copy.feed}</span>
               </div>
               <div className="mt-6 flex flex-col gap-5">
                 <article>
                   <div className="flex items-center gap-3">
-                    <span className="grid size-9 place-items-center rounded-full bg-white/15 text-xs font-bold">AM</span>
+                    <span className="grid size-9 place-items-center rounded-full bg-(--fmi-accent) text-xs font-bold">AM</span>
                     <div>
                       <h3 className="text-sm font-semibold">Alex Morgan</h3>
-                      <p className="text-xs text-white/70">{copy.firstTime}</p>
+                      <p className="text-xs text-(--text-white-900)">{copy.firstTime}</p>
                     </div>
                   </div>
-                  <p className="mt-3 text-sm leading-6 text-white/85">
+                  <p className="mt-3 text-sm leading-6 text-(--text-white-900)">
                     <strong>Alex</strong> {copy.activity} ·{" "}
-                    <span className="text-white">{copy.firstLesson}</span>
+                    <span className="text-(--text-white-900)">{copy.firstLesson}</span>
                   </p>
                 </article>
-                <div className="h-px bg-white/10" />
+                <div className="h-px bg-(--fmi-accent)" />
                 <article>
                   <div className="flex items-center gap-3">
-                    <span className="grid size-9 place-items-center rounded-full bg-white/15 text-xs font-bold">MI</span>
+                    <span className="grid size-9 place-items-center rounded-full bg-(--fmi-accent) text-xs font-bold">MI</span>
                     <div>
                       <h3 className="text-sm font-semibold">Mira Ionescu</h3>
-                      <p className="text-xs text-white/70">{copy.secondTime}</p>
+                      <p className="text-xs text-(--text-white-900)">{copy.secondTime}</p>
                     </div>
                   </div>
-                  <p className="mt-3 text-sm leading-6 text-white/85">
+                  <p className="mt-3 text-sm leading-6 text-(--text-white-900)">
                     <strong>Mira</strong> {copy.shared} ·{" "}
-                    <span className="text-white">{copy.secondLesson}</span>
+                    <span className="text-(--text-white-900)">{copy.secondLesson}</span>
                   </p>
                 </article>
               </div>
@@ -436,6 +537,7 @@ export default function Social() {
             </section>
           </aside>
         </div>
+      </div>
       </div>
     </main>
   );

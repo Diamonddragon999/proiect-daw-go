@@ -134,7 +134,7 @@ export default function StudioLayout() {
             <button
               type="button"
               onClick={() => setAccountOpen((open) => !open)}
-              className={`flex size-16 items-center justify-center rounded-3xl bg-(--fmi-accent) shadow-lg transition-colors md:size-12 md:bg-transparent md:shadow-none md:rounded-3xl ${
+              className={`flex size-16 items-center justify-center rounded-full bg-(--fmi-accent) shadow-lg transition-colors md:size-12 md:bg-transparent md:shadow-none md:rounded-full ${
                 accountOpen
                   ? "bg-(--navbar-gray-highlight) text-(--text-900)"
                   : "text-(--text-600) hover:bg-(--navbar-gray-highlight) hover:text-(--text-900)"

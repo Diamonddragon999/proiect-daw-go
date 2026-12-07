@@ -1,65 +1,136 @@
 # Project scope checklist
 
-Assessment against [the project requirements PDF](./docs/Cerin%C8%9Be%20Proiect%20Dezvoltarea%20Aplica%C8%9Biilor%20Web%20%C3%AEn%20Golang.pdf), updated for the current repository state on 2026-12-05.
+Assessment against [the project requirements PDF](./docs/Cerin%C8%9Be%20Proiect%20Dezvoltarea%20Aplica%C8%9Biilor%20Web%20%C3%AEn%20Golang.pdf), updated for the current repository state on 2026-12-06.
 
-Status means:
-
-- **Done**: present in the current code.
-- **Partial**: some of the requirement exists, but it is incomplete or not wired end-to-end.
-- **Todo**: no working implementation found.
+Each checkbox is an independently verifiable task. The HTML companion presents the same work as a kanban board.
 
 ## What is already in place
 
 - [x] **Go/Gin backend** — routes and handlers are in [`backend/application/App.go`](./backend/application/App.go); database operations and models are in [`backend/database/DatabaseManager.go`](./backend/database/DatabaseManager.go).
-- [x] **Relational database and migrations** — SQLite is accessed through `database/sql`; `golang-migrate` applies embedded migrations at startup. The schema and seed data are in [`backend/database/migrations/`](./backend/database/migrations/).
+- [x] **Relational database and migrations** — SQLite is accessed through `database/sql`; `golang-migrate` applies migrations at startup. The schema and seed data are in [`backend/database/migrations/`](./backend/database/migrations/).
 - [x] **Health endpoint and read-only course API** — `GET /api/health`, `GET /api/courses`, and `GET /api/courses/:slug` are registered. Course listing validates query parameters and supports title search, title/newest ordering, and offset pagination.
 - [x] **Course catalogue seed data** — the initial migration inserts 59 course records.
 - [x] **Guest-facing learning experience** — the frontend has a bilingual landing page, local course catalogue/search, course pages, and published Markdown lessons from bundled files.
-- [x] **Course Markdown presentation** — course descriptions are rendered as Markdown, with styled headings and other content; the course hero title uses a smaller semibold style.
-- [x] **Lesson editor API** — lessons can be listed, created and updated in SQLite through the API and studio editor. The public lesson pages still use bundled files rather than these records.
-- [x] **Basic client-side learning state** — lesson reading progress uses browser local storage, not a persisted user account. Unsaved editor changes remain in the current editor session.
-- [x] **Build and deployment checks** — CI runs `go vet`, `go test`, a Go build, and the frontend production build; deployment is gated on CI. A database test covers the seeded README lesson.
+- [x] **Course Markdown presentation** — course descriptions render as Markdown with styled headings and other content.
+- [x] **Lesson editor API** — lessons can be listed, created, and updated in SQLite through the API and studio editor. Public lesson pages still use bundled files.
+- [x] **Basic client-side learning state** — lesson reading progress uses browser local storage; unsaved editor changes remain in the current editor session.
+- [x] **Build and deployment checks** — CI runs `go vet`, `go test`, a Go build, and the frontend production build; deployment is gated on CI.
 
-## Requirements comparison and remaining work
+## To do
 
-### 1. Users, authentication, and access control
+### Accounts, authentication, and access control
 
-- [ ] **Implement account storage and registration/sign-in.** The current login/sign-up screen is presentation-only; submitting it shows a mock notice. Google and Microsoft are also UI-only options. There is no user model or authentication endpoint.
-- [ ] **Add secure authentication.** Implement JWT or encrypted sessions, password hashing (bcrypt/Argon2), token/session validation middleware, and logout/expiry behavior.
-- [ ] **Add roles and RBAC.** Define Guest, Member, and Administrator permissions; enforce them in backend middleware and on protected routes. The current API has no authorization middleware.
-- [ ] **Add profile management.** Persist and edit name, email, description, and profile image; implement public/private visibility rules.
-- [ ] **Add user relationships.** Implement following and/or join-request behavior and enforce private-profile access rules.
+#### Account persistence and registration
+  - [ ] Define a user model and migration with a unique, normalized email.
+  - [ ] Validate registration input on the server and return field-level errors.
+  - [ ] Hash passwords with bcrypt or Argon2; never store plaintext passwords.
+  - [ ] Add registration and sign-in endpoints with duplicate-account and invalid-credential responses.
+  - [ ] Connect the login/sign-up form to the API and show loading, success, and error states.
+  - [ ] Remove or clearly disable Google and Microsoft sign-in until provider authentication exists.
+#### Session lifecycle
+  - [ ] Choose JWT or encrypted sessions and document the choice.
+  - [ ] Add authentication middleware that validates credentials and expiry.
+  - [ ] Implement logout and session/token expiry behavior.
+  - [ ] Add tests for missing, invalid, expired, and valid credentials.
+#### Roles and authorization
+  - [ ] Define Guest, Member, and Administrator capabilities for each protected operation.
+  - [ ] Add role persistence and assign a safe default role during registration.
+  - [ ] Enforce role checks in middleware and test allowed and denied access.
+#### Profile management
+  - [ ] Persist profile name, description, image reference, and public/private visibility.
+  - [ ] Add authenticated profile read and update endpoints with input validation.
+  - [ ] Add profile editing UI and display saved profile data.
+  - [ ] Enforce visibility rules when reading another user's profile.
+#### User relationships
+  - [ ] Decide whether relationships are follows, approval-based requests, or both.
+  - [ ] Persist relationship and request states with uniqueness and self-follow constraints.
+  - [ ] Add request, accept/decline, follow/unfollow, and listing endpoints as applicable.
+  - [ ] Enforce private-profile access using accepted relationships.
 
-### 2. Search, filtering, sorting, and pagination
+### Course discovery and catalogue
 
-- [ ] **Connect the catalogue page to `GET /api/courses`.** The current course page filters a bundled static catalogue in the browser; it does not use the backend list endpoint.
-- [ ] **Add domain-appropriate filters and sort options.** The API currently supports title matching and title/newest ordering only. Add applicable filters (for example category/year/semester) and modification-date ordering. Popularity, votes, price, or rating need a defined product model before implementation.
-- [ ] **Expose pagination in the frontend.** The API accepts `page` and `per_page`, but the course UI does not request or display paged results.
-- [ ] **Handle loading, empty, and API error states.** The shared `useFetch` helper currently converts failed requests to `null` without exposing the error to the page.
+#### Backend-driven catalogue
+  - [ ] Replace the bundled catalogue source on the Courses page with `GET /api/courses`.
+  - [ ] Map API course records to the existing cards without changing their presentation.
+  - [ ] Keep the frontend language and URL state in sync with catalogue queries.
+#### Filtering and sorting
+  - [ ] Confirm which course fields exist or need migrations (such as year and semester).
+  - [ ] Add validated category, year, and semester filters to the API where supported by the model.
+  - [ ] Add description matching and modification-date ordering.
+  - [ ] Keep SQL ordering restricted to an allowlist of supported sort keys.
+#### Frontend pagination
+  - [ ] Send `page` and `per_page` to the API and reset the page when filters change.
+  - [ ] Display the current page and total result count.
+  - [ ] Add previous/next controls with disabled boundary states.
+#### Request states
+  - [ ] Update the shared fetch helper or catalogue request to expose loading and error state.
+  - [ ] Render loading, empty-result, and retryable error states on the Courses page.
+  - [ ] Test successful, empty, and failed catalogue requests.
 
-### 3. Landing page, validation, and test data
+### Landing page, validation, and development data
 
-- [ ] **Make landing-page “latest” or “popular” content data-driven.** The current landing page presents static catalogue information and promotional sections; it does not retrieve the latest or most popular resources from the backend.
-- [ ] **Complete write-payload validation on both client and server.** Lesson create/update endpoints have server-side validation; verify client-side validation and add validation for future resources.
-- [ ] **Expand coherent seed data with the domain model.** Course rows and one README lesson are seeded, but users, roles, profiles, artifacts, and relationships are not persisted or seeded.
+#### Data-driven landing page
+  - [ ] Decide which existing sections should represent latest or popular content.
+  - [ ] Add backend list/query support for the selected content and ordering.
+  - [ ] Connect the landing page and provide loading, empty, and error states.
+#### Write validation
+  - [ ] Document shared rules for lesson and future resource payloads.
+  - [ ] Add frontend validation and field-level feedback for lesson create/update.
+  - [ ] Add backend boundary tests for required, malformed, and over-limit values.
+  - [ ] Keep validation and error messages consistent between UI and API.
+#### Seed data
+  - [ ] Agree on the domain entities and relationships to include in development data.
+  - [ ] Add reversible migrations for representative resources and fictional users.
+  - [ ] Seed lessons, repositories, and artifacts with valid references to courses.
+  - [ ] Verify seed migrations can be applied and rolled back without touching user data.
 
-### 4. Backend API and project readiness
+### API, content, and project readiness
 
-- [ ] **Complete the core resource API.** Course reads and lesson list/create/read/update endpoints exist; define the remaining resource operations, including lesson deletion and artifacts if applicable, with ownership checks and administrator overrides.
-- [ ] **Complete standardized API errors.** Lesson handlers return JSON for validation and selected not-found/conflict cases, but other errors use a panic helper. Return consistent responses for not-found, internal, authentication, and authorization failures.
-- [ ] **Expand automated tests.** A database test covers the seeded README lesson; add focused tests for validation, pagination, CRUD, authentication, and authorization.
-- [ ] **Keep API documentation current.** [`backend/api_doc.md`](./backend/api_doc.md) currently lists a few intended resource responses; update it to match the implemented routes, payloads, and status codes.
-- [ ] **Connect public lessons to persisted content.** The editor saves lessons to the backend, but public course and lesson pages still load their lesson list and content from bundled MDX files.
-- [ ] **Connect course repositories.** The course repositories tab currently shows a placeholder rather than configured external materials.
-- [ ] **Complete course description localization.** The API selects a `README.md` lesson without filtering by language. Define and implement language selection and fallback; missing descriptions and request errors now have distinct frontend states.
-- [ ] **Use a consistent database location.** The default `DATA_DIR` is relative to the backend's working directory; starting it from different directories can select different databases and descriptions. Document and enforce a consistent startup configuration without overwriting existing data.
-- [ ] **Replace prototype dashboard/social data.** Connect these screens and the editor to authenticated user data once the account and content APIs exist.
+#### Resource API and ownership
+  - [ ] Confirm the required resource types and CRUD operations before extending the schema.
+  - [ ] Add lesson deletion with not-found and authorization behavior.
+  - [ ] Define and implement artifact persistence and CRUD if artifacts remain in scope.
+  - [ ] Require ownership for member writes and administrator override where appropriate.
+#### Consistent API errors
+  - [ ] Define a shared JSON error shape and status-code mapping.
+  - [ ] Replace panic-style handling in request handlers with explicit internal-error responses.
+  - [ ] Add tests for not-found, conflict, validation, internal, unauthenticated, and forbidden errors.
+#### Automated tests
+  - [ ] Add focused course query tests for search, sort allowlists, and pagination boundaries.
+  - [ ] Add lesson validation and CRUD tests, including deletion once implemented.
+  - [ ] Add authentication and authorization tests alongside those features.
+  - [ ] Keep test database setup isolated and deterministic.
+#### API documentation
+  - [ ] Document current routes, query parameters, payloads, and response schemas.
+  - [ ] Record error response shapes and status codes for each endpoint.
+  - [ ] Update [`backend/api_doc.md`](./backend/api_doc.md) whenever an endpoint changes.
+#### Persisted public lessons
+  - [ ] Define how bundled lessons and database lessons coexist during migration.
+  - [ ] Load public lesson lists from the backend API.
+  - [ ] Load lesson content from persisted records and preserve Markdown rendering.
+  - [ ] Add fallback/error behavior and verify old bundled lesson URLs still work.
+#### Course repositories
+  - [ ] Define repository fields, validation, and course relationship.
+  - [ ] Add repository persistence/API support or document the chosen source of truth.
+  - [ ] Replace the repositories-tab placeholder with configured materials and an empty state.
+#### Course description localization
+  - [ ] Choose language selection and fallback rules for README lessons.
+  - [ ] Apply language selection to the description API query.
+  - [ ] Test available, fallback, and missing translations in both supported languages.
+#### Database location
+  - [ ] Define the canonical default database path independent of the current working directory.
+  - [ ] Preserve the `DATA_DIR` override and document its behavior.
+  - [ ] Test startup from the repository root and backend directory without creating divergent databases.
+#### Dashboard and social data
+  - [ ] Identify which dashboard and social views require authenticated user data.
+  - [ ] Replace prototype lists and counts with API-backed user-specific data.
+  - [ ] Add loading, empty, and error states and verify private data is authorization-protected.
 
-## Suggested implementation order
+## Suggested delivery sequence
 
-1. Agree on the persisted resource model and ownership rules; add migrations and expanded seed data.
-2. Implement registration/sign-in, password hashing, token/session middleware, and role-based access tests.
-3. Add profile and content CRUD endpoints with validation, consistent errors, and ownership/admin authorization.
-4. Wire catalogue search, filters, sorting, and pagination to the API; add data-driven landing sections.
-5. Connect the editor, dashboard, and social/profile screens to persisted user data.
-6. Fill the test gaps and update the API documentation as each feature lands.
+1. Agree on user, content, and ownership models; implement migrations and deterministic seed data.
+2. Implement account registration, authentication, and role enforcement with tests.
+3. Add profile, relationship, lesson, and artifact APIs with validation and consistent errors.
+4. Connect course discovery and public lesson pages to persisted API data.
+5. Connect landing, dashboard, editor, and social screens to authenticated data.
+6. Keep tests and [`backend/api_doc.md`](./backend/api_doc.md) current as each API change lands.

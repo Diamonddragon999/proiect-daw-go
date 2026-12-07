@@ -600,26 +600,50 @@ function MobileLessonsExplorer({
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <header className="pb-12 pt-4">
-        <div className="flex justify-end gap-2">
-          <button
-            aria-expanded={searchOpen}
-            aria-label={t.searchLessons}
-            className="grid size-12 place-items-center rounded-2xl bg-(--fmi-accent) text-(--text-700) shadow-sm transition-colors hover:bg-(--navbar-gray)"
-            onClick={() => {
-              if (searchOpen) {
-                setSearch("");
-                setSearchOpen(false);
-              } else {
-                setSearchOpen(true);
-              }
-            }}
-            type="button"
-          >
-            <Search aria-hidden="true" className="size-5" />
-          </button>
+        <div className="flex w-full justify-end gap-2">
+          <div className="flex min-w-0 flex-1 items-center justify-end">
+            <label
+              aria-hidden={!searchOpen}
+              className={`flex h-12 overflow-hidden rounded-l-full border border-r-0 border-(--border) bg-(--fmi-accent) transition-[width,opacity] duration-300 ease-out ${
+                searchOpen ? "w-[calc(100%-3rem)] opacity-100" : "w-0 border-0 opacity-0"
+              }`}
+              htmlFor="lesson-search"
+            >
+              {searchOpen && (
+                <input
+                  autoFocus
+                  className="min-w-0 flex-1 bg-transparent pl-4 pr-4 text-sm text-(--text-900) outline-none placeholder:text-(--text-500)"
+                  id="lesson-search"
+                  onChange={(event) => setSearch(event.target.value)}
+                  placeholder={t.searchLessons}
+                  type="search"
+                  value={search}
+                />
+              )}
+            </label>
+            <button
+              aria-controls="lesson-search"
+              aria-expanded={searchOpen}
+              aria-label={t.searchLessons}
+              className={`grid size-12 place-items-center rounded-full bg-(--fmi-accent) text-(--text-700) shadow-sm transition-colors hover:bg-(--navbar-gray) ${
+                searchOpen ? "rounded-l-none" : ""
+              }`}
+              onClick={() => {
+                if (searchOpen) {
+                  setSearch("");
+                  setSearchOpen(false);
+                } else {
+                  setSearchOpen(true);
+                }
+              }}
+              type="button"
+            >
+              <Search aria-hidden="true" className="size-5" />
+            </button>
+          </div>
           <button
             aria-label={t.newLesson}
-            className="grid size-12 place-items-center rounded-2xl border border-(--fmi-blue) bg-(--fmi-blue) text-white shadow-sm transition-colors hover:brightness-110"
+            className="grid size-12 place-items-center rounded-full border border-(--fmi-blue) bg-(--fmi-blue) text-white shadow-sm transition-colors hover:brightness-110"
             onClick={onNewLesson}
             type="button"
           >
@@ -628,20 +652,6 @@ function MobileLessonsExplorer({
         </div>
         <h2 className="mt-8 text-center text-5xl font-semibold tracking-tight text-(--text-900)">{t.yourLessons}</h2>
       </header>
-      {searchOpen && (
-        <label className="mb-3 flex items-center gap-3 rounded-2xl border border-(--border) bg-background px-4 py-3 text-(--text-600)">
-          <Search aria-hidden="true" className="size-4 shrink-0" />
-          <input
-            aria-label={t.searchLessons}
-            autoFocus
-            className="min-w-0 flex-1 bg-transparent text-sm text-(--text-900) outline-none placeholder:text-(--text-500)"
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder={t.searchLessons}
-            type="search"
-            value={search}
-          />
-        </label>
-      )}
       <div aria-live="polite" className="min-h-0 flex-1 overflow-y-auto pb-2">
         {error && <p className="rounded-xl bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-300" role="alert">{error}</p>}
         {loading && <p className="py-4 text-center text-sm text-(--text-600)" role="status">{t.loading}</p>}

@@ -32,7 +32,7 @@ export default function CourseSearch({
         value={query}
       />
 
-      <div aria-live="polite" className="w-full p-4 flex flex-col gap-4">
+      <div aria-live="polite" className="w-full p-2 flex flex-col gap-6 sm:gap-4 sm:p-4">
         {courses.length === 0 ? (
           <p className="text-(--text-600)">{emptyMessage}</p>
         ) : filteredCourses.length === 0 ? (

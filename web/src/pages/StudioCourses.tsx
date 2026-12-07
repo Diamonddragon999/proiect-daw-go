@@ -11,8 +11,8 @@ export default function StudioCourses() {
 
 	return (
 		<main className="min-h-screen bg-background">
-			<div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-8 px-4 pb-8 pt-8">
-				<header className="flex w-full flex-col items-center gap-2 p-2 text-center">
+			<div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-12 px-0 pb-8 pt-8 sm:gap-8">
+				<header className="flex w-full flex-col items-center gap-4 p-2 text-center sm:gap-2">
 					<h1 className="text-4xl font-bold text-(--text-900)">{text.title}</h1>
 					<p className="text-lg text-(--text-600)">{text.description}</p>
 				</header>

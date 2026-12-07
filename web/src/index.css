@@ -32,6 +32,8 @@
   --border: var(--color-gray-200);
   --navbar-gray: var(--color-gray-100);
   --navbar-gray-highlight: var(--color-slate-300);
+  --social-image-overlay-strong: rgb(0 0 0 / 95%);
+  --social-image-overlay-soft: rgb(0 0 0 / 65%);
 }
 
 @theme inline {
@@ -88,6 +90,8 @@
   --border: #373b43;
   --navbar-gray: #282f39;
   --navbar-gray-highlight: #3a4552;
+  --social-image-overlay-strong: rgb(0 0 0 / 80%);
+  --social-image-overlay-soft: rgb(0 0 0 / 40%);
 }
 
 
@@ -106,6 +110,16 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-mona-sans), sans-serif;
+}
+
+.social-image-overlay {
+  background-image: linear-gradient(
+    to top,
+    var(--social-image-overlay-strong),
+    var(--social-image-overlay-soft),
+    transparent
+  );
+  color: var(--text-white-900);
 }
 
 .course-learning-nav {

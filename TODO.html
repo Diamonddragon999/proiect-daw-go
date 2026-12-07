@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Project scope checklist | FMI-lib</title>
+  <meta name="theme-color" content="#102b53">
+  <title>Project kanban | FMI-lib</title>
   <style>
     @font-face {
       font-family: "Mona Sans";
@@ -12,105 +13,196 @@
       font-display: swap;
     }
 
+    :root {
+      color-scheme: light;
+      font-family: "Mona Sans", system-ui, sans-serif;
+      color: #17233a;
+      background: #f3f6fb;
+    }
     * { box-sizing: border-box; }
     body {
+      min-width: 320px;
       margin: 0;
-      background: #f5f7fb;
-      color: #17233a;
-      font-family: "Mona Sans", system-ui, sans-serif;
-      line-height: 1.6;
+      background:
+        radial-gradient(ellipse at 4% 0%, #dceeff 0, transparent 34rem),
+        radial-gradient(ellipse at 96% 22%, #e8e4ff 0, transparent 30rem),
+        #f3f6fb;
+      line-height: 1.5;
     }
-    a { color: #075fb9; }
+    a { color: #1768ad; }
     a:focus-visible { outline: 3px solid #68aaff; outline-offset: 3px; }
-    .wrap { max-width: 1080px; margin: auto; padding: 32px 24px 72px; }
+    .wrap { max-width: 1440px; margin: auto; padding: 28px 28px 64px; }
     .hero {
-      padding: clamp(24px, 5vw, 48px);
+      position: relative;
+      overflow: hidden;
+      padding: clamp(24px, 5vw, 46px);
       border-radius: 28px;
-      background: #123d72;
+      background: linear-gradient(125deg, #102b53, #155a94 62%, #277cb4);
       color: white;
+      box-shadow: 0 24px 60px #123d7226;
     }
+    .hero::after {
+      position: absolute;
+      right: -100px;
+      bottom: -240px;
+      width: 470px;
+      height: 470px;
+      border: 1px solid #ffffff24;
+      border-radius: 50%;
+      box-shadow: 0 0 0 36px #ffffff0b, 0 0 0 76px #ffffff08;
+      content: "";
+      pointer-events: none;
+    }
+    .hero > * { position: relative; z-index: 1; }
     .eyebrow {
-      margin: 0 0 10px;
+      margin: 0 0 8px;
       color: #b7d8ff;
       font-size: .75rem;
-      font-weight: 700;
-      letter-spacing: .12em;
+      font-weight: 800;
+      letter-spacing: .13em;
       text-transform: uppercase;
     }
-    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.12; }
-    .intro { max-width: 720px; margin: 14px 0 28px; color: #d7e8fb; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; }
+    .intro { max-width: 720px; margin: 14px 0 24px; color: #d7e8fb; }
     .hero a { color: white; }
-    .progress-labels {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      align-items: baseline;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-    .progress-labels strong { font-size: 1.3rem; }
+    .overview { display: flex; align-items: center; gap: 18px; max-width: 680px; }
+    .progress-copy { flex: 1; min-width: 0; }
+    .progress-row { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+    .progress-row strong { font-size: 1.2rem; }
     progress {
       display: block;
       width: 100%;
-      height: 12px;
-      border: 0;
-      border-radius: 999px;
+      height: 11px;
       overflow: hidden;
+      border: 0;
+      border-radius: 99px;
       background: #456b98;
       accent-color: #8bd1ff;
     }
     progress::-webkit-progress-bar { background: #456b98; }
-    progress::-webkit-progress-value { background: #8bd1ff; border-radius: 999px; }
-    progress::-moz-progress-bar { background: #8bd1ff; border-radius: 999px; }
-    .note { margin: 12px 0 0; color: #d7e8fb; font-size: .875rem; }
-    .summary { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0 32px; }
-    .pill {
-      padding: 7px 13px;
-      border: 1px solid #dce5f0;
-      border-radius: 999px;
-      background: white;
-      font-size: .875rem;
-      font-weight: 600;
-    }
-    h2 { margin: 0 0 16px; font-size: 1.55rem; line-height: 1.25; }
-    h3 { margin: 0 0 18px; font-size: 1.1rem; }
-    section { margin-top: 40px; }
-    .card {
-      margin-top: 16px;
-      padding: 24px;
-      border: 1px solid #e0e7f0;
-      border-radius: 20px;
-      background: white;
-      box-shadow: 0 8px 24px #17233a08;
-    }
-    .tasks { list-style: none; padding: 0; margin: 0; }
-    .tasks li { display: flex; gap: 14px; padding: 15px 0; }
-    .tasks li + li { border-top: 1px solid #edf1f6; }
-    .tasks li:first-child { padding-top: 0; }
-    .tasks li:last-child { padding-bottom: 0; }
-    .marker {
+    progress::-webkit-progress-value { border-radius: 99px; background: #8bd1ff; }
+    progress::-moz-progress-bar { border-radius: 99px; background: #8bd1ff; }
+    .total {
       display: grid;
-      flex: 0 0 24px;
-      height: 24px;
-      place-items: center;
-      margin-top: 2px;
-      border: 2px solid #aebdd0;
-      border-radius: 50%;
-      color: white;
-      font-size: .8rem;
-      font-weight: 800;
-      line-height: 1;
+      flex: 0 0 72px;
+      width: 72px;
+      height: 72px;
+      align-content: center;
+      justify-items: center;
+      border: 1px solid #ffffff42;
+      border-radius: 20px;
+      background: #ffffff12;
+      font-size: .72rem;
+      color: #d7e8fb;
     }
-    .done .marker { border-color: #16835d; background: #16835d; }
-    .tasks strong { color: #17233a; }
-    .tasks p { margin: 3px 0 0; color: #526179; font-size: .94rem; }
-    code { overflow-wrap: anywhere; font-size: .9em; }
-    .order { margin: 0; padding-left: 1.4em; color: #526179; }
-    .order li + li { margin-top: 10px; }
-    @media (max-width: 600px) {
-      .wrap { padding: 16px 16px 48px; }
-      .hero { border-radius: 20px; }
-      .card { padding: 20px; }
+    .total strong { color: white; font-size: 1.5rem; line-height: 1.1; }
+    .note { margin: 12px 0 0; color: #d7e8fb; font-size: .84rem; }
+    .board-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin: 32px 2px 14px;
+    }
+    .board-heading h2 { margin: 0; font-size: 1.45rem; }
+    .board-heading p { margin: 4px 0 0; color: #64728a; font-size: .9rem; }
+    .board-link { flex: 0 0 auto; font-size: .88rem; font-weight: 700; }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(270px, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+    .lane {
+      min-width: 0;
+      padding: 13px;
+      border: 1px solid #e1e7f0;
+      border-radius: 20px;
+      background: #e9eef6b8;
+    }
+    .lane-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 5px 13px;
+    }
+    .lane-title { display: flex; align-items: center; gap: 9px; font-size: .98rem; font-weight: 800; }
+    .lane-dot { width: 10px; height: 10px; border-radius: 50%; background: #e6a543; }
+    .doing .lane-dot { background: #6380dc; }
+    .done .lane-dot { background: #28a678; }
+    .count {
+      min-width: 28px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: #dce3ee;
+      color: #526179;
+      font-size: .76rem;
+      font-weight: 800;
+      text-align: center;
+    }
+    .cards { display: grid; gap: 11px; }
+    .task-card {
+      padding: 15px;
+      border: 1px solid #e0e7f0;
+      border-radius: 15px;
+      background: #fff;
+      box-shadow: 0 5px 14px #17233a08;
+    }
+    .task-card h3 { margin: 0 0 10px; font-size: .92rem; line-height: 1.35; }
+    .tag {
+      display: inline-flex;
+      margin: 0 0 9px;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: #edf2ff;
+      color: #5263a8;
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .checks { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .checks li { display: flex; align-items: flex-start; gap: 8px; color: #526179; font-size: .81rem; line-height: 1.4; }
+    .box {
+      flex: 0 0 15px;
+      width: 15px;
+      height: 15px;
+      margin-top: 1px;
+      border: 1.5px solid #d5a44f;
+      border-radius: 4px;
+      background: #fffaf1;
+    }
+    .done .task-card { border-color: #d8ede4; }
+    .done .box { border-color: #27936c; border-radius: 50%; background: #27936c; }
+    .done .checks li { color: #436456; }
+    .empty {
+      display: grid;
+      min-height: 150px;
+      place-items: center;
+      padding: 24px;
+      border: 1px dashed #cbd5e3;
+      border-radius: 15px;
+      color: #78869b;
+      font-size: .88rem;
+      text-align: center;
+    }
+    footer { margin: 22px 4px 0; color: #68758a; font-size: .82rem; }
+    @media (max-width: 980px) {
+      .board { grid-template-columns: repeat(2, minmax(270px, 1fr)); }
+      .todo { grid-column: 1 / -1; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 14px 14px 40px; }
+      .hero { border-radius: 21px; }
+      .board-heading { align-items: flex-start; flex-direction: column; }
+      .board { display: flex; flex-direction: column; }
+      .lane { width: 100%; }
+      .overview { align-items: flex-start; }
+      .total { flex-basis: 62px; width: 62px; height: 62px; border-radius: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
@@ -118,97 +210,231 @@
   <main class="wrap">
     <header class="hero">
       <p class="eyebrow">FMI-lib / Project status</p>
-      <h1>Project scope checklist</h1>
-      <p class="intro">A snapshot of what is in place and what remains, based on the <a href="TODO.md">project checklist</a> and the <a href="docs/Cerin%C8%9Be%20Proiect%20Dezvoltarea%20Aplica%C8%9Biilor%20Web%20%C3%AEn%20Golang.pdf">project requirements</a>.</p>
-      <div class="progress-labels">
-        <span>Checklist progress</span>
-        <strong>30%</strong>
+      <h1>Project kanban</h1>
+      <p class="intro">A task-by-task view of project delivery, assessed against the <a href="docs/Cerin%C8%9Be%20Proiect%20Dezvoltarea%20Aplica%C8%9Biilor%20Web%20%C3%AEn%20Golang.pdf">project requirements</a>. See <a href="TODO.md">TODO.md</a> for detailed context and acceptance notes.</p>
+      <div class="overview">
+        <div class="progress-copy">
+          <div class="progress-row"><span>Checklist progress</span><strong>11%</strong></div>
+          <progress value="9" max="84" aria-label="Checklist progress: 9 of 84 tasks completed">11%</progress>
+          <p class="note">9 complete · 75 to do · 0 in progress · snapshot 6 December 2026</p>
+        </div>
+        <div class="total" aria-label="84 total checklist tasks"><strong>84</strong>total tasks</div>
       </div>
-      <progress value="9" max="30" aria-label="Checklist progress: 9 of 30 items completed">30%</progress>
-      <p class="note">9 of 30 checklist items completed. Each item counts equally; this is not an estimate of effort. Snapshot updated 5 December 2026.</p>
     </header>
 
-    <div class="summary" aria-label="Status summary">
-      <span class="pill">9 completed</span>
-      <span class="pill">21 remaining</span>
-      <span class="pill">Source: TODO.md</span>
+    <div class="board-heading">
+      <div><h2>Delivery board</h2><p>Tasks are grouped by project area; each checklist line is a small, verifiable step.</p></div>
+      <a class="board-link" href="TODO.md">Open full checklist ↗</a>
     </div>
 
-    <section aria-labelledby="done-heading">
-      <h2 id="done-heading">What is already in place</h2>
-      <div class="card">
-        <ul class="tasks done">
-          <li><span class="marker" aria-hidden="true">&#10003;</span><div><strong>Go/Gin backend</strong><p>Routes and handlers are in <a href="backend/application/App.go"><code>App.go</code></a>; database operations and models are in <a href="backend/database/DatabaseManager.go"><code>DatabaseManager.go</code></a>.</p></div></li>
-          <li><span class="marker" aria-hidden="true">&#10003;</span><div><strong>Relational database and migrations</strong><p>SQLite is accessed through <code>database/sql</code>; <code>golang-migrate</code> applies embedded <a href="backend/database/migrations/">migrations</a> at startup.</p></div></li>
-          <li><span class="marker" aria-hidden="true">&#10003;</span><div><strong>Health endpoint and read-only course API</strong><p>Health and course list/detail routes are registered. Course listing validates queries and supports title search, title/newest ordering, and pagination.</p></div></li>
-          <li><span class="marker" aria-hidden="true">&#10003;</span><div><strong>Course catalogue seed data</strong><p>The initial migration inserts 59 course records.</p></div></li>
-          <li><span class="marker" aria-hidden="true">&#10003;</span><div><strong>Guest-facing learning experience</strong><p>A bilingual landing page, local course catalogue/search, course pages, and published Markdown lessons from bundled files are available.</p></div></li>
-          <li><span class="marker" aria-hidden="true">&#10003;</span><div><strong>Course Markdown presentation</strong><p>Descriptions render as styled Markdown; the course hero title uses a smaller semibold style.</p></div></li>
-          <li><span class="marker" aria-hidden="true">&#10003;</span><div><strong>Lesson editor API</strong><p>Lessons can be listed, created and updated in SQLite through the API and studio editor. Public lesson pages still use bundled files.</p></div></li>
-          <li><span class="marker" aria-hidden="true">&#10003;</span><div><strong>Basic client-side learning state</strong><p>Reading progress uses browser local storage. Unsaved editor changes remain in the current editor session, not a persisted user account.</p></div></li>
-          <li><span class="marker" aria-hidden="true">&#10003;</span><div><strong>Build and deployment checks</strong><p>CI runs Go vet, tests and build, plus the frontend build; deployment is gated on CI. A database test covers the seeded README lesson.</p></div></li>
-        </ul>
+    <section class="board" aria-label="Project kanban board">
+      <div class="lane todo">
+        <div class="lane-header"><div class="lane-title"><span class="lane-dot" aria-hidden="true"></span>To do</div><span class="count">75</span></div>
+        <div class="cards">
+          <article class="task-card">
+            <span class="tag">Accounts</span><h3>Account persistence and registration</h3>
+            <ul class="checks">
+              <li><span class="box" aria-hidden="true"></span>Define user model and migration with unique normalized email.</li>
+              <li><span class="box" aria-hidden="true"></span>Validate registration input and return field-level errors.</li>
+              <li><span class="box" aria-hidden="true"></span>Hash passwords with bcrypt or Argon2.</li>
+              <li><span class="box" aria-hidden="true"></span>Add registration/sign-in endpoints and duplicate/invalid credential responses.</li>
+              <li><span class="box" aria-hidden="true"></span>Connect login/sign-up UI with loading, success, and error states.</li>
+              <li><span class="box" aria-hidden="true"></span>Disable provider sign-in until Google/Microsoft authentication exists.</li>
+            </ul>
+          </article>
+          <article class="task-card">
+            <span class="tag">Accounts</span><h3>Session lifecycle</h3>
+            <ul class="checks">
+              <li><span class="box" aria-hidden="true"></span>Choose JWT or encrypted sessions and document the choice.</li>
+              <li><span class="box" aria-hidden="true"></span>Add middleware for credential and expiry validation.</li>
+              <li><span class="box" aria-hidden="true"></span>Implement logout and expiry behavior.</li>
+              <li><span class="box" aria-hidden="true"></span>Test missing, invalid, expired, and valid credentials.</li>
+            </ul>
+          </article>
+          <article class="task-card">
+            <span class="tag">Accounts</span><h3>Roles and authorization</h3>
+            <ul class="checks">
+              <li><span class="box" aria-hidden="true"></span>Define Guest, Member, and Administrator capabilities.</li>
+              <li><span class="box" aria-hidden="true"></span>Persist roles and assign a safe registration default.</li>
+              <li><span class="box" aria-hidden="true"></span>Enforce role checks and test allowed/denied access.</li>
+            </ul>
+          </article>
+          <article class="task-card">
+            <span class="tag">Accounts</span><h3>Profile management</h3>
+            <ul class="checks">
+              <li><span class="box" aria-hidden="true"></span>Persist profile name, description, image reference, and visibility.</li>
+              <li><span class="box" aria-hidden="true"></span>Add validated authenticated read/update endpoints.</li>
+              <li><span class="box" aria-hidden="true"></span>Add profile editing UI and display saved data.</li>
+              <li><span class="box" aria-hidden="true"></span>Enforce visibility rules for other users' profiles.</li>
+            </ul>
+          </article>
+          <article class="task-card">
+            <span class="tag">Accounts</span><h3>User relationships</h3>
+            <ul class="checks">
+              <li><span class="box" aria-hidden="true"></span>Choose follows, approval-based requests, or both.</li>
+              <li><span class="box" aria-hidden="true"></span>Persist relationship states with uniqueness and self-follow constraints.</li>
+              <li><span class="box" aria-hidden="true"></span>Add applicable request, accept/decline, follow, and listing endpoints.</li>
+              <li><span class="box" aria-hidden="true"></span>Enforce private-profile access using accepted relationships.</li>
+            </ul>
+          </article>
+          <article class="task-card">
+            <span class="tag">Catalogue</span><h3>Backend-driven catalogue</h3>
+            <ul class="checks">
+              <li><span class="box" aria-hidden="true"></span>Use <code>GET /api/courses</code> instead of the bundled source.</li>
+              <li><span class="box" aria-hidden="true"></span>Map API records to existing cards without changing presentation.</li>
+              <li><span class="box" aria-hidden="true"></span>Keep language and URL state in sync with catalogue queries.</li>
+            </ul>
+          </article>
+          <article class="task-card">
+            <span class="tag">Catalogue</span><h3>Filtering and sorting</h3>
+            <ul class="checks">
+              <li><span class="box" aria-hidden="true"></span>Confirm course fields and required migrations.</li>
+              <li><span class="box" aria-hidden="true"></span>Add validated category/year/semester filters as supported.</li>
+              <li><span class="box" aria-hidden="true"></span>Add description matching and modification-date ordering.</li>
+              <li><span class="box" aria-hidden="true"></span>Restrict SQL ordering to supported sort keys.</li>
+            </ul>
+          </article>
+          <article class="task-card">
+            <span class="tag">Catalogue</span><h3>Frontend pagination</h3>
+            <ul class="checks">
+              <li><span class="box" aria-hidden="true"></span>Send page/per-page parameters and reset page on filter changes.</li>
+              <li><span class="box" aria-hidden="true"></span>Display current page and total result count.</li>
+              <li><span class="box" aria-hidden="true"></span>Add previous/next controls with boundary states.</li>
+            </ul>
+          </article>
+          <article class="task-card">
+            <span class="tag">Catalogue</span><h3>Request states</h3>
+            <ul class="checks">
+              <li><span class="box" aria-hidden="true"></span>Expose loading and error state from fetch/request logic.</li>
+              <li><span class="box" aria-hidden="true"></span>Render loading, empty, and retryable states on Courses.</li>
+              <li><span class="box" aria-hidden="true"></span>Test successful, empty, and failed catalogue requests.</li>
+            </ul>
+          </article>
+          <article class="task-card">
+            <span class="tag">Content</span><h3>Data-driven landing page</h3>
+            <ul class="checks">
+              <li><span class="box" aria-hidden="true"></span>Choose existing sections for latest or popular content.</li>
+              <li><span class="box" aria-hidden="true"></span>Add backend support for selected content and ordering.</li>
+              <li><span class="box" aria-hidden="true"></span>Connect the page with loading, empty, and error states.</li>
+            </ul>
+          </article>
+          <article class="task-card">
+            <span class="tag">Quality</span><h3>Write validation</h3>
+            <ul class="checks">
+              <li><span class="box" aria-hidden="true"></span>Document shared lesson/resource payload rules.</li>
+              <li><span class="box" aria-hidden="true"></span>Add frontend validation and field-level feedback.</li>
+              <li><span class="box" aria-hidden="true"></span>Test required, malformed, and over-limit API values.</li>
+              <li><span class="box" aria-hidden="true"></span>Align validation and error messages across UI and API.</li>
+            </ul>
+          </article>
+          <article class="task-card">
+            <span class="tag">Quality</span><h3>Seed data</h3>
+            <ul class="checks">
+              <li><span class="box" aria-hidden="true"></span>Agree on entities and relationships for development data.</li>
+              <li><span class="box" aria-hidden="true"></span>Add reversible migrations and fictional users.</li>
+              <li><span class="box" aria-hidden="true"></span>Seed lessons, repositories, and artifacts with valid course references.</li>
+              <li><span class="box" aria-hidden="true"></span>Verify seed up/down without touching user data.</li>
+            </ul>
+          </article>
+          <article class="task-card">
+            <span class="tag">API</span><h3>Resource API and ownership</h3>
+            <ul class="checks">
+              <li><span class="box" aria-hidden="true"></span>Confirm resource types and CRUD scope before schema work.</li>
+              <li><span class="box" aria-hidden="true"></span>Add lesson deletion with not-found and authorization behavior.</li>
+              <li><span class="box" aria-hidden="true"></span>Define artifact persistence and CRUD if in scope.</li>
+              <li><span class="box" aria-hidden="true"></span>Require member ownership and appropriate administrator override.</li>
+            </ul>
+          </article>
+          <article class="task-card">
+            <span class="tag">API</span><h3>Consistent API errors</h3>
+            <ul class="checks">
+              <li><span class="box" aria-hidden="true"></span>Define shared JSON error shape and status mapping.</li>
+              <li><span class="box" aria-hidden="true"></span>Replace panic-style handler errors with explicit responses.</li>
+              <li><span class="box" aria-hidden="true"></span>Test not-found, conflict, validation, internal, unauthenticated, and forbidden errors.</li>
+            </ul>
+          </article>
+          <article class="task-card">
+            <span class="tag">Quality</span><h3>Automated tests</h3>
+            <ul class="checks">
+              <li><span class="box" aria-hidden="true"></span>Test course search, sort allowlists, and pagination boundaries.</li>
+              <li><span class="box" aria-hidden="true"></span>Test lesson validation and CRUD, including deletion.</li>
+              <li><span class="box" aria-hidden="true"></span>Add authentication/authorization tests alongside those features.</li>
+              <li><span class="box" aria-hidden="true"></span>Keep test database setup isolated and deterministic.</li>
+            </ul>
+          </article>
+          <article class="task-card">
+            <span class="tag">Docs</span><h3>API documentation</h3>
+            <ul class="checks">
+              <li><span class="box" aria-hidden="true"></span>Document routes, query parameters, payloads, and response schemas.</li>
+              <li><span class="box" aria-hidden="true"></span>Record error shapes and status codes per endpoint.</li>
+              <li><span class="box" aria-hidden="true"></span>Update <code>backend/api_doc.md</code> when endpoints change.</li>
+            </ul>
+          </article>
+          <article class="task-card">
+            <span class="tag">Content</span><h3>Persisted public lessons</h3>
+            <ul class="checks">
+              <li><span class="box" aria-hidden="true"></span>Define coexistence/migration plan for bundled and database lessons.</li>
+              <li><span class="box" aria-hidden="true"></span>Load public lesson lists from the backend.</li>
+              <li><span class="box" aria-hidden="true"></span>Load persisted content and preserve Markdown rendering.</li>
+              <li><span class="box" aria-hidden="true"></span>Add fallback behavior and verify existing lesson URLs.</li>
+            </ul>
+          </article>
+          <article class="task-card">
+            <span class="tag">Content</span><h3>Course repositories</h3>
+            <ul class="checks">
+              <li><span class="box" aria-hidden="true"></span>Define repository fields, validation, and course relationship.</li>
+              <li><span class="box" aria-hidden="true"></span>Add persistence/API support or document source of truth.</li>
+              <li><span class="box" aria-hidden="true"></span>Replace tab placeholder with materials and an empty state.</li>
+            </ul>
+          </article>
+          <article class="task-card">
+            <span class="tag">Content</span><h3>Course description localization</h3>
+            <ul class="checks">
+              <li><span class="box" aria-hidden="true"></span>Choose language selection and README fallback rules.</li>
+              <li><span class="box" aria-hidden="true"></span>Apply language selection to the description API query.</li>
+              <li><span class="box" aria-hidden="true"></span>Test available, fallback, and missing translations in both languages.</li>
+            </ul>
+          </article>
+          <article class="task-card">
+            <span class="tag">Infrastructure</span><h3>Database location</h3>
+            <ul class="checks">
+              <li><span class="box" aria-hidden="true"></span>Choose canonical default path independent of working directory.</li>
+              <li><span class="box" aria-hidden="true"></span>Preserve and document the <code>DATA_DIR</code> override.</li>
+              <li><span class="box" aria-hidden="true"></span>Test startup from root and backend without divergent databases.</li>
+            </ul>
+          </article>
+          <article class="task-card">
+            <span class="tag">Frontend</span><h3>Dashboard and social data</h3>
+            <ul class="checks">
+              <li><span class="box" aria-hidden="true"></span>Identify views requiring authenticated user data.</li>
+              <li><span class="box" aria-hidden="true"></span>Replace prototype lists/counts with user-specific API data.</li>
+              <li><span class="box" aria-hidden="true"></span>Add request states and protect private data.</li>
+            </ul>
+          </article>
+        </div>
       </div>
-    </section>
 
-    <section aria-labelledby="remaining-heading">
-      <h2 id="remaining-heading">Requirements and remaining work</h2>
-      <div class="card">
-        <h3>1. Users, authentication, and access control</h3>
-        <ul class="tasks">
-          <li><span class="marker" aria-hidden="true"></span><div><strong>Implement account storage and registration/sign-in.</strong><p>The login/sign-up screen and Google/Microsoft options are UI-only; there is no user model or authentication endpoint.</p></div></li>
-          <li><span class="marker" aria-hidden="true"></span><div><strong>Add secure authentication.</strong><p>Implement JWT or encrypted sessions, password hashing, session validation middleware, and logout/expiry behavior.</p></div></li>
-          <li><span class="marker" aria-hidden="true"></span><div><strong>Add roles and RBAC.</strong><p>Define Guest, Member, and Administrator permissions and enforce them in middleware and protected routes.</p></div></li>
-          <li><span class="marker" aria-hidden="true"></span><div><strong>Add profile management.</strong><p>Persist and edit name, email, description, and profile image; implement public/private visibility rules.</p></div></li>
-          <li><span class="marker" aria-hidden="true"></span><div><strong>Add user relationships.</strong><p>Implement following and/or join requests and enforce private-profile access rules.</p></div></li>
-        </ul>
+      <div class="lane doing">
+        <div class="lane-header"><div class="lane-title"><span class="lane-dot" aria-hidden="true"></span>In progress</div><span class="count">0</span></div>
+        <div class="empty">No tasks are marked in progress.<br>Move a task here when implementation starts.</div>
       </div>
-      <div class="card">
-        <h3>2. Search, filtering, sorting, and pagination</h3>
-        <ul class="tasks">
-          <li><span class="marker" aria-hidden="true"></span><div><strong>Connect the catalogue page to <code>GET /api/courses</code>.</strong><p>The current page filters a bundled static catalogue in the browser.</p></div></li>
-          <li><span class="marker" aria-hidden="true"></span><div><strong>Add domain-appropriate filters and sort options.</strong><p>The API supports title matching and title/newest ordering. Add applicable category/year/semester filters and modification-date ordering; popularity, votes, price, or rating need a defined product model.</p></div></li>
-          <li><span class="marker" aria-hidden="true"></span><div><strong>Expose pagination in the frontend.</strong><p>The API accepts <code>page</code> and <code>per_page</code>, but the course UI does not request or display paged results.</p></div></li>
-          <li><span class="marker" aria-hidden="true"></span><div><strong>Handle loading, empty, and API error states.</strong><p>The shared <code>useFetch</code> helper converts failed requests to <code>null</code> without exposing the error.</p></div></li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>3. Landing page, validation, and test data</h3>
-        <ul class="tasks">
-          <li><span class="marker" aria-hidden="true"></span><div><strong>Make landing-page “latest” or “popular” content data-driven.</strong><p>The landing page currently presents static catalogue information and promotional sections.</p></div></li>
-          <li><span class="marker" aria-hidden="true"></span><div><strong>Complete write-payload validation on both client and server.</strong><p>Lesson create/update endpoints have server-side validation; verify client-side validation and add validation for future resources.</p></div></li>
-          <li><span class="marker" aria-hidden="true"></span><div><strong>Expand coherent seed data with the domain model.</strong><p>Course rows and one README lesson are seeded, but users, roles, profiles, artifacts, and relationships are not persisted or seeded.</p></div></li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>4. Backend API and project readiness</h3>
-        <ul class="tasks">
-          <li><span class="marker" aria-hidden="true"></span><div><strong>Complete the core resource API.</strong><p>Course reads and lesson list/create/read/update exist; define remaining operations, including lesson deletion and artifacts if applicable, with ownership and administrator checks.</p></div></li>
-          <li><span class="marker" aria-hidden="true"></span><div><strong>Complete standardized API errors.</strong><p>Return consistent responses for not-found, internal, authentication, and authorization failures; some handlers currently use a panic helper.</p></div></li>
-          <li><span class="marker" aria-hidden="true"></span><div><strong>Expand automated tests.</strong><p>Add focused tests for validation, pagination, CRUD, authentication, and authorization beyond the seeded README database test.</p></div></li>
-          <li><span class="marker" aria-hidden="true"></span><div><strong>Keep API documentation current.</strong><p>Update <a href="backend/api_doc.md"><code>backend/api_doc.md</code></a> to match implemented routes, payloads, and status codes.</p></div></li>
-          <li><span class="marker" aria-hidden="true"></span><div><strong>Connect public lessons to persisted content.</strong><p>The editor saves to the backend, but public course and lesson pages still load their lesson list and content from bundled MDX files.</p></div></li>
-          <li><span class="marker" aria-hidden="true"></span><div><strong>Connect course repositories.</strong><p>The repositories tab currently shows a placeholder rather than configured external materials.</p></div></li>
-          <li><span class="marker" aria-hidden="true"></span><div><strong>Complete course description localization.</strong><p>The API selects a <code>README.md</code> lesson without language filtering. Define and implement language selection and fallback; missing descriptions and request errors now have distinct frontend states.</p></div></li>
-          <li><span class="marker" aria-hidden="true"></span><div><strong>Use a consistent database location.</strong><p>The default <code>DATA_DIR</code> depends on the backend's working directory. Document and enforce a consistent configuration without overwriting existing data.</p></div></li>
-          <li><span class="marker" aria-hidden="true"></span><div><strong>Replace prototype dashboard/social data.</strong><p>Connect these screens and the editor to authenticated user data once the account and content APIs exist.</p></div></li>
-        </ul>
-      </div>
-    </section>
 
-    <section aria-labelledby="order-heading">
-      <h2 id="order-heading">Suggested implementation order</h2>
-      <div class="card">
-        <ol class="order">
-          <li>Agree on the persisted resource model and ownership rules; add migrations and expanded seed data.</li>
-          <li>Implement registration/sign-in, password hashing, token/session middleware, and role-based access tests.</li>
-          <li>Add profile and content CRUD endpoints with validation, consistent errors, and ownership/admin authorization.</li>
-          <li>Wire catalogue search, filters, sorting, and pagination to the API; add data-driven landing sections.</li>
-          <li>Connect the editor, dashboard, and social/profile screens to persisted user data.</li>
-          <li>Fill the test gaps and update the API documentation as each feature lands.</li>
-        </ol>
+      <div class="lane done">
+        <div class="lane-header"><div class="lane-title"><span class="lane-dot" aria-hidden="true"></span>Done</div><span class="count">9</span></div>
+        <div class="cards">
+          <article class="task-card"><span class="tag">Backend</span><h3>Go/Gin backend</h3><ul class="checks"><li><span class="box" aria-hidden="true"></span>Routes and handlers; database operations and models.</li></ul></article>
+          <article class="task-card"><span class="tag">Backend</span><h3>SQLite and migrations</h3><ul class="checks"><li><span class="box" aria-hidden="true"></span>Relational database schema and migrations.</li></ul></article>
+          <article class="task-card"><span class="tag">Backend</span><h3>Health and course read API</h3><ul class="checks"><li><span class="box" aria-hidden="true"></span>Health, course list/detail, search, ordering, and pagination.</li></ul></article>
+          <article class="task-card"><span class="tag">Data</span><h3>Course catalogue seed</h3><ul class="checks"><li><span class="box" aria-hidden="true"></span>59 seeded course records.</li></ul></article>
+          <article class="task-card"><span class="tag">Frontend</span><h3>Guest learning experience</h3><ul class="checks"><li><span class="box" aria-hidden="true"></span>Bilingual landing, local catalogue/search, course pages, and bundled lessons.</li></ul></article>
+          <article class="task-card"><span class="tag">Frontend</span><h3>Course Markdown presentation</h3><ul class="checks"><li><span class="box" aria-hidden="true"></span>Styled Markdown descriptions and course heading presentation.</li></ul></article>
+          <article class="task-card"><span class="tag">Backend</span><h3>Lesson editor API</h3><ul class="checks"><li><span class="box" aria-hidden="true"></span>Lesson list, create, and update through API/editor.</li></ul></article>
+          <article class="task-card"><span class="tag">Frontend</span><h3>Client-side learning state</h3><ul class="checks"><li><span class="box" aria-hidden="true"></span>Reading progress stored in browser local storage.</li></ul></article>
+          <article class="task-card"><span class="tag">Delivery</span><h3>Build and deployment checks</h3><ul class="checks"><li><span class="box" aria-hidden="true"></span>CI tests/builds and deployment gate.</li></ul></article>
+        </div>
       </div>
     </section>
+    <footer>Assessment snapshot: 6 December 2026. Each checkbox represents one independently verifiable task; progress does not estimate effort. See <a href="TODO.md">TODO.md</a> for full descriptions and sequencing.</footer>
   </main>
 </body>
 </html>
