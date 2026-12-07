@@ -23,7 +23,8 @@ export default function LearningAgentLogo({
                     <path d="M60 23C72 23 81 32 81 44C81 56 72 65 60 65C48 65 39 56 39 44C39 32 48 23 60 23Z" strokeOpacity=".25" strokeWidth=".7" />
                     <path d="M60 29C68 28.5 75.5 36 75 44C75.5 52 68 59.5 60 59C52 59.5 44.5 52 45 44C44.5 36 52 28.5 60 29Z" strokeOpacity=".6" strokeWidth="1" />
                 </g>
-                <circle cx="60" cy="44" r="9" fill="var(--game-ink)" fillOpacity=".1" strokeOpacity=".8" strokeWidth="1.2" />
+                <circle className="doxys-logo-ping" cx="60" cy="44" r="9" strokeOpacity=".5" strokeWidth="1" />
+                <circle className="doxys-logo-core" cx="60" cy="44" r="9" fill="var(--game-ink)" fillOpacity=".1" strokeOpacity=".8" strokeWidth="1.2" />
             </g>
         </svg>
     );

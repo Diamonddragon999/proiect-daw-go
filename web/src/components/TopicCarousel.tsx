@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Dictionary, Language } from "@/i18n";
 
@@ -153,12 +153,50 @@ export default function TopicCarousel({
 }) {
     const railRef = useRef<HTMLDivElement>(null);
 
+    const sectionRef = useRef<HTMLElement>(null);
+    const barRef = useRef<HTMLDivElement>(null);
+
     const move = (direction: -1 | 1) => {
         railRef.current?.scrollBy({ left: direction * 316, behavior: "smooth" });
     };
 
+    // Pin the section while page scroll drives the rail sideways, then release it.
+    useEffect(() => {
+        const section = sectionRef.current;
+        const rail = railRef.current;
+        if (!section || !rail) return;
+        const update = () => {
+            const max = rail.scrollWidth - rail.clientWidth;
+            const height = `${(section.firstElementChild as HTMLElement).offsetHeight + max}px`;
+            if (section.style.height !== height) section.style.height = height;
+            const travelled = Math.min(Math.max(-section.getBoundingClientRect().top, 0), max);
+            rail.scrollLeft = travelled;
+            if (barRef.current) barRef.current.style.transform = `scaleX(${max ? travelled / max : 0})`;
+            // cards settle (fade, rise, grow) as they travel in from the right edge
+            const reach = window.innerWidth * 0.3;
+            for (const card of Array.from(rail.children) as HTMLElement[]) {
+                const t = Math.min(Math.max((window.innerWidth - card.getBoundingClientRect().left) / reach, 0), 1);
+                card.style.opacity = String(0.35 + 0.65 * t);
+                card.style.transform = `translateY(${(1 - t) * 24}px) scale(${0.94 + 0.06 * t})`;
+            }
+        };
+        update();
+        // copy changes with the language, which changes heights and the rail width without any scroll
+        const observer = new ResizeObserver(update);
+        observer.observe(section.firstElementChild as HTMLElement);
+        observer.observe(rail);
+        window.addEventListener("scroll", update, { passive: true });
+        window.addEventListener("resize", update);
+        return () => {
+            observer.disconnect();
+            window.removeEventListener("scroll", update);
+            window.removeEventListener("resize", update);
+        };
+    }, []);
+
     return (
-        <section className="overflow-hidden py-12 sm:py-16">
+        <section ref={sectionRef}>
+            <div className="sticky top-0 flex flex-col justify-center overflow-hidden pt-28 pb-12">
             <div className="mx-auto mb-10 flex max-w-6xl flex-col gap-6 px-6 md:flex-row md:items-end md:justify-between">
                 <div className="max-w-3xl">
                     <h2 className="text-4xl leading-[1.05] font-normal tracking-tight text-(--text-900) text-balance sm:text-5xl lg:text-6xl">
@@ -190,12 +228,12 @@ export default function TopicCarousel({
 
             <div
                 ref={railRef}
-                className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-pl-6 px-6 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden min-[1344px]:scroll-pl-[calc((100vw-72rem)/2)] min-[1344px]:px-[calc((100vw-72rem)/2)]"
+                className="flex gap-4 overflow-x-auto overflow-y-hidden scroll-pl-6 px-6 pt-8 pb-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden min-[1344px]:scroll-pl-[calc((100vw-72rem)/2)] min-[1344px]:px-[calc((100vw-72rem)/2)]"
             >
                 {topicOrder.map((key, index) => (
                     <article
                         key={key}
-                        className={`${shades[index % shades.length]} relative flex h-[380px] w-[286px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[2rem] p-7 text-white`}
+                        className={`${shades[index % shades.length]} relative flex h-[380px] w-[286px] topic-card shrink-0 flex-col justify-between overflow-hidden rounded-[2rem] p-7 text-white`}
                     >
                         <div>
                             <span className="font-mono text-xs tracking-widest text-white/50">
@@ -221,12 +259,16 @@ export default function TopicCarousel({
                     </article>
                 ))}
 
-                <article className="flex h-[380px] w-[286px] shrink-0 snap-start flex-col justify-between rounded-[2rem] border-2 border-dashed border-(--fmi-blue)/40 p-7 text-(--text-900) dark:border-(--fmi-light-blue)/40">
+                <article className="topic-card flex h-[380px] w-[286px] shrink-0 flex-col justify-between rounded-[2rem] border-2 border-dashed border-(--fmi-blue)/40 p-7 text-(--text-900) dark:border-(--fmi-light-blue)/40">
                     <span className="font-mono text-xs tracking-widest text-(--text-500)">+</span>
                     <p className="text-2xl leading-tight font-semibold tracking-tight text-balance">
                         {text.home.topics_more}
                     </p>
                 </article>
+            </div>
+            <div className="mx-auto mt-6 h-0.5 w-[calc(100%-3rem)] max-w-6xl bg-(--border)">
+                <div ref={barRef} style={{ transform: "scaleX(0)" }} className="h-full origin-left bg-(--fmi-blue) dark:bg-(--fmi-light-blue)" />
+            </div>
             </div>
         </section>
     );
