@@ -106,7 +106,9 @@
         "secondary_text": "FMI-lib is your centralized platform for everything related to university. From GitHub repositories to personalized lessons, this is the place where you will find them.",
         "cta_courses": "Explore courses",
         "cta_contribute": "Contribute materials",
-        "scroll_prompt": "Scroll to discover"
+        "scroll_prompt": "Scroll to discover",
+        "image_alt": "FMI Platform Preview",
+        "ink_words": ["study", "exam", "notes"]
     },
     "about": {
         "title": "About FMI-lib",

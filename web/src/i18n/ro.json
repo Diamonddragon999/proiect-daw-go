@@ -106,7 +106,9 @@
         "secondary_text": "FMI-lib este platforma ta centralizată pentru tot ce ține de facultate. De la repository-uri de pe GitHub până la lecții personalizate, acesta este locul în care le vei găsi.",
         "cta_courses": "Descoperă cursurile",
         "cta_contribute": "Contribuie",
-        "scroll_prompt": "Derulează pentru a descoperi"
+        "scroll_prompt": "Derulează pentru a descoperi",
+        "image_alt": "Previzualizare a platformei FMI",
+        "ink_words": ["resursele", "examenele", "notițele"]
     },
     "about": {
         "title": "Despre FMI-lib",
