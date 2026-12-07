@@ -10,23 +10,9 @@
 }
 
 
-@font-face {
-  font-family: "Caveat";
-  src: url("./fonts/Caveat-latin-ext.woff2") format("woff2");
-  font-weight: 500 700;
-  font-display: swap;
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-  font-family: "Caveat";
-  src: url("./fonts/Caveat-latin.woff2") format("woff2");
-  font-weight: 500 700;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
 :root {
   --ink-warm: #ffe08a;
+  --edge: cubic-bezier(0.65, 0, 0.35, 1);
   --font-mona-sans: "Mona Sans";
   --background: #f7f7f7;
   --fmi-accent: #ffffff;
@@ -56,7 +42,6 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-mona-sans);
-  --font-hand: "Caveat", cursive;
   --font-mono: var(--font-jetbrains-mono);
 }
 
@@ -311,9 +296,21 @@ body {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: none; }
 }
+@property --draw {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --wipe {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
 .ink-mark,
-.ink-eraser,
-.ink-hand {
+.ink-pen,
+.ink-eraser {
   opacity: 0;
 }
 
@@ -321,64 +318,115 @@ body {
   background: linear-gradient(90deg, #f7b6c2 0 62%, #2a5bd7 62% 100%);
 }
 
-.ink-strike,
-.ink-mark-path {
-  /* the gap must outlast the path: a gap of 1 leaves a round-cap dot at the path start */
-  stroke-dasharray: 1 2;
-  stroke-dashoffset: 1;
+.ink-pen {
+  background: linear-gradient(90deg, #1b2a4a 0 22%, var(--ink-mark) 22% 100%);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .ink-base { animation: ink-base 11s linear 0s 1 both; }
-  .ink-mark { animation: ink-mark 11s linear 0s 1 both; }
-  .ink-mark-path { animation: ink-mark-draw 11s var(--ease) 0s 1 both; }
-  .ink-eraser { animation: ink-eraser 11s linear 0s 1 both; }
-  .ink-hand { animation: ink-hand 11s ease-out 0s 1 both; }
-  .ink-strike-a { animation: ink-strike-a 11s ease-out 0s 1 both; }
-  .ink-strike-b { animation: ink-strike-b 11s ease-out 0s 1 both; }
+/*
+  Pen and eraser are the same tilted block and cut the same slanted edge, so the highlight is drawn
+  and rubbed out along one line, left to right. The edge leans 0.12em per 0.85em of height (8deg).
+*/
+.ink-mark {
+  --wipe: -6%;
+  --draw: -6%;
+  clip-path: polygon(
+    calc(var(--wipe) + 0.12em) -0.3em,
+    calc(var(--draw) + 0.12em) -0.3em,
+    calc(var(--draw) - 0.12em) 1.4em,
+    calc(var(--wipe) - 0.12em) 1.4em
+  );
 }
 
-/* 0-10 plain, 10-18 highlight, 24-34 eraser, 36-46 handwriting, 54-64 strike, 70-80 original returns */
-@keyframes ink-base {
-  0%, 10% { color: white; clip-path: inset(-0.1em 0 -0.1em 0); }
-  14%, 24% { color: var(--fmi-blue); clip-path: inset(-0.1em 0 -0.1em 0); }
-  34%, 36% { color: var(--fmi-blue); clip-path: inset(-0.1em 0 -0.1em 100%); }
-  36.1%, 69.9% { color: white; clip-path: inset(-0.1em 0 -0.1em 100%); }
-  70% { color: white; clip-path: inset(-0.1em 100% -0.1em 0); }
-  80%, 100% { color: white; clip-path: inset(-0.1em 0 -0.1em 0); }
+.ink-print {
+  transition: color 300ms ease;
 }
 
-@keyframes ink-mark {
-  0%, 24% { opacity: 1; clip-path: inset(-0.2em 0 -0.2em 0); }
-  34% { opacity: 1; clip-path: inset(-0.2em 0 -0.2em 100%); }
-  34.1%, 100% { opacity: 0; clip-path: inset(-0.2em 0 -0.2em 100%); }
+.ink[data-phase="erase"] .ink-print {
+  --wipe: -6%;
+  clip-path: polygon(
+    calc(var(--wipe) + 0.12em) -0.3em,
+    calc(100% + 0.4em) -0.3em,
+    calc(100% + 0.4em) 1.4em,
+    calc(var(--wipe) - 0.12em) 1.4em
+  );
 }
 
-@keyframes ink-mark-draw {
-  0%, 10% { stroke-dashoffset: 1; }
-  18%, 100% { stroke-dashoffset: 0; }
-}
-@keyframes ink-eraser {
-  0%, 23% { opacity: 0; left: 0; }
-  24% { opacity: 1; left: 0; }
-  34% { opacity: 1; left: 100%; }
-  36%, 100% { opacity: 0; left: 100%; }
+.ink[data-phase="write"] .ink-print {
+  transition: none;
 }
 
-@keyframes ink-hand {
-  0%, 36% { opacity: 1; clip-path: inset(-0.3em 100% -0.3em 0); }
-  46%, 68% { opacity: 1; clip-path: inset(-0.3em -0.3em -0.3em 0); }
-  74%, 100% { opacity: 0; clip-path: inset(-0.3em -0.3em -0.3em 0); }
+.ink[data-phase="mark"] .ink-print,
+.ink[data-phase="erase"] .ink-print {
+  color: #0b3b82;
 }
 
-@keyframes ink-strike-a {
-  0%, 54% { stroke-dashoffset: 1; }
-  60%, 100% { stroke-dashoffset: 0; }
+.ink[data-phase="mark"] .ink-mark,
+.ink[data-phase="erase"] .ink-mark,
+.ink[data-phase="write"] .ink-mark {
+  opacity: 1;
 }
 
-@keyframes ink-strike-b {
-  0%, 58% { stroke-dashoffset: 1; }
-  64%, 100% { stroke-dashoffset: 0; }
+.ink[data-phase="mark"] .ink-mark {
+  animation: ink-draw 600ms var(--edge) both;
+}
+
+.ink[data-phase="mark"] .ink-pen {
+  animation: ink-pen-x 600ms var(--edge) both, ink-tool-fade 600ms linear both;
+}
+
+.ink[data-phase="erase"] .ink-mark,
+.ink[data-phase="write"] .ink-mark {
+  --draw: 106%;
+}
+
+/* typing starts before the gum is done, so the new letters appear right behind it */
+.ink[data-phase="erase"] .ink-mark,
+.ink[data-phase="write"] .ink-mark,
+.ink[data-phase="erase"] .ink-print {
+  animation: ink-wipe 700ms var(--edge) both;
+}
+
+.ink[data-phase="erase"] .ink-eraser,
+.ink[data-phase="write"] .ink-eraser {
+  animation: ink-eraser-x 700ms var(--edge) both, ink-tool-fade 700ms linear both;
+}
+
+.ink-letter {
+  display: inline-block;
+  animation: ink-letter-in 300ms cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  animation-delay: calc(var(--k, 0) * 45ms);
+}
+
+@keyframes ink-draw {
+  from { --draw: -6%; }
+  to { --draw: 106%; }
+}
+
+@keyframes ink-wipe {
+  from { --wipe: -6%; }
+  to { --wipe: 106%; }
+}
+
+@keyframes ink-pen-x {
+  from { left: -6%; }
+  to { left: 106%; }
+}
+
+@keyframes ink-eraser-x {
+  from { left: -6%; }
+  to { left: 106%; }
+}
+
+@keyframes ink-tool-fade {
+  0% { opacity: 0; }
+  12%, 88% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes ink-letter-in {
+  from { opacity: 0; transform: translateY(0.3em) rotate(-6deg) scale(0.85); }
+  60% { opacity: 1; }
+  to { opacity: 1; transform: none; }
 }
 @layer components {
   .card {

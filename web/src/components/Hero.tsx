@@ -12,7 +12,7 @@ export default function Hero({ text, language }: { text: Dictionary; language: L
                 <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full">
                     <div key={language} className="flex flex-col items-center gap-6 text-center lg:items-start lg:text-left">
                         <div className="gap-2 flex flex-col">
-                        <HeroHeadline text={text.hero.main_text} />
+                        <HeroHeadline text={text.hero.main_text} inkWords={text.hero.ink_words} />
                         <p style={{ "--d": "450ms" } as React.CSSProperties} className="hero-fade mx-auto max-w-xl text-lg text-(--text-white-900) leading-relaxed lg:mx-0">
                             {text.hero.secondary_text.replace("-","\u2011")}
                         </p>
@@ -40,14 +40,14 @@ export default function Hero({ text, language }: { text: Dictionary; language: L
 // shortcut: the second word carries the ink markup in both languages, give it its own flag if a headline changes
 const INK_WORD_INDEX = 1;
 
-function HeroHeadline({ text }: { text: string }) {
+function HeroHeadline({ text, inkWords }: { text: string; inkWords: readonly string[] }) {
     return (
         <h1 className="text-5xl lg:text-6xl tracking-tight leading-[1.1] text-balance text-white">
             {text.replace("-", "\u2011").split(" ").map((word, i) => (
                 <Fragment key={i}>
                     {i > 0 && " "}
                     {i === INK_WORD_INDEX ? (
-                        <InkWord word={word} index={i} />
+                        <InkWord words={inkWords} index={i} />
                     ) : (
                         <span
                             className="hero-word -my-[0.08em] inline-block overflow-hidden py-[0.08em] align-bottom"
