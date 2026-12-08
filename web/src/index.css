@@ -456,6 +456,34 @@ body {
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .widget-jiggle {
+    animation: widget-jiggle 0.28s ease-in-out infinite alternate;
+    animation-delay: calc(var(--j, 0) * -0.09s);
+  }
+
+  .fade-in {
+    animation: fade-in 220ms ease-out both;
+  }
+
+  .pop-in {
+    animation: pop-in 380ms var(--ease) both;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.94); }
+}
+
+@keyframes widget-jiggle {
+  from { transform: rotate(calc(var(--jiggle, 1.2deg) * -1)); }
+  to { transform: rotate(var(--jiggle, 1.2deg)); }
+}
+
 .editor-scrollbar-hidden {
   scrollbar-width: none;
   -ms-overflow-style: none;

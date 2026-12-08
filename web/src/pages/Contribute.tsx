@@ -1,4 +1,6 @@
 import { Link, useParams } from "react-router-dom";
+import BackgroundArtwork from "@/components/BackgroundArtwork";
+import Reveal from "@/components/Reveal";
 import { dictionaries, isLanguage } from "@/i18n";
 
 export default function Contribute() {
@@ -8,78 +10,76 @@ export default function Contribute() {
   const text = dictionaries[lang].contribute;
 
   return (
-    <main className="min-h-screen bg-background px-6 pb-24 pt-36 text-(--text-900)">
-      <div className="mx-auto max-w-6xl">
-        <header className="mb-16 max-w-3xl">
-          <p className="mb-4 text-sm font-semibold tracking-[0.16em] text-(--text-500)">
-            FMI-lib
-          </p>
-          <h1 className="text-4xl leading-[1.05] font-normal tracking-tight text-balance sm:text-5xl lg:text-6xl">
-            {text.title}
-          </h1>
-          <p className="mt-5 text-lg leading-relaxed text-(--text-600) sm:text-xl">
-            {text.description}
-          </p>
-        </header>
+    <main className="min-h-screen bg-background text-(--text-900)">
+      <section className="relative isolate overflow-hidden bg-(--fmi-blue) px-6 pt-32 pb-14 text-center text-white selection:bg-white selection:text-black sm:pt-36 sm:pb-16">
+        <BackgroundArtwork variant="social-rings" />
+        <h1 className="hero-fade mx-auto max-w-4xl text-5xl leading-[1.1] font-normal tracking-tight text-balance lg:text-6xl">
+          {text.title}
+        </h1>
+      </section>
 
-        <section>
-          <div className="mb-8 max-w-2xl">
-            <p className="mb-4 text-sm font-semibold tracking-[0.16em] text-(--text-500)">
-              {text.ways_title}
-            </p>
-            <h2 className="text-3xl leading-tight font-normal tracking-tight text-(--text-900) sm:text-4xl">
+      <section className="px-6 py-20 sm:py-28">
+        <div className="mx-auto max-w-6xl">
+          <Reveal className="mx-auto mb-14 max-w-3xl text-center">
+            <p className="text-xl leading-relaxed text-(--text-600)">{text.description}</p>
+          </Reveal>
+          <Reveal className="mb-12 max-w-3xl">
+            <p className="mb-4 text-sm font-semibold tracking-[0.16em] text-(--text-500)">{text.ways_title}</p>
+            <h2 className="text-4xl leading-[1.05] font-normal tracking-tight text-balance sm:text-5xl">
               {text.preview_title}
             </h2>
-          </div>
-          <div className="grid gap-5 md:grid-cols-3">
-            {text.ways.map((way, index) => (
-              <article
-                key={way.title}
-                className="flex min-h-64 flex-col rounded-[2rem] bg-(--fmi-blue) p-7 text-white sm:p-8"
-              >
-                <span className="mb-8 text-sm font-semibold tracking-widest text-white/70">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mb-3 text-xl font-semibold tracking-tight sm:text-2xl">
-                  {way.title}
-                </h3>
-                <p className="leading-relaxed text-white/85">{way.description}</p>
-              </article>
+          </Reveal>
+          <div className="grid gap-5 md:grid-cols-3 sm:gap-7">
+            {text.ways.map((way, i) => (
+              <Reveal key={way.title} delay={i * 100} className="flex">
+                <article className="flex min-h-64 w-full flex-col rounded-[1.5rem] border border-(--border) bg-(--fmi-accent) p-7 transition-[border-color] duration-150 hover:border-(--fmi-blue) sm:p-8">
+                  <span className="mb-8 font-mono text-sm tracking-widest text-(--fmi-blue) dark:text-(--fmi-light-blue)">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mb-3 text-xl font-semibold tracking-tight sm:text-2xl">{way.title}</h3>
+                  <p className="leading-relaxed text-(--text-600)">{way.description}</p>
+                </article>
+              </Reveal>
             ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="mt-20 rounded-[2rem] bg-(--fmi-blue) p-8 text-white sm:p-10 lg:p-12">
-          <div className="mb-8 max-w-2xl">
-            <p className="mb-4 text-sm font-semibold tracking-[0.16em] text-white/70">
-              FMI-lib
-            </p>
-            <h2 className="text-3xl leading-tight font-normal tracking-tight sm:text-4xl">
+      <section className="px-6 pb-20 sm:pb-28">
+        <div className="mx-auto max-w-6xl">
+          <Reveal className="mb-12 max-w-3xl">
+            <h2 className="text-4xl leading-[1.05] font-normal tracking-tight text-balance sm:text-5xl">
               {text.how_title}
             </h2>
-          </div>
-          <ol className="grid gap-6 md:grid-cols-3">
-            {text.steps.map((step, index) => (
-              <li key={step} className="border-t border-white/20 pt-5">
-                <span className="mb-4 block text-sm font-semibold tracking-widest text-white/70">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <p className="leading-relaxed text-white/90">{step}</p>
-              </li>
+          </Reveal>
+          <ol className="grid gap-8 border-t border-(--border) pt-8 md:grid-cols-3 md:gap-10">
+            {text.steps.map((step, i) => (
+              <Reveal key={step} delay={i * 100}>
+                <li>
+                  <span className="mb-4 block font-mono text-sm tracking-widest text-(--fmi-blue) dark:text-(--fmi-light-blue)">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <p className="text-lg leading-relaxed text-(--text-600)">{step}</p>
+                </li>
+              </Reveal>
             ))}
           </ol>
-        </section>
+        </div>
+      </section>
 
-        <section className="mt-8 rounded-[2rem] border border-(--border) bg-(--fmi-accent) p-7 sm:p-9">
-          <h2 className="mb-3 text-2xl font-semibold tracking-tight text-(--text-900)">
-            {text.guidelines_title}
-          </h2>
-          <p className="max-w-4xl leading-relaxed text-(--text-600)">
-            {text.guidelines}
-          </p>
-        </section>
+      <section className="px-3 pb-16 sm:px-5">
+        <Reveal className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-(--fmi-blue) px-6 py-12 text-white sm:px-12 sm:py-16">
+          <BackgroundArtwork variant="social-rings" />
+          <div className="relative z-10 max-w-3xl">
+            <h2 className="mb-4 text-3xl leading-tight font-normal tracking-tight sm:text-4xl">
+              {text.guidelines_title}
+            </h2>
+            <p className="text-lg leading-relaxed text-white/80">{text.guidelines}</p>
+          </div>
+        </Reveal>
 
-        <div className="mt-10 flex flex-wrap gap-4">
+        {/* debug buttons, kept as they were */}
+        <div className="mx-auto mt-10 flex max-w-6xl flex-wrap gap-4 px-3 sm:px-0">
           <Link
             to={`/${lang}/studio/editor`}
             className="rounded-4xl bg-white px-6 py-3.5 font-semibold text-(--fmi-blue) ring-1 ring-inset ring-white/30 transition-opacity hover:opacity-90"
@@ -107,7 +107,7 @@ export default function Contribute() {
             {text.repository_link}
           </a>
         </div>
-      </div>
+      </section>
     </main>
   );
 }

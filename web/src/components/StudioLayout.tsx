@@ -9,9 +9,9 @@ import {
   Sun,
   UserRound,
   UsersRound,
-  X,
 } from "lucide-react";
 import { Link, Outlet, useLocation, useNavigate, useParams } from "react-router-dom";
+import AccountSettingsModal from "@/components/AccountSettingsModal";
 import { dictionaries, isLanguage } from "@/i18n";
 
 function SidebarTooltip({
@@ -226,32 +226,18 @@ export default function StudioLayout() {
       </aside>
 
       {accountSettingsOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) setAccountSettingsOpen(false);
+        <AccountSettingsModal
+          text={text}
+          lang={lang}
+          isDark={isDark}
+          onSetDark={(dark) => dark !== isDark && toggleTheme()}
+          onSetLanguage={(next) => navigate(location.pathname.replace(`/${lang}`, `/${next}`))}
+          onEditDashboard={() => {
+            setAccountSettingsOpen(false);
+            navigate(`/${lang}/studio?edit`);
           }}
-        >
-          <section
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="account-settings-title"
-            className="relative min-h-40 w-full max-w-md rounded-4xl bg-(--fmi-accent) shadow-xl"
-          >
-            <h2 id="account-settings-title" className="sr-only">
-              {text.account_settings}
-            </h2>
-            <button
-              type="button"
-              autoFocus
-              onClick={() => setAccountSettingsOpen(false)}
-              aria-label={text.close_settings}
-              className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full text-(--text-600) transition-colors hover:bg-(--navbar-gray) hover:text-(--text-900)"
-            >
-              <X aria-hidden="true" className="size-5" />
-            </button>
-          </section>
-        </div>
+          onClose={() => setAccountSettingsOpen(false)}
+        />
       )}
 
       <div className="min-h-screen px-4 pb-24 pt-4 md:pl-[108px] md:pr-4 md:pb-0 md:pt-0">

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { Link, useParams } from "react-router-dom";
 import CourseMessage, { courseMessageActionClass } from "@/components/CourseMessage";
 import { courses, lessons } from "@/data/courseCatalog";
-import { readLessonProgress, saveLessonProgress } from "@/data/lessonProgress";
+import { readLessonProgress, saveLastLesson, saveLessonProgress } from "@/data/lessonProgress";
 import { dictionaries, isLanguage } from "@/i18n";
 
 export default function LessonDetail() {
@@ -26,6 +26,7 @@ export default function LessonDetail() {
   useEffect(() => {
     if (!isLanguage(lang) || !courseId || !lessonId || !lesson) return;
 
+    saveLastLesson(lang, courseId, lessonId);
     const savedProgress = readLessonProgress(lang, courseId, lessonId);
     const updateProgress = () => {
       const article = articleRef.current;

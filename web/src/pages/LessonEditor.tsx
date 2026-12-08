@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import {
   ArrowLeft,
   Check,
+  ChevronRight,
   Eye,
   FileText,
   Folder,
@@ -588,8 +589,12 @@ function EditView({
   );
 }
 
+const fieldClass =
+  "w-full rounded-2xl border border-transparent bg-(--navbar-gray) px-4 py-3 text-(--text-900) outline-none transition-[border-color,box-shadow] placeholder:text-(--text-500) hover:border-(--border) focus:border-(--fmi-blue) focus:ring-4 focus:ring-(--fmi-blue)/15";
+
 function ModalFrame({
   title,
+  subtitle,
   closeLabel,
   onClose,
   onSubmit,
@@ -599,6 +604,7 @@ function ModalFrame({
   children,
 }: {
   title: string;
+  subtitle?: string;
   closeLabel: string;
   onClose: () => void;
   onSubmit?: () => void;
@@ -609,7 +615,7 @@ function ModalFrame({
 }) {
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-0 backdrop-blur-[3px] md:p-4"
+      className="fade-in fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-0 backdrop-blur-[3px] md:p-4"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -622,10 +628,13 @@ function ModalFrame({
           event.preventDefault();
           onSubmit?.();
         }}
-        className={`flex flex-col overflow-hidden rounded-none bg-(--fmi-accent) text-(--text-900) shadow-2xl md:rounded-[2rem] ${sizeClass}`}
+        className={`pop-in flex flex-col overflow-hidden rounded-none bg-(--fmi-accent) text-(--text-900) shadow-2xl md:rounded-[2rem] ${sizeClass}`}
       >
-        <header className="flex items-center justify-between gap-4 px-4 py-3 md:px-7 md:py-5">
-          <h2 className="text-xl font-semibold tracking-tight md:text-2xl">{title}</h2>
+        <header className="flex items-center gap-4 px-4 py-3 md:px-7 md:py-5">
+          <div className="min-w-0 flex-1">
+            <h2 className="truncate text-xl font-semibold tracking-tight md:text-2xl">{title}</h2>
+            {subtitle && <p className="truncate text-sm text-(--text-600)">{subtitle}</p>}
+          </div>
           <div className="flex items-center gap-2">
             {headerAction}
             <button
@@ -638,8 +647,9 @@ function ModalFrame({
             </button>
           </div>
         </header>
+        <div className="mx-4 h-px bg-(--border) md:mx-7" />
         <div className="flex min-h-0 flex-1 flex-col">{children}</div>
-        {footer && <footer className="px-7 py-4">{footer}</footer>}
+        {footer && <footer className="border-t border-(--border) px-4 py-4 md:px-7">{footer}</footer>}
       </form>
     </div>
   );
@@ -736,16 +746,19 @@ function BrowseLessonsModal({
     }, new Map()),
   );
 
+  const lessonLabel = (count: number) => t.lessonCount.replace("{n}", String(count));
+
   return (
     <ModalFrame
       title={t.browse}
+      subtitle={t.browseSubtitle}
       closeLabel={t.close}
       onClose={onClose}
       headerAction={
         <button
           type="button"
           onClick={onNewLesson}
-          className="inline-flex items-center gap-2 rounded-full bg-(--fmi-blue) px-3 py-2 text-sm font-medium text-white transition-colors hover:brightness-110"
+          className="inline-flex items-center gap-2 rounded-full bg-(--fmi-blue) px-4 py-2 text-sm font-semibold text-white shadow-sm transition-[filter,scale] hover:brightness-110 active:scale-[0.97]"
         >
           <Plus aria-hidden="true" className="size-4" />
           <span className="hidden sm:inline">{t.newLesson}</span>
@@ -754,18 +767,18 @@ function BrowseLessonsModal({
       sizeClass="h-dvh max-h-dvh w-full max-w-full md:h-[46rem] md:max-h-[86vh] md:w-[76rem] md:max-w-[92vw]"
     >
       <div className="flex min-h-0 flex-1 flex-col md:flex-row">
-        <aside className="flex max-h-[36vh] w-full shrink-0 flex-col gap-3 border-b border-(--border) bg-(--fmi-accent) p-4 md:max-h-none md:w-80 md:gap-4 md:border-b-0 md:border-r md:p-5">
-          <label className="flex items-center gap-2 rounded-2xl bg-(--navbar-gray) px-3 py-2 text-sm text-(--text-600) shadow-sm">
-            <Search aria-hidden="true" className="size-4 shrink-0" />
+        <aside className="flex max-h-[36vh] w-full shrink-0 flex-col gap-3 border-b border-(--border) bg-(--navbar-gray)/40 p-4 md:max-h-none md:w-80 md:gap-4 md:border-b-0 md:border-r md:p-5">
+          <label className="relative block">
+            <Search aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-(--text-500)" />
             <input
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder={t.searchCourses}
               aria-label={t.searchCourses}
-              className="min-w-0 flex-1 bg-transparent text-(--text-900) outline-none placeholder:text-(--text-600)"
+              className="w-full rounded-2xl border border-transparent bg-(--fmi-accent) py-2.5 pr-3 pl-10 text-sm text-(--text-900) shadow-sm ring-1 ring-(--border) outline-none transition-[border-color,box-shadow] placeholder:text-(--text-500) focus:border-(--fmi-blue) focus:ring-4 focus:ring-(--fmi-blue)/15"
             />
           </label>
-          <div className="editor-scrollbar-hidden flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto shadow-[inset_0_-8px_10px_-10px_rgba(15,23,42,0.28)]">
+          <div className="editor-scrollbar-hidden flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto">
             {visibleCourses.length === 0 && <p className="px-3 py-2 text-sm text-(--text-600)">{t.noCourseMatch}</p>}
             {visibleCourses.map((item) => {
               const isActive = item.slug === course;
@@ -775,17 +788,25 @@ function BrowseLessonsModal({
                   type="button"
                   onClick={() => onCourseChange(item.slug)}
                   aria-pressed={isActive}
-                  className={`flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition-colors ${
+                  className={`group flex w-full items-center gap-3 rounded-2xl p-1.5 pr-3 text-left text-sm transition-colors ${
                     isActive
-                      ? "bg-(--navbar-gray-highlight) font-medium text-(--text-900) shadow-sm"
-                      : "text-(--text-800) hover:bg-(--navbar-gray-highlight)"
+                      ? "bg-(--fmi-accent) font-semibold text-(--text-900) shadow-sm ring-1 ring-(--border)"
+                      : "text-(--text-700) hover:bg-(--navbar-gray-highlight)/60 hover:text-(--text-900)"
                   }`}
                 >
-                  {isActive ? (
-                    <FolderOpen aria-hidden="true" className="size-4 shrink-0" />
-                  ) : (
-                    <Folder aria-hidden="true" className="size-4 shrink-0 text-(--text-600)" />
-                  )}
+                  <span
+                    className={`grid size-8 shrink-0 place-items-center rounded-xl transition-colors ${
+                      isActive
+                        ? "bg-(--fmi-blue) text-white shadow-sm"
+                        : "bg-(--navbar-gray) text-(--text-600) group-hover:text-(--text-900)"
+                    }`}
+                  >
+                    {isActive ? (
+                      <FolderOpen aria-hidden="true" className="size-4" />
+                    ) : (
+                      <Folder aria-hidden="true" className="size-4" />
+                    )}
+                  </span>
                   <span className="min-w-0 truncate">{item.title[language]}</span>
                 </button>
               );
@@ -794,57 +815,98 @@ function BrowseLessonsModal({
         </aside>
 
         <section className="flex min-h-0 min-w-0 flex-1 flex-col">
-          <div className="border-b-[0.5px] border-(--border) px-4 py-4 md:px-9 md:py-6">
-            <p className="text-xs font-semibold uppercase tracking-wide text-(--text-600)">{t.course}</p>
-            <h3 className="text-xl font-normal">{selected?.title[language]}</h3>
+          <div className="flex items-center justify-between gap-4 border-b border-(--border) px-4 py-4 md:px-9 md:py-5">
+            <div className="min-w-0">
+              <p className="text-xs font-semibold uppercase tracking-wide text-(--text-600)">{t.course}</p>
+              <h3 className="truncate text-xl font-semibold tracking-tight">{selected?.title[language]}</h3>
+            </div>
+            {!loading && !error && lessons.length > 0 && (
+              <span className="shrink-0 rounded-full bg-(--navbar-gray) px-3 py-1 text-xs font-semibold text-(--text-700)">
+                {lessonLabel(lessons.length)}
+              </span>
+            )}
           </div>
-          <div className="editor-scrollbar-hidden min-h-0 flex-1 overflow-y-auto px-4 py-4 md:px-9 md:py-7 shadow-[inset_0_-8px_10px_-10px_rgba(15,23,42,0.28)]">
-            {loading && <p className="text-sm text-(--text-600)">{t.loading}</p>}
-            {error && <p className="text-sm text-red-600">{error}</p>}
+          <div className="editor-scrollbar-hidden min-h-0 flex-1 overflow-y-auto px-4 py-4 md:px-9 md:py-6">
+            {loading && (
+              <div aria-label={t.loading} role="status" className="flex flex-col gap-2">
+                {[0, 1, 2, 3].map((i) => (
+                  <div key={i} className="flex animate-pulse items-center gap-3 rounded-2xl p-3">
+                    <span className="size-10 rounded-xl bg-(--navbar-gray)" />
+                    <span className="flex flex-1 flex-col gap-2">
+                      <span className="h-3 w-2/5 rounded-full bg-(--navbar-gray)" />
+                      <span className="h-2.5 w-3/5 rounded-full bg-(--navbar-gray)/70" />
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+            {error && (
+              <p role="alert" className="rounded-2xl bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-400">
+                {error}
+              </p>
+            )}
             {!loading && !error && lessons.length === 0 && !readme && (
-              <p className="text-sm text-(--text-600)">{t.noLessons}</p>
+              <div className="flex h-full min-h-60 flex-col items-center justify-center gap-4 text-center">
+                <span className="grid size-14 place-items-center rounded-3xl bg-(--navbar-gray) text-(--text-600)">
+                  <FileText aria-hidden="true" className="size-6" />
+                </span>
+                <p className="max-w-xs text-sm text-(--text-600)">{t.noLessons}</p>
+                <button
+                  type="button"
+                  onClick={onNewLesson}
+                  className="inline-flex items-center gap-2 rounded-full bg-(--fmi-blue) px-4 py-2 text-sm font-semibold text-white transition-[filter] hover:brightness-110"
+                >
+                  <Plus aria-hidden="true" className="size-4" />
+                  {t.newLesson}
+                </button>
+              </div>
             )}
             {readme && (
               <button
                 type="button"
                 onClick={() => onOpenLesson(readme)}
-                className="mb-7 flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors hover:bg-(--navbar-gray)"
+                className="group mb-7 flex w-full items-center gap-3 rounded-2xl border border-(--border) bg-(--navbar-gray)/50 p-3 text-left transition-[background-color,border-color] hover:border-(--fmi-blue)/50 hover:bg-(--navbar-gray)"
               >
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-(--navbar-gray) text-(--text-700)">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-(--fmi-blue)/10 text-(--fmi-blue) dark:bg-(--fmi-light-blue)/15 dark:text-(--fmi-light-blue)">
                   <Info aria-hidden="true" className="size-5" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-medium text-(--text-900)">README.md</span>
-                  <span className="mt-0.5 block truncate text-xs text-(--text-600)">{t.course}</span>
+                  <span className="block truncate text-sm font-semibold text-(--text-900)">README.md</span>
+                  <span className="mt-0.5 block truncate text-xs text-(--text-600)">{t.courseOverview}</span>
                 </span>
-                <span className="rounded-md bg-(--navbar-gray) px-2 py-1 text-xs font-medium uppercase text-(--text-600)">
+                <span className="rounded-full bg-(--fmi-accent) px-2.5 py-1 text-xs font-semibold uppercase text-(--text-700) ring-1 ring-(--border)">
                   {readme.language}
                 </span>
+                <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-(--text-500) transition-transform group-hover:translate-x-0.5" />
               </button>
             )}
             {groups.map(([category, items]) => (
-              <div key={category} className="mb-8">
-                <h4 className="mb-2 px-3 text-xs font-semibold uppercase tracking-wide text-(--text-600)">{category}</h4>
+              <div key={category} className="mb-8 last:mb-0">
+                <h4 className="mb-2 flex items-center gap-2 px-3 text-xs font-semibold uppercase tracking-wide text-(--text-600)">
+                  {category}
+                  <span className="rounded-full bg-(--navbar-gray) px-2 py-0.5 text-[0.65rem] tabular-nums">{items.length}</span>
+                </h4>
                 <div className="flex flex-col gap-1">
                   {items.map((lesson) => (
                     <button
                       key={lesson.slug}
                       type="button"
                       onClick={() => onOpenLesson(lesson)}
-                      className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors hover:bg-(--navbar-gray)"
+                      className="group flex w-full items-center gap-3 rounded-2xl p-3 text-left transition-colors hover:bg-(--navbar-gray)"
                     >
-                      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg text-(--text-600)">
+                      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-(--navbar-gray) text-(--text-600) transition-colors group-hover:bg-(--fmi-blue) group-hover:text-white">
                         <FileText aria-hidden="true" className="size-5" />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-medium text-(--text-900)">{lesson.title}</span>
+                        <span className="block truncate text-sm font-semibold text-(--text-900)">{lesson.title}</span>
                         {lesson.description && (
                           <span className="mt-0.5 block truncate text-xs text-(--text-600)">{lesson.description}</span>
                         )}
                       </span>
-                      <span className="rounded-md bg-(--navbar-gray) px-2 py-1 text-xs font-medium uppercase text-(--text-600)">
+                      <span className="rounded-full bg-(--navbar-gray) px-2.5 py-1 text-xs font-semibold uppercase text-(--text-700) transition-colors group-hover:bg-(--fmi-accent)">
                         {lesson.language}
                       </span>
+                      <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-(--text-500) opacity-0 transition-[opacity,translate] group-hover:translate-x-0.5 group-hover:opacity-100" />
                     </button>
                   ))}
                 </div>
@@ -948,6 +1010,7 @@ function NewLessonModal({
   };
 
   const sections: SettingsSection[] = ["course", "basics", "metadata", "summary"];
+  const stepLabels = { course: t.course, basics: t.stepBasics, metadata: t.details, summary: t.stepReview };
   const modalTitle =
     section === "course"
       ? t.courseStageTitle
@@ -998,62 +1061,107 @@ function NewLessonModal({
   return (
     <ModalFrame
       title={modalTitle}
+      subtitle={`${sections.indexOf(section) + 1} / ${sections.length}`}
       closeLabel={t.close}
       onClose={onClose}
       onSubmit={advance}
-      sizeClass="h-[40rem] max-h-[82vh] w-[60rem] max-w-[92vw]"
+      sizeClass="h-dvh max-h-dvh w-full max-w-full md:h-[42rem] md:max-h-[88vh] md:w-[60rem] md:max-w-[92vw]"
       footer={
         <div className="flex items-center justify-between gap-3">
-          <p className="min-h-5 text-sm text-red-600">{error}</p>
-          <div className="flex items-center gap-2">
+          <p role="alert" className="min-h-5 min-w-0 flex-1 text-sm text-red-600 dark:text-red-400">
+            {error}
+          </p>
+          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={() =>
                 section === "course" ? onClose() : setSection(sections[sections.indexOf(section) - 1])
               }
-              className="rounded-4xl px-5 py-2.5 text-sm transition-colors hover:bg-(--navbar-gray-highlight)"
+              className="inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-medium text-(--text-700) transition-colors hover:bg-(--navbar-gray)"
             >
+              {section !== "course" && <ArrowLeft aria-hidden="true" className="size-4" />}
               {section === "course" ? t.cancel : t.back}
             </button>
             <button
               type="submit"
               disabled={!canAdvance || submitting}
-              className="rounded-4xl bg-(--fmi-blue) px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-full bg-(--fmi-blue) px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-[filter,scale,opacity] hover:brightness-110 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:brightness-100"
             >
               {section === "summary" ? (submitting ? t.creating : t.create) : t.next}
+              {section === "summary" ? (
+                <Check aria-hidden="true" className="size-4" />
+              ) : (
+                <ChevronRight aria-hidden="true" className="size-4" />
+              )}
             </button>
           </div>
         </div>
       }
     >
-      <div className="editor-scrollbar-hidden min-h-0 flex-1 overflow-y-auto px-8 py-8">
-        <div
-          aria-hidden="true"
-          className="relative isolate mb-7 flex min-h-28 items-center gap-4 overflow-hidden rounded-3xl bg-(--fmi-blue) px-6 py-5 text-white"
-        >
-          <span className="pointer-events-none absolute -right-7 -top-14 size-44 rounded-full border-[22px] border-white/10" />
-          <span className="pointer-events-none absolute -bottom-16 right-20 size-36 rounded-full border border-white/15" />
-          <span className="relative min-w-0">
+      <div key={section} className="hero-fade editor-scrollbar-hidden min-h-0 flex-1 overflow-y-auto px-4 py-6 md:px-8 md:py-7">
+        <div className="relative isolate mb-7 flex flex-col gap-5 overflow-hidden rounded-3xl bg-(--fmi-blue) px-6 py-5 text-white">
+          <span aria-hidden="true" className="pointer-events-none absolute -right-7 -top-14 -z-10 size-44 rounded-full border-[22px] border-white/10" />
+          <span aria-hidden="true" className="pointer-events-none absolute -bottom-16 right-20 -z-10 size-36 rounded-full border border-white/15" />
+          <span className="min-w-0">
             <span className="block text-base font-semibold">{art.title}</span>
             <span className="mt-1 block max-w-sm text-sm leading-5 text-white/75">{art.hint}</span>
           </span>
+          <ol aria-label={t.lessonSteps} className="flex items-center">
+            {sections.map((step, index) => {
+              const current = sections.indexOf(section);
+              const done = index < current;
+              const active = index === current;
+              return (
+                <li key={step} className={`flex items-center ${index < sections.length - 1 ? "flex-1" : ""}`}>
+                  <button
+                    type="button"
+                    disabled={index > current}
+                    onClick={() => setSection(step)}
+                    aria-current={active ? "step" : undefined}
+                    className="group flex items-center gap-2.5 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-white disabled:cursor-default"
+                  >
+                    <span
+                      className={`grid size-8 shrink-0 place-items-center rounded-full text-xs font-bold transition-colors ${
+                        active
+                          ? "bg-white text-(--fmi-blue) shadow-sm ring-4 ring-white/25"
+                          : done
+                            ? "bg-white/25 text-white"
+                            : "bg-white/10 text-white/60"
+                      }`}
+                    >
+                      {done ? <Check aria-hidden="true" className="size-4" strokeWidth={3} /> : index + 1}
+                    </span>
+                    <span className={`hidden text-sm sm:block ${active ? "font-semibold text-white" : "text-white/70"}`}>
+                      {stepLabels[step]}
+                    </span>
+                  </button>
+                  {index < sections.length - 1 && (
+                    <span
+                      aria-hidden="true"
+                      className={`mx-3 h-0.5 flex-1 rounded-full transition-colors ${done ? "bg-white/60" : "bg-white/20"}`}
+                    />
+                  )}
+                </li>
+              );
+            })}
+          </ol>
         </div>
 
         {section === "course" && (
           <div className="flex flex-col gap-4">
-            <label className="flex items-center gap-2 rounded-xl bg-(--fmi-accent) px-3 py-2.5 text-sm text-(--text-600) shadow-sm">
-              <Search aria-hidden="true" className="size-4 shrink-0" />
+            <label className="relative block">
+              <Search aria-hidden="true" className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-(--text-500)" />
               <input
                 value={courseSearch}
                 onChange={(event) => setCourseSearch(event.target.value)}
                 placeholder={t.searchCourses}
                 aria-label={t.searchCourses}
-                className="min-w-0 flex-1 bg-transparent text-(--text-900) outline-none placeholder:text-(--text-600)"
+                className={`${fieldClass} pl-11`}
               />
             </label>
             <nav
               aria-label={t.course}
-              className="editor-scrollbar-hidden max-h-64 overflow-y-auto rounded-2xl bg-(--fmi-accent) p-3"
+              className="editor-scrollbar-hidden max-h-72 overflow-y-auto rounded-3xl bg-(--navbar-gray)/60 p-3"
             >
               {courseGroups.length === 0 && (
                 <p className="px-2 py-3 text-sm text-(--text-600)">{t.noCourseMatch}</p>
@@ -1072,21 +1180,32 @@ function NewLessonModal({
                           type="button"
                           onClick={() => setCourseSlug(course.slug)}
                           aria-pressed={isSelected}
-                          className={`flex min-h-24 min-w-0 flex-col items-start rounded-xl border border-transparent p-3 text-left transition-colors ${
+                          className={`flex min-h-24 min-w-0 flex-col items-start rounded-2xl border-2 p-3 text-left transition-[border-color,background-color,box-shadow] ${
                             isSelected
-                              ? "border-(--fmi-accent) bg-(--navbar-gray-highlight) font-medium text-(--text-900) shadow-sm"
-                              : "text-(--text-800) hover:bg-(--navbar-gray-highlight)"
+                              ? "border-(--fmi-blue) bg-(--fmi-accent) font-medium text-(--text-900) shadow-sm"
+                              : "border-transparent bg-(--fmi-accent)/60 text-(--text-800) hover:bg-(--fmi-accent) hover:shadow-sm"
                           }`}
                         >
                           <span className="flex w-full items-center justify-between gap-2">
-                            {isSelected ? (
-                              <FolderOpen aria-hidden="true" className="size-5 shrink-0 text-(--text-700)" />
-                            ) : (
-                              <Folder aria-hidden="true" className="size-5 shrink-0 text-(--text-600)" />
-                            )}
-                            {isSelected && (
-                              <Check aria-hidden="true" className="size-4 shrink-0 text-(--text-700)" />
-                            )}
+                            <span
+                              className={`grid size-8 place-items-center rounded-xl transition-colors ${
+                                isSelected ? "bg-(--fmi-blue) text-white" : "bg-(--navbar-gray) text-(--text-600)"
+                              }`}
+                            >
+                              {isSelected ? (
+                                <FolderOpen aria-hidden="true" className="size-4" />
+                              ) : (
+                                <Folder aria-hidden="true" className="size-4" />
+                              )}
+                            </span>
+                            <span
+                              aria-hidden="true"
+                              className={`grid size-5 place-items-center rounded-full bg-(--fmi-blue) text-white transition-all ${
+                                isSelected ? "scale-100" : "scale-50 opacity-0"
+                              }`}
+                            >
+                              <Check className="size-3" strokeWidth={3} />
+                            </span>
                           </span>
                           <span className="mt-2 block w-full truncate text-sm font-medium">
                             {course.title[language]}
@@ -1112,7 +1231,7 @@ function NewLessonModal({
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
                 placeholder={t.titlePlaceholder}
-                className="w-full rounded-xl border border-(--border) bg-(--background) px-4 py-3 outline-none transition focus:border-(--fmi-blue) focus:ring-2 focus:ring-(--fmi-blue)/15"
+                className={fieldClass}
               />
             </SettingRow>
             <div>
@@ -1139,15 +1258,23 @@ function NewLessonModal({
                       type="button"
                       onClick={() => setLessonType(type.value)}
                       aria-pressed={isSelected}
-                      className={`flex min-h-40 flex-col items-start rounded-2xl border p-4 text-left transition ${
+                      className={`relative flex min-h-40 flex-col items-start rounded-3xl border-2 p-4 text-left transition-[border-color,background-color] ${
                         isSelected
-                          ? "border-(--fmi-blue) bg-(--navbar-gray-highlight) shadow-sm"
-                          : "border-(--border) bg-(--fmi-accent) hover:bg-(--navbar-gray)"
+                          ? "border-(--fmi-blue) bg-(--navbar-gray)"
+                          : "border-transparent bg-(--navbar-gray) hover:border-(--border)"
                       }`}
                     >
                       <span
                         aria-hidden="true"
-                        className="flex h-16 w-full flex-col justify-center gap-2 rounded-xl border border-(--border) bg-(--background) px-3"
+                        className={`absolute top-3 right-3 grid size-5 place-items-center rounded-full bg-(--fmi-blue) text-white transition-all ${
+                          isSelected ? "scale-100" : "scale-50 opacity-0"
+                        }`}
+                      >
+                        <Check className="size-3" strokeWidth={3} />
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="flex h-16 w-full flex-col justify-center gap-2 rounded-2xl bg-(--fmi-accent) px-3 shadow-sm"
                       >
                         <span className="h-2 w-2/5 rounded-full bg-(--text-500)/30" />
                         {type.value === "material-description" ? (
@@ -1177,27 +1304,47 @@ function NewLessonModal({
         {section === "metadata" && (
           <div className="flex flex-col gap-6">
             <SettingRow label={t.language}>
-              <div className="flex w-fit rounded-4xl bg-(--navbar-gray) p-1 text-sm">
-                {(["en", "ro"] as const).map((code) => (
-                  <button
-                    key={code}
-                    type="button"
-                    onClick={() => setLessonLanguage(code)}
-                    aria-pressed={lessonLanguage === code}
-                    className={`rounded-4xl px-4 py-1.5 uppercase transition-colors ${
-                      lessonLanguage === code ? "bg-(--fmi-accent) font-medium shadow-sm" : "text-(--text-600)"
-                    }`}
-                  >
-                    {code}
-                  </button>
-                ))}
+              <div className="grid gap-3 sm:grid-cols-2">
+                {(["ro", "en"] as const).map((code) => {
+                  const isSelected = lessonLanguage === code;
+                  return (
+                    <button
+                      key={code}
+                      type="button"
+                      onClick={() => setLessonLanguage(code)}
+                      aria-pressed={isSelected}
+                      className={`flex items-center gap-3 rounded-2xl border-2 p-3 text-left transition-[border-color] ${
+                        isSelected
+                          ? "border-(--fmi-blue) bg-(--navbar-gray)"
+                          : "border-transparent bg-(--navbar-gray) hover:border-(--border)"
+                      }`}
+                    >
+                      <span
+                        className={`grid size-9 place-items-center rounded-xl text-xs font-bold uppercase transition-colors ${
+                          isSelected ? "bg-(--fmi-blue) text-white" : "bg-(--fmi-accent) text-(--text-600)"
+                        }`}
+                      >
+                        {code}
+                      </span>
+                      <span className="flex-1 text-sm font-medium">{code === "ro" ? "Română" : "English"}</span>
+                      <span
+                        aria-hidden="true"
+                        className={`grid size-5 place-items-center rounded-full bg-(--fmi-blue) text-white transition-all ${
+                          isSelected ? "scale-100" : "scale-50 opacity-0"
+                        }`}
+                      >
+                        <Check className="size-3" strokeWidth={3} />
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </SettingRow>
             <SettingRow label={t.category}>
               <input
                 value={category}
                 onChange={(event) => setCategory(event.target.value)}
-                className="w-full rounded-xl border border-(--border) bg-(--background) px-4 py-3 outline-none transition focus:border-(--fmi-blue) focus:ring-2 focus:ring-(--fmi-blue)/15"
+                className={fieldClass}
               />
             </SettingRow>
             <SettingRow label={t.description}>
@@ -1206,10 +1353,10 @@ function NewLessonModal({
                 value={description}
                 onChange={(event) => setDescription(event.target.value)}
                 placeholder={t.descriptionPlaceholder}
-                className="w-full resize-none rounded-xl border border-(--border) bg-(--background) px-4 py-3 outline-none transition focus:border-(--fmi-blue) focus:ring-2 focus:ring-(--fmi-blue)/15"
+                className={`${fieldClass} resize-none`}
               />
             </SettingRow>
-            <label className="flex cursor-pointer items-start gap-3 rounded-xl bg-(--navbar-gray) p-3.5">
+            <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-(--navbar-gray) p-4">
               <input
                 type="checkbox"
                 checked={autoTranslate}
@@ -1227,15 +1374,15 @@ function NewLessonModal({
         {section === "summary" && (
           <div className="space-y-4">
             <h3 className="mb-4 text-sm font-semibold text-(--text-900)">{t.review}</h3>
-            <div className="rounded-2xl bg-(--navbar-gray) p-4">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="text-xs font-medium text-(--text-600)">{t.course}</p>
-                  <p className="mt-1 text-base font-semibold text-(--text-900)">
-                    {selectedCourse?.title[language] ?? courseSlug}
-                  </p>
-                </div>
-                <FolderOpen aria-hidden="true" className="mt-1 size-5 shrink-0 text-(--text-600)" />
+            <div className="flex items-center gap-4 rounded-3xl bg-(--navbar-gray) p-4">
+              <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-(--fmi-blue) text-white shadow-sm">
+                <FolderOpen aria-hidden="true" className="size-5" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-xs font-medium text-(--text-600)">{t.course}</p>
+                <p className="truncate text-base font-semibold text-(--text-900)">
+                  {selectedCourse?.title[language] ?? courseSlug}
+                </p>
               </div>
             </div>
             <dl className="grid gap-3 sm:grid-cols-2">
@@ -1245,7 +1392,7 @@ function NewLessonModal({
               <SummaryItem label={t.category} value={category.trim() || t.general} />
               <SummaryItem label={t.autoTranslate} value={autoTranslate ? t.enabled : t.disabled} />
             </dl>
-            <div className="rounded-2xl border border-(--border) bg-(--fmi-accent) p-4">
+            <div className="rounded-2xl border border-(--border) p-4">
               <p className="text-xs font-medium text-(--text-600)">{t.description}</p>
               <p className="mt-1 text-sm leading-6 text-(--text-900)">
                 {description.trim() || t.summaryDescriptionEmpty}
@@ -1260,7 +1407,7 @@ function NewLessonModal({
 
 function SummaryItem({ label, value }: { label: string; value: string }) {
   return (
-    <div className="min-w-0 rounded-xl bg-(--navbar-gray) p-3.5">
+    <div className="min-w-0 rounded-2xl bg-(--navbar-gray) p-4">
       <dt className="text-xs font-medium text-(--text-600)">{label}</dt>
       <dd className="mt-1 truncate text-sm font-semibold text-(--text-900)">{value}</dd>
     </div>

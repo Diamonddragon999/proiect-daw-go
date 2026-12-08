@@ -1,8 +1,16 @@
-import type { Course } from "@/data/courseCatalog";
-import type { Language } from "@/i18n";
+export interface MosaicItem {
+  key: string;
+  title: string;
+  description?: string;
+  // short line for chips, e.g. "Year I - Semester II"
+  meta?: string;
+  importance?: number;
+  // set for catalog courses: gives the tile its link and bookmark button
+  slug?: string;
+}
 
 export interface CoursePlacement {
-  course: Course;
+  item: MosaicItem;
   column: number;
   row: number;
   columnSpan: number;
@@ -11,32 +19,28 @@ export interface CoursePlacement {
 
 const COLUMN_COUNT = 4;
 
-export function getMosaicRowCount(courses: Course[]): number {
-  return Math.ceil((courses.length * 2) / COLUMN_COUNT);
+export function getMosaicRowCount(items: MosaicItem[]): number {
+  return Math.ceil((items.length * 2) / COLUMN_COUNT);
 }
 
 export function getCoursePlacements(
-  courses: Course[],
+  items: MosaicItem[],
   layoutSeed: string,
-  language: Language,
 ): CoursePlacement[] {
   const random = createRandomGenerator(
-    `${layoutSeed}:${courses.map((course) => course.slug).join("|")}`,
+    `${layoutSeed}:${items.map((item) => item.key).join("|")}`,
   );
-  const courseWeights = new Map<string, number>(
-    courses.map((course) => [
-      course.slug,
-      getCourseAreaWeight(course, language),
-    ]),
+  const itemWeights = new Map<string, number>(
+    items.map((item) => [item.key, getItemAreaWeight(item)]),
   );
-  const getCourseWeight = (course: Course) => {
-    const weight = courseWeights.get(course.slug);
+  const getCourseWeight = (item: MosaicItem) => {
+    const weight = itemWeights.get(item.key);
     if (weight === undefined) {
-      throw new Error(`Missing mosaic area weight for "${course.slug}".`);
+      throw new Error(`Missing mosaic area weight for "${item.key}".`);
     }
     return weight;
   };
-  const shuffledCourses = [...courses];
+  const shuffledCourses = [...items];
 
   for (let index = shuffledCourses.length - 1; index > 0; index--) {
     const swapIndex = Math.floor(random() * (index + 1));
@@ -50,7 +54,7 @@ export function getCoursePlacements(
   );
 
   const placements: CoursePlacement[] = [];
-  const rowCount = getMosaicRowCount(courses);
+  const rowCount = getMosaicRowCount(items);
 
   split(
     shuffledCourses,
@@ -65,23 +69,23 @@ export function getCoursePlacements(
 
   return placements.sort(
     (left, right) =>
-      courses.indexOf(left.course) - courses.indexOf(right.course),
+      items.indexOf(left.item) - items.indexOf(right.item),
   );
 }
 
 function split(
-  remaining: Course[],
+  remaining: MosaicItem[],
   column: number,
   row: number,
   columnSpan: number,
   rowSpan: number,
-  getCourseWeight: (course: Course) => number,
+  getCourseWeight: (item: MosaicItem) => number,
   random: () => number,
   placements: CoursePlacement[],
 ): void {
   if (remaining.length === 1) {
     placements.push({
-      course: remaining[0],
+      item: remaining[0],
       column,
       row,
       columnSpan,
@@ -173,15 +177,15 @@ function split(
   );
 }
 
-function getCourseAreaWeight(course: Course, language: Language): number {
-  const titleLines = estimateLineCount(course.title[language], 12);
-  const descriptionLines = course.description[language]
-    ? Math.min(2, estimateLineCount(course.description[language], 24))
+function getItemAreaWeight(item: MosaicItem): number {
+  const titleLines = estimateLineCount(item.title, 12);
+  const descriptionLines = item.description
+    ? Math.min(2, estimateLineCount(item.description, 24))
     : 0;
   const estimatedContentHeight =
     48 + titleLines * 29 + descriptionLines * 24;
   const textWeight = Math.max(1, estimatedContentHeight / 164) ** 1.35;
-  const importanceWeight = 0.8 + course.importance * 0.12;
+  const importanceWeight = 0.8 + (item.importance ?? 3) * 0.12;
 
   return textWeight * importanceWeight;
 }

@@ -1,0 +1,34 @@
+{
+  "sections": [
+    {
+      "type": "carousel",
+      "title": { "en": "Recommended courses", "ro": "Cursuri recomandate" },
+      "description": {
+        "en": "The courses most worth your time this semester.",
+        "ro": "Cursurile care merită cel mai mult timpul tău în acest semestru."
+      },
+      "courses": [
+        "structuri-de-date",
+        "programare-orientata-pe-obiecte",
+        "baze-de-date",
+        "algoritmi-fundamentali",
+        "inteligenta-artificiala",
+        "retele-de-calculatoare",
+        "sisteme-de-operare",
+        "dezvoltarea-aplicatiilor-web"
+      ]
+    },
+    {
+      "type": "bookmarked",
+      "title": { "en": "Bookmarked courses", "ro": "Cursuri salvate" },
+      "empty": {
+        "en": "Bookmark a course and it will wait for you here.",
+        "ro": "Salvează un curs și îl vei găsi aici."
+      }
+    },
+    {
+      "type": "catalog",
+      "title": { "en": "All courses", "ro": "Toate cursurile" }
+    }
+  ]
+}

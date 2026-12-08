@@ -28,3 +28,18 @@ export function saveLessonProgress(
 		String(normalizedProgress),
 	);
 }
+
+const LAST_LESSON_KEY = "fmi-lib:last-lesson";
+
+export function saveLastLesson(language: Language, courseSlug: string, lessonSlug: string): void {
+	localStorage.setItem(`${LAST_LESSON_KEY}:${language}`, JSON.stringify({ courseSlug, lessonSlug }));
+}
+
+export function readLastLesson(language: Language): { courseSlug: string; lessonSlug: string } | null {
+	try {
+		const saved = JSON.parse(localStorage.getItem(`${LAST_LESSON_KEY}:${language}`) ?? "null");
+		return typeof saved?.courseSlug === "string" && typeof saved?.lessonSlug === "string" ? saved : null;
+	} catch {
+		return null;
+	}
+}
