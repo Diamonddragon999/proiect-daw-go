@@ -15,6 +15,7 @@ import CreatorDashboard from "@/pages/Dashboard";
 import StudioLayout from "@/components/StudioLayout";
 import { dictionaries, isLanguage } from "@/i18n";
 import NotFound from "@/pages/NotFound";
+import Admin from "@/pages/Admin";
 
 function LanguageLayout({ withNavbar = true }: { withNavbar?: boolean }) {
   const { lang } = useParams();
@@ -55,6 +56,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Navigate to="/en" replace />} />
+      <Route path="/admin" element={<Admin />} />
       <Route path="/:lang" element={<LanguageLayout />}>
         <Route index element={<Home />} />
         <Route path="about" element={<About />} />

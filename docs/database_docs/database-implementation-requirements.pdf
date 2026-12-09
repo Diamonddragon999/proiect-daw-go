@@ -1,0 +1,347 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 5071 >>
+stream
+BT /F2 22 Tf 54 736 Td (Database Implementation Requirements) Tj ET
+BT /F1 9 Tf 54 705 Td (FMI Course Library | Architecture and delivery checklist) Tj ET
+BT /F2 14 Tf 54 685 Td (Purpose and scope) Tj ET
+BT /F1 9 Tf 54 665 Td (This document translates the existing API notes and frontend behavior into database) Tj ET
+BT /F1 9 Tf 54 653 Td (implementation requirements. It distinguishes the working SQLite-backed course/lesson catalog) Tj ET
+BT /F1 9 Tf 54 641 Td (from features described by the API notes or currently saved only in browser localStorage.) Tj ET
+BT /F1 9 Tf 54 629 Td (Proposed user and activity tables are future scope, not existing schema.) Tj ET
+BT /F2 14 Tf 54 609 Td (Current baseline) Tj ET
+BT /F1 9 Tf 54 589 Td (SQLite is stored at backend data/fmi.sqlite. Go migrations are embedded from) Tj ET
+BT /F1 9 Tf 54 577 Td (backend/database/migrations and applied during DatabaseManager.Open. Foreign-key enforcement) Tj ET
+BT /F1 9 Tf 54 565 Td (and a 5-second busy timeout are enabled; the connection pool is limited to one open) Tj ET
+BT /F1 9 Tf 54 553 Td (connection.) Tj ET
+BT /F1 9 Tf 54 541 Td (The schema has courses and lesson. Courses have unique slugs, title, description, and) Tj ET
+BT /F1 9 Tf 54 529 Td (timestamps. Lessons belong to a course with ON DELETE CASCADE and contain a unique slug,) Tj ET
+BT /F1 9 Tf 54 517 Td (title, optional description/content, ordering, publication state, language, category,) Tj ET
+BT /F1 9 Tf 54 505 Td (duration, and timestamps. Seed migrations populate the course catalog and a sample README) Tj ET
+BT /F1 9 Tf 54 493 Td (lesson.) Tj ET
+BT /F2 14 Tf 54 473 Td (Frontend and API evidence) Tj ET
+BT /F1 9 Tf 54 453 Td (The UI loads course descriptions and lessons through /api/courses/description and) Tj ET
+BT /F1 9 Tf 54 441 Td (/api/lessons; lesson creation and update are also exposed through the lesson API client.) Tj ET
+BT /F1 9 Tf 54 429 Td (Lesson records include course_slug, lesson slug, language, category, content, order_index, and) Tj ET
+BT /F1 9 Tf 54 417 Td (timestamps. The frontend filters lesson lists by course and optional language.) Tj ET
+BT /F1 9 Tf 54 405 Td (The API notes additionally name course, lesson, artifact, user/profile/friends, user) Tj ET
+BT /F1 9 Tf 54 393 Td (statistics, friends list, landing-page statistics, course list, and lesson POST capabilities.) Tj ET
+BT /F1 9 Tf 54 381 Td (Several are conceptual requirements: user, friend, artifact, and analytics endpoints should) Tj ET
+BT /F1 9 Tf 54 369 Td (not be assumed to have backing tables.) Tj ET
+BT /F2 14 Tf 54 349 Td (1. Core schema requirements) Tj ET
+BT /F1 9 Tf 54 329 Td (Keep the relational catalog as the first-class persisted domain. Recommended minimum) Tj ET
+BT /F1 9 Tf 54 317 Td (invariants:) Tj ET
+BT /F1 9 Tf 54 305 Td (- courses.slug is non-empty, stable, and unique; title is required. Description supports) Tj ET
+BT /F1 9 Tf 54 293 Td (   the course overview shown by the UI. Keep database-generated timestamps and update) Tj ET
+BT /F1 9 Tf 54 281 Td (   updated_at on every mutation.) Tj ET
+BT /F1 9 Tf 54 269 Td (- lesson.course_id references a real course; retain cascade deletion only if deleting a) Tj ET
+BT /F1 9 Tf 54 257 Td (   course should remove its lessons. Lesson slug is globally unique today; change both) Tj ET
+BT /F1 9 Tf 54 245 Td (   schema and API routing if slugs should instead be unique per course.) Tj ET
+BT /F1 9 Tf 54 233 Td (- lesson.order_index is non-negative and deterministic. Define whether order is per course) Tj ET
+BT /F1 9 Tf 54 221 Td (   or per language; current insertion appends using max\(order_index\) for the course, while) Tj ET
+BT /F1 9 Tf 54 209 Td (   listing sorts by order_index and id.) Tj ET
+BT /F1 9 Tf 54 197 Td (- language uses supported values en and ro, matching frontend types; category is required) Tj ET
+BT /F1 9 Tf 54 185 Td (   for lesson display/filtering. Store Markdown as text and render/sanitize it at the) Tj ET
+BT /F1 9 Tf 54 173 Td (   application boundary.) Tj ET
+BT /F1 9 Tf 54 161 Td (- is_published controls visibility. Public reads should not expose drafts if unpublished) Tj ET
+BT /F1 9 Tf 54 149 Td (   lessons are introduced; current list query does not filter this field, so publication) Tj ET
+BT /F1 9 Tf 54 137 Td (   policy needs an explicit decision.) Tj ET
+BT /F2 11 Tf 54 121 Td (Recommended indexes) Tj ET
+BT /F1 9 Tf 54 106 Td (Preserve unique indexes implied by unique slugs. Add lesson\(course_id, language, order_index,) Tj ET
+BT /F1 9 Tf 54 94 Td (id\) for course/language lists; consider lesson\(course_id, order_index\) if language is not part) Tj ET
+BT /F1 9 Tf 54 82 Td (of ordering. Add indexes for demonstrated query patterns.) Tj ET
+BT /F1 9 Tf 54 70 Td (Search currently uses title LIKE with pagination and a total count. If search expands or data) Tj ET
+BT /F1 9 Tf 54 58 Td (grows, choose a deliberate SQLite search strategy \(such as FTS5\) and keep result/count) Tj ET
+BT /F1 8 Tf 54 28 Td (FMI Course Library | Database implementation requirements) Tj ET
+BT /F1 8 Tf 530 28 Td (1) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 17 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 180 >>
+stream
+BT /F1 9 Tf 54 736 Td (semantics aligned with the API.) Tj ET
+BT /F1 8 Tf 54 28 Td (FMI Course Library | Database implementation requirements) Tj ET
+BT /F1 8 Tf 530 28 Td (2) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 17 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 3721 >>
+stream
+BT /F2 14 Tf 54 728 Td (2. Feature-to-data mapping) Tj ET
+BT /F2 11 Tf 54 704 Td (Course catalog and course page) Tj ET
+BT /F1 9 Tf 54 689 Td (Persist course identity, slug, display title and summary in courses. Keep slugs stable for) Tj ET
+BT /F1 9 Tf 54 677 Td (links and API lookup. A course description can currently be derived from its README.md lesson;) Tj ET
+BT /F1 9 Tf 54 665 Td (decide whether this remains canonical or a dedicated field is authoritative, and avoid) Tj ET
+BT /F1 9 Tf 54 653 Td (conflicting sources.) Tj ET
+BT /F2 11 Tf 54 637 Td (Lessons and learning content) Tj ET
+BT /F1 9 Tf 54 622 Td (Persist lesson metadata and Markdown content in lesson. Reads resolve by slug, return parent) Tj ET
+BT /F1 9 Tf 54 610 Td (course slug, and list in deterministic course order. Writes validate parent course, slug) Tj ET
+BT /F1 9 Tf 54 598 Td (uniqueness, required title/language/category, and content size. Creation assigns order safely) Tj ET
+BT /F1 9 Tf 54 586 Td (and returns the persisted row; updates change updated_at and distinguish not-found.) Tj ET
+BT /F2 11 Tf 54 570 Td (Artifacts) Tj ET
+BT /F1 9 Tf 54 555 Td (The API notes call for artifact\(id\) to return HTML. If artifacts are a distinct entity, add an) Tj ET
+BT /F1 9 Tf 54 543 Td (artifacts table with an explicit course/lesson relationship, stable identifier, content type,) Tj ET
+BT /F1 9 Tf 54 531 Td (HTML/content, publication state, and timestamps. Do not overload lesson.content unless) Tj ET
+BT /F1 9 Tf 54 519 Td (artifacts are intentionally lesson attachments.) Tj ET
+BT /F2 11 Tf 54 503 Td (User identity, profile, and friends \(future\)) Tj ET
+BT /F1 9 Tf 54 488 Td (The API notes describe a user with profile and friend IDs. Select an authentication provider) Tj ET
+BT /F1 9 Tf 54 476 Td (and use its stable subject as a unique external identity. A normalized design is users\(id,) Tj ET
+BT /F1 9 Tf 54 464 Td (auth_subject, created_at, updated_at\), user_profiles\(user_id PK/FK, display_name, email and) Tj ET
+BT /F1 9 Tf 54 452 Td (approved fields\), and friendships\(user_id, friend_user_id, status, created_at\) with a) Tj ET
+BT /F1 9 Tf 54 440 Td (composite key and self-friend prevention. Define directed/mutual semantics and) Tj ET
+BT /F1 9 Tf 54 428 Td (request/accept/block behavior.) Tj ET
+BT /F1 9 Tf 54 416 Td (Never authorize using a browser-provided user ID. Enforce access checks in the service layer) Tj ET
+BT /F1 9 Tf 54 404 Td (and avoid storing credentials or unnecessary personal data.) Tj ET
+BT /F2 11 Tf 54 388 Td (Bookmarks, preferences, progress \(currently local\)) Tj ET
+BT /F1 9 Tf 54 373 Td (The frontend keeps course bookmarks, dashboard layout/stat preferences, profile fields, lesson) Tj ET
+BT /F1 9 Tf 54 361 Td (progress, last-lesson position, and theme in localStorage. For cross-device sync, persist) Tj ET
+BT /F1 9 Tf 54 349 Td (user-scoped bookmarks\(user_id, course_id, created_at\), user_preferences\(user_id, key,) Tj ET
+BT /F1 9 Tf 54 337 Td (value/version\), and lesson_progress\(user_id, lesson_id, progress_percent, last_viewed_at,) Tj ET
+BT /F1 9 Tf 54 325 Td (completed_at\). Use unique user/course and user/lesson constraints; validate progress from 0 to) Tj ET
+BT /F1 9 Tf 54 313 Td (100.) Tj ET
+BT /F1 9 Tf 54 301 Td (Keep local-only behavior until authentication, import UX, and privacy expectations are) Tj ET
+BT /F1 9 Tf 54 289 Td (defined. Dashboard settings are normalized/versioned in frontend code; server persistence must) Tj ET
+BT /F1 9 Tf 54 277 Td (validate values and tolerate older preference shapes rather than trusting arbitrary JSON.) Tj ET
+BT /F1 8 Tf 54 28 Td (FMI Course Library | Database implementation requirements) Tj ET
+BT /F1 8 Tf 530 28 Td (3) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 17 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 5986 >>
+stream
+BT /F2 14 Tf 54 728 Td (3. Table implementation design \(all fields\)) Tj ET
+BT /F1 9 Tf 54 708 Td (The first two tables below describe the current catalog schema, including the fields added by) Tj ET
+BT /F1 9 Tf 54 696 Td (migrations. Remaining tables are proposed designs for API/frontend capabilities that do not) Tj ET
+BT /F1 9 Tf 54 684 Td (yet have relational storage. Types use SQLite affinity; PK, FK, UQ, NN, and DEFAULT indicate) Tj ET
+BT /F1 9 Tf 54 672 Td (primary key, foreign key, unique, not-null, and default.) Tj ET
+BT /F2 10 Tf 54 656 Td (courses ? existing) Tj ET
+BT /F1 8 Tf 54 642 Td (id | INTEGER | PK, AUTOINCREMENT | Stable internal identifier.) Tj ET
+BT /F1 8 Tf 54 632 Td (slug | TEXT | NN, UQ | Stable URL/API identifier.) Tj ET
+BT /F1 8 Tf 54 622 Td (title | TEXT | NN | Course display title.) Tj ET
+BT /F1 8 Tf 54 612 Td (description | TEXT | NN, DEFAULT '' | Short summary; define whether README lesson or this) Tj ET
+BT /F1 8 Tf 54 602 Td (    field is canonical.) Tj ET
+BT /F1 8 Tf 54 592 Td (created_at | DATETIME | NN, DEFAULT CURRENT_TIMESTAMP | Creation time.) Tj ET
+BT /F1 8 Tf 54 582 Td (updated_at | DATETIME | NN, DEFAULT CURRENT_TIMESTAMP | Last modification time; update on) Tj ET
+BT /F1 8 Tf 54 572 Td (    writes.) Tj ET
+BT /F2 10 Tf 54 558 Td (lesson ? existing) Tj ET
+BT /F1 8 Tf 54 544 Td (id | INTEGER | PK, AUTOINCREMENT | Stable internal identifier.) Tj ET
+BT /F1 8 Tf 54 534 Td (course_id | INTEGER | NN, FK courses\(id\) ON DELETE CASCADE | Owning course.) Tj ET
+BT /F1 8 Tf 54 524 Td (title | TEXT | NN | Lesson display title.) Tj ET
+BT /F1 8 Tf 54 514 Td (slug | TEXT | NN, UQ | Stable lesson identifier; currently unique across all courses.) Tj ET
+BT /F1 8 Tf 54 504 Td (description | TEXT | NULL | Short lesson summary.) Tj ET
+BT /F1 8 Tf 54 494 Td (content | TEXT | NULL | Lesson body, stored as Markdown.) Tj ET
+BT /F1 8 Tf 54 484 Td (duration_minutes | INTEGER | DEFAULT 0 | Estimated duration; require non-negative values.) Tj ET
+BT /F1 8 Tf 54 474 Td (order_index | INTEGER | NN | Display order within course; define collision policy.) Tj ET
+BT /F1 8 Tf 54 464 Td (is_published | BOOLEAN | NN, DEFAULT 0 | Draft/public visibility flag.) Tj ET
+BT /F1 8 Tf 54 454 Td (created_at | DATETIME | DEFAULT CURRENT_TIMESTAMP | Creation time; current migration permits) Tj ET
+BT /F1 8 Tf 54 444 Td (    NULL.) Tj ET
+BT /F1 8 Tf 54 434 Td (updated_at | DATETIME | DEFAULT CURRENT_TIMESTAMP | Last modification time; current migration) Tj ET
+BT /F1 8 Tf 54 424 Td (    permits NULL.) Tj ET
+BT /F1 8 Tf 54 414 Td (language | TEXT | NN, DEFAULT 'en' | Lesson language; constrain to supported en/ro values.) Tj ET
+BT /F1 8 Tf 54 404 Td (category | TEXT | NN, DEFAULT 'General' | UI category/filter label.) Tj ET
+BT /F2 10 Tf 54 390 Td (users ? proposed) Tj ET
+BT /F1 8 Tf 54 376 Td (id | INTEGER | PK, AUTOINCREMENT | Internal user identifier.) Tj ET
+BT /F1 8 Tf 54 366 Td (auth_subject | TEXT | NN, UQ | Stable subject from chosen authentication provider; never a) Tj ET
+BT /F1 8 Tf 54 356 Td (    password.) Tj ET
+BT /F1 8 Tf 54 346 Td (created_at | DATETIME | NN, DEFAULT CURRENT_TIMESTAMP | Account creation time.) Tj ET
+BT /F1 8 Tf 54 336 Td (updated_at | DATETIME | NN, DEFAULT CURRENT_TIMESTAMP | Account record modification time.) Tj ET
+BT /F2 10 Tf 54 322 Td (user_profiles ? proposed) Tj ET
+BT /F1 8 Tf 54 308 Td (user_id | INTEGER | PK, FK users\(id\) ON DELETE CASCADE | One profile per account.) Tj ET
+BT /F1 8 Tf 54 298 Td (display_name | TEXT | NN, DEFAULT '' | User-visible name.) Tj ET
+BT /F1 8 Tf 54 288 Td (email | TEXT | NULL | Optional contact/display field; store only if needed.) Tj ET
+BT /F1 8 Tf 54 278 Td (created_at | DATETIME | NN, DEFAULT CURRENT_TIMESTAMP | Profile creation time.) Tj ET
+BT /F1 8 Tf 54 268 Td (updated_at | DATETIME | NN, DEFAULT CURRENT_TIMESTAMP | Profile modification time.) Tj ET
+BT /F2 10 Tf 54 254 Td (friendships ? proposed) Tj ET
+BT /F1 8 Tf 54 240 Td (user_id | INTEGER | PK part, FK users\(id\) ON DELETE CASCADE | Initiating/owning user.) Tj ET
+BT /F1 8 Tf 54 230 Td (friend_user_id | INTEGER | PK part, FK users\(id\) ON DELETE CASCADE | Other user; CHECK user_id) Tj ET
+BT /F1 8 Tf 54 220 Td (    <> friend_user_id.) Tj ET
+BT /F1 8 Tf 54 210 Td (status | TEXT | NN | Define allowed states, e.g. pending, accepted, blocked.) Tj ET
+BT /F1 8 Tf 54 200 Td (created_at | DATETIME | NN, DEFAULT CURRENT_TIMESTAMP | Request/relationship creation time.) Tj ET
+BT /F1 8 Tf 54 190 Td (updated_at | DATETIME | NN, DEFAULT CURRENT_TIMESTAMP | Status change time; define mutual) Tj ET
+BT /F1 8 Tf 54 180 Td (    relationship semantics.) Tj ET
+BT /F2 10 Tf 54 166 Td (artifacts ? proposed, only if distinct from lessons) Tj ET
+BT /F1 8 Tf 54 152 Td (id | INTEGER | PK, AUTOINCREMENT | Internal artifact identifier.) Tj ET
+BT /F1 8 Tf 54 142 Td (lesson_id | INTEGER | NULL, FK lesson\(id\) ON DELETE CASCADE | Owning lesson when attached to a) Tj ET
+BT /F1 8 Tf 54 132 Td (    lesson.) Tj ET
+BT /F1 8 Tf 54 122 Td (slug | TEXT | NN, UQ | Stable API identifier; alternatively use an external stable ID.) Tj ET
+BT /F1 8 Tf 54 112 Td (title | TEXT | NN | Artifact label.) Tj ET
+BT /F1 8 Tf 54 102 Td (content_type | TEXT | NN | Explicit format, such as text/html.) Tj ET
+BT /F1 8 Tf 54 92 Td (content | TEXT | NN | Artifact HTML/content; sanitize on trusted rendering boundary.) Tj ET
+BT /F1 8 Tf 54 82 Td (is_published | BOOLEAN | NN, DEFAULT 0 | Visibility state.) Tj ET
+BT /F1 8 Tf 54 72 Td (created_at | DATETIME | NN, DEFAULT CURRENT_TIMESTAMP | Creation time.) Tj ET
+BT /F1 8 Tf 54 62 Td (updated_at | DATETIME | NN, DEFAULT CURRENT_TIMESTAMP | Last modification time.) Tj ET
+BT /F2 10 Tf 54 48 Td (bookmarks ? proposed, replaces localStorage only for signed-in sync) Tj ET
+BT /F1 8 Tf 54 34 Td (user_id | INTEGER | PK part, FK users\(id\) ON DELETE CASCADE | Owner.) Tj ET
+BT /F1 8 Tf 54 28 Td (FMI Course Library | Database implementation requirements) Tj ET
+BT /F1 8 Tf 530 28 Td (4) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 17 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 3149 >>
+stream
+BT /F1 8 Tf 54 736 Td (course_id | INTEGER | PK part, FK courses\(id\) ON DELETE CASCADE | Bookmarked course; unique) Tj ET
+BT /F1 8 Tf 54 726 Td (    pair prevents duplicates.) Tj ET
+BT /F1 8 Tf 54 716 Td (created_at | DATETIME | NN, DEFAULT CURRENT_TIMESTAMP | Bookmark time.) Tj ET
+BT /F2 10 Tf 54 702 Td (user_preferences ? proposed) Tj ET
+BT /F1 8 Tf 54 688 Td (user_id | INTEGER | PK part, FK users\(id\) ON DELETE CASCADE | Owner.) Tj ET
+BT /F1 8 Tf 54 678 Td (preference_key | TEXT | PK part, NN | Allowlisted preference name, e.g. dashboard or theme.) Tj ET
+BT /F1 8 Tf 54 668 Td (value_json | TEXT | NN | Validated JSON preference payload; schema/version checked by) Tj ET
+BT /F1 8 Tf 54 658 Td (    application.) Tj ET
+BT /F1 8 Tf 54 648 Td (version | INTEGER | NN, DEFAULT 1 | Payload schema version for safe upgrades.) Tj ET
+BT /F1 8 Tf 54 638 Td (updated_at | DATETIME | NN, DEFAULT CURRENT_TIMESTAMP | Last modification time.) Tj ET
+BT /F2 10 Tf 54 624 Td (lesson_progress ? proposed) Tj ET
+BT /F1 8 Tf 54 610 Td (user_id | INTEGER | PK part, FK users\(id\) ON DELETE CASCADE | Owner.) Tj ET
+BT /F1 8 Tf 54 600 Td (lesson_id | INTEGER | PK part, FK lesson\(id\) ON DELETE CASCADE | Lesson being tracked.) Tj ET
+BT /F1 8 Tf 54 590 Td (progress_percent | INTEGER | NN, DEFAULT 0, CHECK 0..100 | Latest normalized progress.) Tj ET
+BT /F1 8 Tf 54 580 Td (last_viewed_at | DATETIME | NULL | Most recent lesson view.) Tj ET
+BT /F1 8 Tf 54 570 Td (completed_at | DATETIME | NULL | Completion time, if completed.) Tj ET
+BT /F1 8 Tf 54 560 Td (updated_at | DATETIME | NN, DEFAULT CURRENT_TIMESTAMP | Last progress update.) Tj ET
+BT /F2 10 Tf 54 546 Td (learning_events ? proposed only after metric definitions) Tj ET
+BT /F1 8 Tf 54 532 Td (id | INTEGER | PK, AUTOINCREMENT | Event identifier.) Tj ET
+BT /F1 8 Tf 54 522 Td (user_id | INTEGER | NN, FK users\(id\) ON DELETE CASCADE | Actor.) Tj ET
+BT /F1 8 Tf 54 512 Td (lesson_id | INTEGER | NULL, FK lesson\(id\) ON DELETE SET NULL | Related lesson, if any.) Tj ET
+BT /F1 8 Tf 54 502 Td (event_type | TEXT | NN | Allowlisted event name with documented semantics.) Tj ET
+BT /F1 8 Tf 54 492 Td (occurred_at | DATETIME | NN | Event time in UTC; set consistently by trusted server.) Tj ET
+BT /F1 8 Tf 54 482 Td (duration_seconds | INTEGER | NULL, CHECK >= 0 | Optional measured duration, not inferred from) Tj ET
+BT /F1 8 Tf 54 472 Td (    page opens.) Tj ET
+BT /F1 8 Tf 54 462 Td (metadata_json | TEXT | NULL | Small, validated, non-sensitive event context only.) Tj ET
+BT /F2 11 Tf 54 448 Td (Cross-table implementation notes) Tj ET
+BT /F1 9 Tf 54 433 Td (Use composite primary keys for friendships, bookmarks, preferences, and progress as indicated.) Tj ET
+BT /F1 9 Tf 54 421 Td (Add CHECK constraints for language/status/progress and supporting indexes for foreign keys and) Tj ET
+BT /F1 9 Tf 54 409 Td (access paths. Proposed entity ownership, authentication, retention, and deletion semantics) Tj ET
+BT /F1 9 Tf 54 397 Td (must be approved before adding migrations.) Tj ET
+BT /F1 8 Tf 54 28 Td (FMI Course Library | Database implementation requirements) Tj ET
+BT /F1 8 Tf 530 28 Td (5) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 17 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 5275 >>
+stream
+BT /F2 14 Tf 54 728 Td (4. Statistics and API contract) Tj ET
+BT /F1 9 Tf 54 708 Td (The API notes request user activity statistics, friends, and three landing-page statistics,) Tj ET
+BT /F1 9 Tf 54 696 Td (but do not define formulas or retention. Define each metric before schema design: counted) Tj ET
+BT /F1 9 Tf 54 684 Td (event, time zone, reporting window, deduplication, and whether values are live aggregates or) Tj ET
+BT /F1 9 Tf 54 672 Td (snapshots.) Tj ET
+BT /F1 9 Tf 54 660 Td (For study-time and lesson activity metrics, add append-only learning_events only after event) Tj ET
+BT /F1 9 Tf 54 648 Td (semantics are agreed \(id, user_id, nullable lesson_id, event_type, occurred_at, nullable) Tj ET
+BT /F1 9 Tf 54 636 Td (duration_seconds, constrained/limited metadata\). Index user_id with occurred_at and lesson_id) Tj ET
+BT /F1 9 Tf 54 624 Td (with occurred_at. Derive statistics with bounded queries; maintain aggregates only when) Tj ET
+BT /F1 9 Tf 54 612 Td (measured performance justifies them.) Tj ET
+BT /F2 11 Tf 54 596 Td (Map APIs to storage consistently) Tj ET
+BT /F1 9 Tf 54 581 Td (- GET courses: paginate, search, allowlist sort fields, and return a consistent total) Tj ET
+BT /F1 9 Tf 54 569 Td (   count. Course description lookup uses stable slug and defines missing-course/description) Tj ET
+BT /F1 9 Tf 54 557 Td (   behavior.) Tj ET
+BT /F1 9 Tf 54 545 Td (- GET lessons: filter by course and optional language; apply publication policy and stable) Tj ET
+BT /F1 9 Tf 54 533 Td (   ordering. POST validates and persists atomically. PUT changes allowed fields, preserves) Tj ET
+BT /F1 9 Tf 54 521 Td (   identity/order unless requested, and distinguishes not-found, validation, and conflict.) Tj ET
+BT /F1 9 Tf 54 509 Td (- The Go data layer parameterizes values. Continue doing so; dynamic ORDER BY fields must) Tj ET
+BT /F1 9 Tf 54 497 Td (   come from an allowlist, never raw request text. Use transactions for multi-row) Tj ET
+BT /F1 9 Tf 54 485 Td (   operations and explicitly map unique conflicts, missing rows, and database failures.) Tj ET
+BT /F2 14 Tf 54 465 Td (5. Integrity, migrations, and operations) Tj ET
+BT /F2 11 Tf 54 441 Td (Schema evolution) Tj ET
+BT /F1 9 Tf 54 426 Td (Add reversible, numbered up/down migrations under backend/database/migrations. Migrations are) Tj ET
+BT /F1 9 Tf 54 414 Td (embedded and run at startup; keep them deterministic and compatible with the supported SQLite) Tj ET
+BT /F1 9 Tf 54 402 Td (version. Table rebuilds must preserve data, indexes, constraints, and foreign keys. Do not) Tj ET
+BT /F1 9 Tf 54 390 Td (edit an applied migration; add a new one.) Tj ET
+BT /F2 11 Tf 54 374 Td (Runtime and reliability) Tj ET
+BT /F1 9 Tf 54 359 Td (Keep foreign keys enabled on every connection. Migration errors must fail startup visibly.) Tj ET
+BT /F1 9 Tf 54 347 Td (Close connections on shutdown. Use transactions for multi-statement writes, bounded contexts,) Tj ET
+BT /F1 9 Tf 54 335 Td (and explicit read ordering. Back up the SQLite file consistently and document restore/rollback) Tj ET
+BT /F1 9 Tf 54 323 Td (procedures before production use.) Tj ET
+BT /F2 11 Tf 54 307 Td (Data lifecycle and privacy) Tj ET
+BT /F1 9 Tf 54 292 Td (Specify deletion behavior for users, courses, lessons, bookmarks, progress, and events. Set) Tj ET
+BT /F1 9 Tf 54 280 Td (retention and export/deletion rules before collecting activity. Avoid sensitive data in event) Tj ET
+BT /F1 9 Tf 54 268 Td (metadata and logs. Apply least-privilege access at the application boundary and keep database) Tj ET
+BT /F1 9 Tf 54 256 Td (files/backups out of public static directories.) Tj ET
+BT /F2 14 Tf 54 236 Td (6. Acceptance checklist) Tj ET
+BT /F1 9 Tf 54 216 Td (- Migrations create and upgrade schema from empty and prior-release databases; rollback) Tj ET
+BT /F1 9 Tf 54 204 Td (   behavior is tested where supported.) Tj ET
+BT /F1 9 Tf 54 192 Td (- Foreign-key violations, duplicate slugs, invalid language/progress, and invalid parent) Tj ET
+BT /F1 9 Tf 54 180 Td (   references are rejected predictably.) Tj ET
+BT /F1 9 Tf 54 168 Td (- Course/lesson API responses match frontend types, with deterministic ordering, correct) Tj ET
+BT /F1 9 Tf 54 156 Td (   language filtering, and clear empty/not-found cases.) Tj ET
+BT /F1 9 Tf 54 144 Td (- Concurrent lesson creation does not allocate duplicate order values; ordering) Tj ET
+BT /F1 9 Tf 54 132 Td (   constraints/transaction strategy are tested if required.) Tj ET
+BT /F1 9 Tf 54 120 Td (- Public endpoints follow publication and authorization policy; user-owned data cannot be) Tj ET
+BT /F1 9 Tf 54 108 Td (   read or changed by another user.) Tj ET
+BT /F1 9 Tf 54 96 Td (- Search, pagination, sorting, and total-count behavior are covered by database tests;) Tj ET
+BT /F1 9 Tf 54 84 Td (   dynamic sorting accepts only approved columns.) Tj ET
+BT /F1 9 Tf 54 72 Td (- Data migration and backup/restore procedures are documented before user profiles or) Tj ET
+BT /F1 9 Tf 54 60 Td (   activity data ship.) Tj ET
+BT /F2 11 Tf 54 44 Td (Source basis) Tj ET
+BT /F1 9 Tf 54 29 Td (Repository evidence: docs/api_doc.md; docs/database_docs/erd.mmd;) Tj ET
+BT /F1 8 Tf 54 28 Td (FMI Course Library | Database implementation requirements) Tj ET
+BT /F1 8 Tf 530 28 Td (6) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 17 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 544 >>
+stream
+BT /F1 9 Tf 54 736 Td (backend/database/DatabaseManager.go; backend/database/migrations/000001-000005;) Tj ET
+BT /F1 9 Tf 54 724 Td (web/src/data/courseApi.ts, lessonApi.ts, dashboardPrefs.ts, bookmarks.ts, lessonProgress.ts) Tj ET
+BT /F1 9 Tf 54 712 Td (and profile.ts. This document states requirements and decisions to make; proposed future) Tj ET
+BT /F1 9 Tf 54 700 Td (entities/endpoints are not claimed to exist.) Tj ET
+BT /F1 8 Tf 54 28 Td (FMI Course Library | Database implementation requirements) Tj ET
+BT /F1 8 Tf 530 28 Td (7) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 17 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R] /Count 7 >>
+endobj
+18 0 obj
+<< /Type /Catalog /Pages 17 0 R >>
+endobj
+xref
+0 19
+0000000000 65535 f 
+0000000015 00000 n 
+0000000085 00000 n 
+0000000160 00000 n 
+0000005283 00000 n 
+0000005420 00000 n 
+0000005651 00000 n 
+0000005788 00000 n 
+0000009561 00000 n 
+0000009698 00000 n 
+0000015736 00000 n 
+0000015874 00000 n 
+0000019076 00000 n 
+0000019215 00000 n 
+0000024543 00000 n 
+0000024682 00000 n 
+0000025278 00000 n 
+0000025417 00000 n 
+0000025515 00000 n 
+trailer
+<< /Size 19 /Root 18 0 R >>
+startxref
+25566
+%%EOF

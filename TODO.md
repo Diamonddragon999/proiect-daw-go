@@ -1,6 +1,6 @@
 # Project scope checklist
 
-Assessment against [the project requirements PDF](./docs/Cerin%C8%9Be%20Proiect%20Dezvoltarea%20Aplica%C8%9Biilor%20Web%20%C3%AEn%20Golang.pdf), updated for the current repository state on 2026-12-06.
+Assessment against [the project requirements PDF](./docs/Cerin%C8%9Be%20Proiect%20Dezvoltarea%20Aplica%C8%9Biilor%20Web%20%C3%AEn%20Golang.pdf), updated for the current repository state on 2026-12-08.
 
 Each checkbox is an independently verifiable task. The HTML companion presents the same work as a kanban board.
 
@@ -14,6 +14,7 @@ Each checkbox is an independently verifiable task. The HTML companion presents t
 - [x] **Course Markdown presentation** — course descriptions render as Markdown with styled headings and other content.
 - [x] **Lesson editor API** — lessons can be listed, created, and updated in SQLite through the API and studio editor. Public lesson pages still use bundled files.
 - [x] **Basic client-side learning state** — lesson reading progress uses browser local storage; unsaved editor changes remain in the current editor session.
+- [x] **Minimal admin panel** — `/admin` provides a content overview with course/lesson counts and shortcuts to the existing studio tools; administrator authentication and authorization remain future work.
 - [x] **Build and deployment checks** — CI runs `go vet`, `go test`, a Go build, and the frontend production build; deployment is gated on CI.
 
 ## To do
