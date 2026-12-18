@@ -241,6 +241,23 @@ func (app *App) get_lesson(c *gin.Context) {
 	c.JSON(http.StatusOK, lesson)
 }
 
+// GET /api/user/:id
+func (app *App) get_user(c *gin.Context) {
+	//TODO: Implement get_user handler
+}
+
+// GET /api/user/detailed/:id
+func (app *App) get_user_detailed(c *gin.Context) {
+	//TODO: Implement get_user_detailed handler
+}
+
+// GET /api/user/friends/:id
+func (app *App) get_user_friends(c *gin.Context) {
+	//TODO: Implement get_user_friends handler
+}
+
+// 
+
 // PUT /api/lessons/:slug
 func (app *App) update_lesson(c *gin.Context) {
 	var input lessonUpdateInput

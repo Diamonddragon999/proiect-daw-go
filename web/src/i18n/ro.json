@@ -512,6 +512,7 @@
         "duplicate": "Există deja o lecție cu acest titlu pentru acest curs și această limbă.",
         "courseMissing": "Cursul selectat nu există.",
         "genericError": "Ceva nu a mers. Încearcă din nou.",
+        "internalError": "Eroare internă",
         "titlePlaceholder": "ex. Introducere în limite",
         "descriptionPlaceholder": "Scurtă descriere afișată pe pagina cursului",
         "close": "Închide",

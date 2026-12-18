@@ -54,23 +54,29 @@ export function Choice({
   onClick,
   title,
   children,
+  compact = false,
 }: {
   active: boolean;
   onClick: () => void;
   title: string;
   children: ReactNode;
+  compact?: boolean;
 }) {
   return (
     <button
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`flex flex-1 flex-col gap-3 rounded-3xl border-2 p-3 text-left transition-colors ${
+      className={`flex flex-1 flex-col border-2 text-left transition-colors ${
+        compact ? "gap-2 rounded-2xl p-2" : "gap-3 rounded-3xl p-3"
+      } ${
         active ? "border-(--fmi-blue) bg-(--navbar-gray)" : "border-transparent bg-(--navbar-gray) hover:border-(--border)"
       }`}
     >
-      <span className="block rounded-2xl bg-(--fmi-accent) p-2.5 shadow-sm">{children}</span>
-      <span className="flex items-center justify-between px-1 text-sm font-medium text-(--text-900)">
+      <span className={`block bg-(--fmi-accent) shadow-sm ${compact ? "rounded-xl p-2" : "rounded-2xl p-2.5"}`}>
+        {children}
+      </span>
+      <span className={`flex items-center justify-between text-sm font-medium text-(--text-900) ${compact ? "" : "px-1"}`}>
         {title}
         <span
           aria-hidden="true"

@@ -512,6 +512,7 @@
         "duplicate": "A lesson with this title already exists for this course and language.",
         "courseMissing": "The selected course does not exist.",
         "genericError": "Something went wrong. Please try again.",
+        "internalError": "Internal error",
         "titlePlaceholder": "e.g. Introduction to limits",
         "descriptionPlaceholder": "Short summary shown on the course page",
         "close": "Close",

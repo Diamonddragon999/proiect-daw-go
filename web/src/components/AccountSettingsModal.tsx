@@ -153,14 +153,14 @@ export default function AccountSettingsModal({
                     setOpen(true);
                   }}
                   aria-current={active ? "page" : undefined}
-                  className={`group flex items-center gap-3 whitespace-nowrap rounded-2xl p-1.5 pr-4 text-left text-base transition-colors md:text-sm ${
+                  className={`group flex items-center gap-3 whitespace-nowrap rounded-full p-1.5 pr-4 text-left text-base transition-colors md:text-sm ${
                     active
                       ? "bg-(--fmi-accent) font-semibold text-(--text-900) shadow-sm ring-1 ring-(--border)"
                       : "text-(--text-700) hover:bg-(--navbar-gray-highlight)/60 hover:text-(--text-900)"
                   }`}
                 >
                   <span
-                    className={`grid size-8 shrink-0 place-items-center rounded-xl transition-colors ${
+                    className={`grid size-8 shrink-0 place-items-center rounded-full transition-colors ${
                       active
                         ? "bg-(--fmi-blue) text-white shadow-sm"
                         : "bg-(--navbar-gray) text-(--text-600) group-hover:text-(--text-900)"
@@ -250,19 +250,20 @@ export default function AccountSettingsModal({
                 </div>
                 <div>
                   <Label>{text.settings_language}</Label>
-                  <div className="flex gap-3">
+                  <div className="flex max-w-sm gap-2">
                     {(["ro", "en"] as const).map((code) => (
                       <Choice
                         key={code}
                         active={lang === code}
                         onClick={() => lang !== code && onSetLanguage(code)}
                         title={code === "ro" ? "Română" : "English"}
+                        compact
                       >
-                        <span className="flex h-12 items-center gap-3 px-1">
-                          <span className="grid size-9 place-items-center rounded-xl bg-(--fmi-blue) text-xs font-bold tracking-wide text-white">
+                        <span className="flex h-10 items-center gap-2">
+                          <span className="grid size-8 place-items-center rounded-lg bg-(--fmi-blue) text-xs font-bold tracking-wide text-white">
                             {code.toUpperCase()}
                           </span>
-                          <span className="text-sm text-(--text-600)">
+                          <span className="text-xs text-(--text-600)">
                             {code === "ro" ? "Bună ziua!" : "Hello there!"}
                           </span>
                         </span>
@@ -276,9 +277,9 @@ export default function AccountSettingsModal({
             {section === "dashboard" && <DashboardSettings text={text} lang={lang} onEditDashboard={onEditDashboard} />}
 
             {section === "data" && (
-              <div className="max-w-xl rounded-3xl border border-red-500/30 bg-red-500/5 p-5">
+              <div className="max-w-xl rounded-3xl border border-(--border) bg-(--navbar-gray) p-5">
                 <div className="flex items-start gap-4">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-red-500/15 text-red-600 dark:text-red-400">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-(--fmi-accent) text-(--text-600)">
                     <RotateCcw aria-hidden="true" className="size-5" />
                   </span>
                   <div className="min-w-0 flex-1">
@@ -313,7 +314,7 @@ export default function AccountSettingsModal({
                         setCleared(false);
                         setConfirming(true);
                       }}
-                      className="rounded-full border border-red-500/40 px-5 py-2.5 text-sm font-semibold text-red-600 transition-colors hover:bg-red-600 hover:text-white dark:text-red-400"
+                      className="rounded-full bg-red-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-700"
                     >
                       {text.settings_clear}
                     </button>

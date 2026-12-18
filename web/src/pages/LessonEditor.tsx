@@ -1,13 +1,13 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import {
   ArrowLeft,
+  BookOpen,
   Check,
   ChevronRight,
   Eye,
   FileText,
   Folder,
   FolderOpen,
-  Info,
   Pencil,
   Plus,
   Search,
@@ -189,11 +189,7 @@ export default function LessonEditor() {
                     onClick={() => setActiveSlug(slug)}
                     className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
                   >
-                    {doc.lesson.title === "README.md" ? (
-                      <Info aria-hidden="true" className="size-4 shrink-0 text-(--fmi-blue)" />
-                    ) : (
-                      <FileText aria-hidden="true" className="size-4 shrink-0 text-(--fmi-blue)" />
-                    )}
+                    <LessonFileIcon small readme={doc.lesson.title === "README.md"} />
                     <span className="truncate">{doc.draft.title || doc.lesson.title}</span>
                     {isDirty(doc) && (
                       <span className="size-1.5 shrink-0 rounded-full bg-amber-400" aria-label={t.unsaved} />
@@ -382,6 +378,36 @@ function IconButton({ label, icon: Icon, onClick }: { label: string; icon: Lucid
     >
       <Icon aria-hidden="true" className="size-5" strokeWidth={1.8} />
     </button>
+  );
+}
+
+function LessonFileIcon({ readme = false, small = false }: { readme?: boolean; small?: boolean }) {
+  return (
+    <span
+      className={`relative block shrink-0 drop-shadow-sm ${
+        small ? "h-6 w-[1.2rem]" : "h-14 w-11 transition-transform group-hover:-translate-y-0.5 group-hover:scale-105"
+      }`}
+    >
+      <svg aria-hidden="true" className="size-full" viewBox="0 0 44 56" fill="none">
+        <path d="M6 1h22l15 15v36a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3Z" fill="var(--fmi-accent)" stroke="var(--border)" strokeWidth="1.5" />
+        <path d="M28 1v12a3 3 0 0 0 3 3h12L28 1Z" fill="var(--navbar-gray-highlight)" stroke="var(--border)" strokeWidth="1.5" strokeLinejoin="round" />
+        {!readme && (
+          <>
+            <rect x="9" y="24" width="16" height="3" rx="1.5" fill="var(--fmi-blue)" />
+            <rect x="9" y="32" width="26" height="2.5" rx="1.25" fill="var(--text-500)" opacity=".4" />
+            <rect x="9" y="38" width="26" height="2.5" rx="1.25" fill="var(--text-500)" opacity=".4" />
+            <rect x="9" y="44" width="18" height="2.5" rx="1.25" fill="var(--text-500)" opacity=".4" />
+          </>
+        )}
+      </svg>
+      {readme && (
+        <BookOpen
+          aria-hidden="true"
+          className={`absolute inset-x-0 mx-auto text-(--fmi-blue) ${small ? "bottom-1 size-3" : "bottom-3 size-6"}`}
+          strokeWidth={small ? 2.25 : 1.75}
+        />
+      )}
+    </span>
   );
 }
 
@@ -615,7 +641,7 @@ function ModalFrame({
 }) {
   return (
     <div
-      className="fade-in fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-0 backdrop-blur-[3px] md:p-4"
+      className="fade-in fixed inset-0 z-50 flex items-center justify-center p-0 md:p-4"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -675,6 +701,7 @@ function BrowseLessonsModal({
   const [readme, setReadme] = useState<ApiLesson | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [serverErrorStatus, setServerErrorStatus] = useState<number | null>(null);
   const [search, setSearch] = useState("");
 
   useEffect(() => {
@@ -692,6 +719,7 @@ function BrowseLessonsModal({
     setReadme(null);
     setLoading(true);
     setError(null);
+    setServerErrorStatus(null);
     listLessons(course)
       .then(async (items) => {
         if (cancelled) return;
@@ -724,7 +752,10 @@ function BrowseLessonsModal({
         setLessons(items.filter((lesson) => lesson.title !== "README.md"));
       })
       .catch((err: unknown) => {
-        if (!cancelled) setError(errorMessage(err, t.genericError));
+        if (!cancelled) {
+          setError(errorMessage(err, t.genericError));
+          setServerErrorStatus(err instanceof LessonApiError && err.status >= 500 ? err.status : null);
+        }
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -788,14 +819,14 @@ function BrowseLessonsModal({
                   type="button"
                   onClick={() => onCourseChange(item.slug)}
                   aria-pressed={isActive}
-                  className={`group flex w-full items-center gap-3 rounded-2xl p-1.5 pr-3 text-left text-sm transition-colors ${
+                  className={`group flex w-full items-center gap-3 rounded-full p-1.5 pr-3 text-left text-sm transition-colors ${
                     isActive
                       ? "bg-(--fmi-accent) font-semibold text-(--text-900) shadow-sm ring-1 ring-(--border)"
                       : "text-(--text-700) hover:bg-(--navbar-gray-highlight)/60 hover:text-(--text-900)"
                   }`}
                 >
                   <span
-                    className={`grid size-8 shrink-0 place-items-center rounded-xl transition-colors ${
+                    className={`grid size-8 shrink-0 place-items-center rounded-full transition-colors ${
                       isActive
                         ? "bg-(--fmi-blue) text-white shadow-sm"
                         : "bg-(--navbar-gray) text-(--text-600) group-hover:text-(--text-900)"
@@ -841,9 +872,25 @@ function BrowseLessonsModal({
               </div>
             )}
             {error && (
-              <p role="alert" className="rounded-2xl bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-400">
-                {error}
-              </p>
+              <div
+                role="alert"
+                className="flex h-full min-h-60 flex-col items-center justify-center text-center"
+              >
+                <span className="sr-only">{t.genericError}: {error}</span>
+                <svg aria-hidden="true" className="h-24 w-28" viewBox="0 0 112 96" fill="none">
+                  <rect x="17" y="13" width="78" height="29" rx="8" fill="var(--fmi-accent)" stroke="var(--border)" strokeWidth="2" />
+                  <rect x="25" y="22" width="43" height="4" rx="2" fill="var(--text-500)" opacity=".55" />
+                  <rect x="25" y="30" width="29" height="3" rx="1.5" fill="var(--text-500)" opacity=".3" />
+                  <circle cx="81" cy="27.5" r="4" fill="#dc2626" />
+                  <rect x="17" y="50" width="78" height="29" rx="8" fill="var(--fmi-accent)" stroke="var(--border)" strokeWidth="2" />
+                  <rect x="25" y="59" width="43" height="4" rx="2" fill="var(--text-500)" opacity=".55" />
+                  <rect x="25" y="67" width="29" height="3" rx="1.5" fill="var(--text-500)" opacity=".3" />
+                  <circle cx="81" cy="64.5" r="4" fill="var(--navbar-gray-highlight)" stroke="var(--border)" strokeWidth="1.5" />
+                </svg>
+                <p className="mt-4 text-sm font-medium text-(--text-700)">
+                  {serverErrorStatus !== null ? t.internalError : t.genericError}
+                </p>
+              </div>
             )}
             {!loading && !error && lessons.length === 0 && !readme && (
               <div className="flex h-full min-h-60 flex-col items-center justify-center gap-4 text-center">
@@ -865,19 +912,14 @@ function BrowseLessonsModal({
               <button
                 type="button"
                 onClick={() => onOpenLesson(readme)}
-                className="group mb-7 flex w-full items-center gap-3 rounded-2xl border border-(--border) bg-(--navbar-gray)/50 p-3 text-left transition-[background-color,border-color] hover:border-(--fmi-blue)/50 hover:bg-(--navbar-gray)"
+                title={t.courseOverview}
+                className="group relative mb-7 flex w-28 flex-col items-center gap-2 rounded-2xl border border-(--border) bg-(--navbar-gray)/40 px-2 pb-3 pt-4 text-center transition-[background-color,border-color,box-shadow] hover:border-(--fmi-blue)/40 hover:bg-(--navbar-gray) hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--fmi-light-blue)"
               >
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-(--fmi-blue)/10 text-(--fmi-blue) dark:bg-(--fmi-light-blue)/15 dark:text-(--fmi-light-blue)">
-                  <Info aria-hidden="true" className="size-5" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-semibold text-(--text-900)">README.md</span>
-                  <span className="mt-0.5 block truncate text-xs text-(--text-600)">{t.courseOverview}</span>
-                </span>
-                <span className="rounded-full bg-(--fmi-accent) px-2.5 py-1 text-xs font-semibold uppercase text-(--text-700) ring-1 ring-(--border)">
+                <span className="absolute right-1.5 top-1.5 rounded-full bg-(--navbar-gray) px-1.5 py-0.5 text-[0.6rem] font-semibold uppercase text-(--text-600) group-hover:bg-(--fmi-accent)">
                   {readme.language}
                 </span>
-                <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-(--text-500) transition-transform group-hover:translate-x-0.5" />
+                <LessonFileIcon readme />
+                <span className="w-full truncate text-xs font-medium text-(--text-900)">README.md</span>
               </button>
             )}
             {groups.map(([category, items]) => (
@@ -886,27 +928,20 @@ function BrowseLessonsModal({
                   {category}
                   <span className="rounded-full bg-(--navbar-gray) px-2 py-0.5 text-[0.65rem] tabular-nums">{items.length}</span>
                 </h4>
-                <div className="flex flex-col gap-1">
+                <div className="grid grid-cols-[repeat(auto-fill,minmax(7rem,1fr))] gap-2">
                   {items.map((lesson) => (
                     <button
                       key={lesson.slug}
                       type="button"
+                      title={lesson.description || lesson.title}
                       onClick={() => onOpenLesson(lesson)}
-                      className="group flex w-full items-center gap-3 rounded-2xl p-3 text-left transition-colors hover:bg-(--navbar-gray)"
+                      className="group relative flex flex-col items-center gap-2 rounded-2xl border border-(--border) bg-(--navbar-gray)/40 px-2 pb-3 pt-4 text-center transition-[background-color,border-color,box-shadow] hover:border-(--fmi-blue)/40 hover:bg-(--navbar-gray) hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--fmi-light-blue)"
                     >
-                      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-(--navbar-gray) text-(--text-600) transition-colors group-hover:bg-(--fmi-blue) group-hover:text-white">
-                        <FileText aria-hidden="true" className="size-5" />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-semibold text-(--text-900)">{lesson.title}</span>
-                        {lesson.description && (
-                          <span className="mt-0.5 block truncate text-xs text-(--text-600)">{lesson.description}</span>
-                        )}
-                      </span>
-                      <span className="rounded-full bg-(--navbar-gray) px-2.5 py-1 text-xs font-semibold uppercase text-(--text-700) transition-colors group-hover:bg-(--fmi-accent)">
+                      <span className="absolute right-1.5 top-1.5 rounded-full bg-(--navbar-gray) px-1.5 py-0.5 text-[0.6rem] font-semibold uppercase text-(--text-600) group-hover:bg-(--fmi-accent)">
                         {lesson.language}
                       </span>
-                      <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-(--text-500) opacity-0 transition-[opacity,translate] group-hover:translate-x-0.5 group-hover:opacity-100" />
+                      <LessonFileIcon />
+                      <span className="line-clamp-2 w-full break-words text-xs font-medium leading-snug text-(--text-900)">{lesson.title}</span>
                     </button>
                   ))}
                 </div>
