@@ -33,6 +33,19 @@ type DatabaseManager struct {
 	db *sql.DB
 }
 
+type DatabaseManagerInterface interface {
+	Open(dataDir string) error
+	Close() error
+	Ping() error
+	List_courses(search, order_by string, limit, offset int) ([]Course, int64, error)
+	Find_course_by_slug(slug string) (*Course, error)
+	List_lessons(course_slug, language string) ([]Lesson, error)
+	Find_lesson_by_slug(slug string) (*Lesson, error)
+	Create_lesson(lesson Lesson) (*Lesson, error)
+	Update_lesson(slug string, lesson Lesson) (*Lesson, error)
+	Get_course_description_by_slug(slug string) (string, error)
+}
+
 func Get_database_manager_instance() *DatabaseManager {
 	return &DatabaseManager{}
 }
