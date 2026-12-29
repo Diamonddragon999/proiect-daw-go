@@ -19,5 +19,20 @@ erDiagram
         BOOLEAN is_published
         DATETIME created_at
         DATETIME updated_at
+        TEXT language
+        TEXT category
+    }
+    sessions {
+        INTEGER id PK
+        TEXT token_hash
+        INTEGER user_id FK
+        DATETIME expires_at
+    }
+    users {
+        INTEGER id PK
+        TEXT name
+        TEXT email
+        TEXT password_hash
     }
     courses ||--o{ lesson : "course_id"
+    users ||--o{ sessions : "user_id"

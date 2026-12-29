@@ -4,7 +4,10 @@ import (
 	. "backend/database"
 	"backend/utils"
 	"errors"
+	"fmt"
 	"strings"
+
+	"golang.org/x/crypto/bcrypt"
 )
 
 type ServiceHandler struct {
@@ -49,6 +52,9 @@ type ServiceHandlerInterface interface {
 	GetLesson(slug string) (*Lesson, error)
 	CreateLesson(input LessonInput) (*Lesson, error)
 	UpdateLesson(slug string, input LessonUpdateInput) (*Lesson, error)
+	Register(name, email, password string) error
+	Login(email, password string) error
+	ListUsers() ([]User, error)
 }
 
 var courseOrder = map[string]string{
@@ -151,4 +157,58 @@ func (serviceHandler *ServiceHandler) UpdateLesson(slug string, input LessonUpda
 		Description: strings.TrimSpace(input.Description),
 		Content:     input.Content,
 	})
+}
+
+func (serviceHandler *ServiceHandler) Register(name, email, password string) error {
+	fmt.Println(name, email, password)
+	if password == "" {
+		var ErrPasswordRequired = errors.New("password is required")
+		return ErrPasswordRequired
+	}
+	if len(password) < 8 {
+		var ErrPasswordTooShort = errors.New("password is too short")
+		return ErrPasswordTooShort
+	}
+	if len(password) > 72 {
+		var ErrPasswordTooLong = errors.New("password is too long")
+		return ErrPasswordTooLong
+	}
+
+	passwordHash, hashError := utils.HashPassword(password)
+
+	if hashError != nil {
+		return hashError
+	}
+
+	_, createError := serviceHandler.database.Create_user(name, email, passwordHash)
+	if createError != nil {
+		return createError
+	}
+	fmt.Println("User created successfully")
+	fmt.Println("Name:", name, "Email:", email, "PasswordHash:", passwordHash)
+
+	//print all users
+	users, err := serviceHandler.database.List_users()
+	if err != nil {
+		return err
+	}
+	for _, user := range users {
+		fmt.Println("User:", user)
+	}
+
+	return nil
+}
+
+func (serviceHandler *ServiceHandler) Login(email, password string) error {
+	hash, found := serviceHandler.database.GetPasswordHashByEmail(email)
+	if bcrypt.CompareHashAndPassword([]byte(hash), []byte(password)) != nil || !found {
+		fmt.Println("Invalid login attempt for email:", email)
+		return errors.New("invalid email or password")
+	}
+	fmt.Println("Successful login for email:", email)
+	return nil
+}
+
+func (serviceHandler *ServiceHandler) ListUsers() ([]User, error) {
+	return serviceHandler.database.List_users()
 }

@@ -1,5 +1,6 @@
-import { useState, type FormEvent } from "react";
-import { useParams } from "react-router-dom";
+import { useEffect, useState, type FormEvent } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { Check, LockKeyhole } from "lucide-react";
 import { dictionaries, isLanguage } from "@/i18n";
 
 const inputClass =
@@ -54,23 +55,163 @@ function LearningArtwork() {
   );
 }
 
+function AuthSubmitButton({
+  isSignUp,
+  isSubmitting,
+  loginFailed,
+  loggedIn,
+  text,
+}: {
+  isSignUp: boolean;
+  isSubmitting: boolean;
+  loginFailed: boolean;
+  loggedIn: boolean;
+  text: {
+    registering: string;
+    signing_in: string;
+    signup_submit: string;
+    submit: string;
+    login_success: string;
+    credentials_error: string;
+  };
+}) {
+  const label = isSubmitting
+    ? isSignUp
+      ? text.registering
+      : text.signing_in
+    : isSignUp
+      ? text.signup_submit
+      : text.submit;
+
+  return (
+    <button
+      type="submit"
+      disabled={isSubmitting || loggedIn}
+      className={`login-submit relative isolate h-14 w-full overflow-hidden rounded-full px-6 font-semibold text-white transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--fmi-blue) focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 dark:focus-visible:ring-sky-300 ${
+        loginFailed
+          ? "login-submit-failed login-submit-shake"
+          : loggedIn
+            ? "login-submit-success"
+            : "bg-(--fmi-blue) hover:brightness-110"
+      }`}
+    >
+      {!loggedIn && (
+        <span className={`login-label${loginFailed ? " login-label-failed" : ""}`}>
+          {label}
+        </span>
+      )}
+      {loginFailed && (
+        <span className="login-error-slide login-error-visible" role="alert">
+          <LockKeyhole aria-hidden="true" className="mr-2 size-4 shrink-0" />
+          <span>{text.credentials_error}</span>
+        </span>
+      )}
+      {loggedIn && (
+        <span className="login-success-content" role="status">
+          <Check aria-hidden="true" className="size-5" />
+          {text.login_success}
+        </span>
+      )}
+    </button>
+  );
+}
+
 export default function Login() {
   const { lang } = useParams();
+  const navigate = useNavigate();
   const [isSignUp, setIsSignUp] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [authError, setAuthError] = useState("");
+  const [registered, setRegistered] = useState(false);
+  const [loggedIn, setLoggedIn] = useState(false);
+  const [loginFailed, setLoginFailed] = useState(false);
+
+  useEffect(() => {
+    if (!registered && !loggedIn) return;
+
+    const timer = window.setTimeout(() => {
+      setIsSignUp(false);
+      setRegistered(false);
+      setLoggedIn(false);
+      navigate(registered ? `/${lang}/login` : `/${lang}/studio`, { replace: true });
+    }, 1000);
+
+    return () => window.clearTimeout(timer);
+  }, [lang, navigate, loggedIn, registered]);
+
+  useEffect(() => {
+    if (!loginFailed) return;
+    const timer = window.setTimeout(() => setLoginFailed(false), 2000);
+    return () => window.clearTimeout(timer);
+  }, [loginFailed]);
 
   if (!isLanguage(lang)) return null;
 
   const text = dictionaries[lang].login;
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSubmitted(true);
+    const form = new FormData(event.currentTarget);
+    setIsSubmitting(true);
+    setAuthError("");
+    setRegistered(false);
+    setLoggedIn(false);
+    setLoginFailed(false);
+
+    try {
+      const response = await fetch(isSignUp ? "/api/register" : "/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(
+          isSignUp
+            ? {
+                name: String(form.get("name") ?? ""),
+                email: String(form.get("email") ?? ""),
+                password: String(form.get("password") ?? ""),
+              }
+            : {
+                email: String(form.get("email") ?? ""),
+                password: String(form.get("password") ?? ""),
+              },
+        ),
+      });
+
+      if (!response.ok) {
+        const body = await response.json().catch(() => null) as { error?: unknown } | null;
+        throw new Error(
+          typeof body?.error === "string"
+            ? body.error
+            : isSignUp
+              ? text.registration_error
+              : text.login_error,
+        );
+      }
+
+      if (isSignUp) {
+        setRegistered(true);
+      } else {
+        setLoggedIn(true);
+      }
+    } catch (error) {
+      if (isSignUp) {
+        setAuthError(
+          error instanceof Error ? error.message : text.registration_error,
+        );
+      } else {
+        setLoginFailed(true);
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const switchMode = () => {
     setIsSignUp((value) => !value);
     setSubmitted(false);
+    setAuthError("");
+    setRegistered(false);
+    setLoggedIn(false);
   };
 
   return (
@@ -80,78 +221,99 @@ export default function Login() {
           <h1 className="text-center text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
             {isSignUp ? text.signup_title : text.welcome_back}
           </h1>
-          <p className="mt-3 text-center text-sm text-(--text-600) dark:text-slate-300">{text.auth_description}</p>
 
-          <div className="mt-8 grid grid-cols-2 gap-3">
-            {(["google", "microsoft"] as const).map((provider) => (
-              <button
-                key={provider}
-                type="button"
-                onClick={() => setSubmitted(true)}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-(--border) bg-(--fmi-accent) px-3 py-3 text-sm font-semibold text-(--text-800) transition hover:bg-(--navbar-gray) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--fmi-blue) dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700 dark:focus-visible:ring-sky-400"
-              >
-                <ProviderMark provider={provider} />
-                {provider === "google" ? "Google" : "Microsoft"}
-              </button>
-            ))}
-          </div>
-
-          <div className="my-7 flex items-center gap-4 text-xs font-medium text-(--text-500) dark:text-slate-300">
-            <span className="h-px flex-1 bg-(--border)" />
-            {text.or_email}
-            <span className="h-px flex-1 bg-(--border)" />
-          </div>
-
-          <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-            {isSignUp && (
-              <label className="flex flex-col gap-2 text-sm font-semibold text-(--text-800) dark:text-slate-100">
-                {text.name_label}
-                <input type="text" name="name" autoComplete="name" required placeholder={text.name_placeholder} className={inputClass} />
-              </label>
-            )}
-
-            <label className="flex flex-col gap-2 text-sm font-semibold text-(--text-800) dark:text-slate-100">
-              {text.email_label}
-              <input type="email" name="email" autoComplete="email" required placeholder={text.email_placeholder} className={inputClass} />
-            </label>
-
-            <label className="flex flex-col gap-2 text-sm font-semibold text-(--text-800) dark:text-slate-100">
-              {text.password_label}
-              <input
-                type="password"
-                name="password"
-                autoComplete={isSignUp ? "new-password" : "current-password"}
-                required
-                placeholder={text.password_placeholder}
-                className={inputClass}
-              />
-            </label>
-
-            {!isSignUp && (
-              <div className="flex justify-end">
-                <button type="button" className="text-sm font-semibold text-(--fmi-blue) hover:underline dark:text-sky-300">
-                  {text.forgot_password}
-                </button>
-              </div>
-            )}
-
-            <button type="submit" className="rounded-full bg-(--fmi-blue) px-6 py-3.5 font-semibold text-white transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--fmi-blue) focus-visible:ring-offset-2 dark:focus-visible:ring-sky-300">
-              {isSignUp ? text.signup_submit : text.submit}
-            </button>
-
-            {submitted && (
-              <p role="status" className="rounded-xl bg-(--navbar-gray) px-4 py-3 text-sm leading-relaxed text-(--text-700) dark:bg-slate-800 dark:text-slate-100">
-                {text.mock_notice}
+          {registered ? (
+            <div
+              role="status"
+              aria-live="polite"
+              className="pop-in mt-8 flex min-h-52 flex-col items-center justify-center rounded-3xl border border-(--border) bg-(--fmi-accent) px-6 text-center shadow-lg"
+            >
+              <span className="grid size-14 place-items-center rounded-full bg-(--fmi-blue) text-2xl font-bold text-white" aria-hidden="true">
+                ✓
+              </span>
+              <p className="mt-4 text-lg font-semibold text-(--text-900)">
+                {text.registration_success}
               </p>
-            )}
-          </form>
+            </div>
+          ) : (
+            <>
+              <div className="mt-8 grid grid-cols-2 gap-3">
+                {(["google", "microsoft"] as const).map((provider) => (
+                  <button
+                    key={provider}
+                    type="button"
+                    onClick={() => setSubmitted(true)}
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-(--border) bg-(--fmi-accent) px-3 py-3 text-sm font-semibold text-(--text-800) transition hover:bg-(--navbar-gray) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--fmi-blue) dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700 dark:focus-visible:ring-sky-400"
+                  >
+                    <ProviderMark provider={provider} />
+                    {provider === "google" ? "Google" : "Microsoft"}
+                  </button>
+                ))}
+              </div>
 
-          <p className="mt-7 text-center text-sm text-(--text-600) dark:text-slate-300">
-            {isSignUp ? text.have_account : text.no_account}{" "}
-            <button type="button" onClick={switchMode} className="font-semibold text-(--fmi-blue) hover:underline dark:text-sky-300">
-              {isSignUp ? text.sign_in : text.sign_up}
-            </button>
-          </p>
+              <div className="my-7 flex items-center gap-4 text-xs font-medium text-(--text-500) dark:text-slate-300">
+                <span className="h-px flex-1 bg-(--border)" />
+                {text.or_email}
+                <span className="h-px flex-1 bg-(--border)" />
+              </div>
+
+              <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+                {isSignUp && (
+                  <label className="flex flex-col gap-2 text-sm font-semibold text-(--text-800) dark:text-slate-100">
+                    {text.name_label}
+                    <input type="text" name="name" autoComplete="name" required maxLength={72} placeholder={text.name_placeholder} className={inputClass} />
+                  </label>
+                )}
+
+                <label className="flex flex-col gap-2 text-sm font-semibold text-(--text-800) dark:text-slate-100">
+                  {text.email_label}
+                  <input type="email" name="email" autoComplete="email" required maxLength={72} placeholder={text.email_placeholder} className={inputClass} />
+                </label>
+
+                <label className="flex flex-col gap-2 text-sm font-semibold text-(--text-800) dark:text-slate-100">
+                  {text.password_label}
+                  <input
+                    type="password"
+                    name="password"
+                    autoComplete={isSignUp ? "new-password" : "current-password"}
+                    required
+                    placeholder={text.password_placeholder}
+                    className={inputClass}
+                  />
+                </label>
+
+                {!isSignUp && (
+                  <div className="flex justify-end">
+                    <button type="button" className="text-sm font-semibold text-(--fmi-blue) hover:underline dark:text-sky-300">
+                      {text.forgot_password}
+                    </button>
+                  </div>
+                )}
+
+                <AuthSubmitButton
+                  isSignUp={isSignUp}
+                  isSubmitting={isSubmitting}
+                  loginFailed={loginFailed}
+                  loggedIn={loggedIn}
+                  text={text}
+                />
+
+                {authError && (
+                  <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm leading-relaxed text-red-700 dark:bg-red-950/40 dark:text-red-300">
+                    {authError}
+                  </p>
+                )}
+
+              </form>
+
+              <p className="mt-7 text-center text-sm text-(--text-600) dark:text-slate-300">
+                {isSignUp ? text.have_account : text.no_account}{" "}
+                <button type="button" onClick={switchMode} className="font-semibold text-(--fmi-blue) hover:underline dark:text-sky-300">
+                  {isSignUp ? text.sign_in : text.sign_up}
+                </button>
+              </p>
+            </>
+          )}
         </div>
       </section>
 

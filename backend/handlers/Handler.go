@@ -70,6 +70,9 @@ func (networkHandler *NetworkHandler) RunServer(ip string) error {
 		{"POST", "/api/lessons", networkHandler.createLesson},
 		{"GET", "/api/lessons/:slug", networkHandler.getLesson},
 		{"PUT", "/api/lessons/:slug", networkHandler.updateLesson},
+		{"POST", "/api/register", networkHandler.register},
+		{"GET", "/api/users", networkHandler.listUsers},
+		{"POST", "/api/login", networkHandler.login},
 	}
 
 	networkHandler.configureRouter()
@@ -263,3 +266,52 @@ func (networkHandler *NetworkHandler) spa(c *gin.Context) {
 	c.Header("Cache-Control", "no-cache")
 	c.File(filepath.Join(networkHandler.webDir, "index.html"))
 }
+
+type RegisterInput struct {
+	Name     string `json:"name" binding:"required,max=72"`
+	Email    string `json:"email" binding:"required,email,max=72"`
+	Password string `json:"password" binding:"required"`
+}
+
+func (networkHandler *NetworkHandler) register(c *gin.Context) {
+	var in RegisterInput
+	if err := c.ShouldBindJSON(&in); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+	err := networkHandler.service.Register(in.Name, in.Email, in.Password)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to register"})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"message": "registration successful"})
+}
+
+type LoginInput struct {
+	Email    string `json:"email" binding:"required,email,max=72"`
+	Password string `json:"password" binding:"required"`
+}
+
+func (networkHandler *NetworkHandler) login(c *gin.Context) {
+	var in LoginInput
+	if err := c.ShouldBindJSON(&in); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+	err := networkHandler.service.Login(in.Email, in.Password)
+	if err != nil {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "invalid email or password"})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"message": "login successful"})
+}
+
+func (networkHandler *NetworkHandler) listUsers(c *gin.Context) {
+	users, err := networkHandler.service.ListUsers()
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to list users"})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"items": users})
+}
+

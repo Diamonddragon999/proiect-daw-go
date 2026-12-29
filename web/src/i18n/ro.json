@@ -181,8 +181,7 @@
     },
     "login": {
         "title": "Autentifică-te în FMI-lib",
-        "welcome_back": "Bine ai revenit",
-        "auth_description": "Ne bucurăm că ai revenit. Autentifică-te și continuă de unde ai rămas.",
+        "welcome_back": "Autentifică-te",
         "or_email": "SAU CONTINUĂ CU EMAIL",
         "email_label": "Email",
         "email_placeholder": "you@student.unibuc.ro",
@@ -196,6 +195,13 @@
         "name_label": "Nume",
         "name_placeholder": "Numele tău",
         "signup_submit": "Creează cont",
+        "registering": "Se creează contul...",
+        "registration_success": "Cont creat cu succes.",
+        "registration_error": "Nu s-a putut crea contul.",
+        "signing_in": "Se autentifică...",
+        "login_success": "Te-ai autentificat cu succes.",
+        "login_error": "Email sau parolă greșită.",
+        "credentials_error": "Utilizator sau parolă incorectă",
         "have_account": "Ai deja un cont?",
         "sign_in": "Autentifică-te",
         "mock_notice": "Doar autentificare de test. Nu s-a verificat niciun cont, deci nimic nu a fost salvat."

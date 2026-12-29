@@ -29,6 +29,15 @@ type Course struct {
 	UpdatedAt   time.Time `json:"updated_at"`
 }
 
+type User struct {
+	ID           uint   `json:"id"`
+	Name         string `json:"name"`
+	Email        string `json:"email"`
+	PasswordHash string `json:"-"`
+}
+
+var ErrEmailTaken = errors.New("email already exists")
+
 type DatabaseManager struct {
 	db *sql.DB
 }
@@ -44,6 +53,9 @@ type DatabaseManagerInterface interface {
 	Create_lesson(lesson Lesson) (*Lesson, error)
 	Update_lesson(slug string, lesson Lesson) (*Lesson, error)
 	Get_course_description_by_slug(slug string) (string, error)
+	Create_user(name, email, passwordHash string) (*User, error)
+	List_users() ([]User, error)
+	GetPasswordHashByEmail(email string) (string, bool)
 }
 
 func Get_database_manager_instance() *DatabaseManager {
@@ -267,4 +279,64 @@ func (db_manager *DatabaseManager) Get_course_description_by_slug(slug string) (
 		return "", err
 	}
 	return description, nil
+}
+
+// Create_user inserts a user and returns the created record.
+func (db_manager *DatabaseManager) Create_user(name, email, passwordHash string) (*User, error) {
+	result, err := db_manager.db.Exec(
+		"INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)",
+		name,
+		email,
+		passwordHash,
+	)
+	if err != nil {
+		if strings.Contains(err.Error(), "UNIQUE constraint failed") {
+			return nil, ErrEmailTaken
+		}
+		return nil, err
+	}
+
+	id, err := result.LastInsertId()
+	if err != nil {
+		return nil, err
+	}
+	return &User{
+		ID:           uint(id),
+		Name:         name,
+		Email:        email,
+		PasswordHash: passwordHash,
+	}, nil
+}
+
+// List_users returns all users in insertion order.
+func (db_manager *DatabaseManager) List_users() ([]User, error) {
+	rows, err := db_manager.db.Query(
+		"SELECT id, name, email, password_hash FROM users ORDER BY id",
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	users := []User{}
+	for rows.Next() {
+		var user User
+		if err := rows.Scan(&user.ID, &user.Name, &user.Email, &user.PasswordHash); err != nil {
+			return nil, err
+		}
+		users = append(users, user)
+	}
+	return users, rows.Err()
+}
+
+func (db_manager *DatabaseManager) GetPasswordHashByEmail(email string) (string, bool) {
+	var passwordHash string
+	err := db_manager.db.QueryRow(
+		"SELECT password_hash FROM users WHERE email = ?",
+		email,
+	).Scan(&passwordHash)
+	if err != nil {
+		return "", false
+	}
+	return passwordHash, true
 }

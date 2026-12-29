@@ -428,7 +428,118 @@ body {
   60% { opacity: 1; }
   to { opacity: 1; transform: none; }
 }
+
+@keyframes login-submit-shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}
+
+@keyframes login-success-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 @layer components {
+  .login-submit-failed {
+    background: var(--fmi-blue);
+  }
+
+  .login-submit-shake {
+    animation: login-submit-shake 420ms ease-in-out;
+  }
+
+  .login-submit-success {
+    background-color: #007a20;
+    transition: background-color 500ms ease;
+  }
+
+  .login-success-content {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    animation: login-success-arrive 450ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .login-submit-failed::after {
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    right: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(110deg, #dc2626, #991b1b);
+    content: "";
+    transition: width 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .login-submit-failed::after {
+    width: 68%;
+  }
+
+  .login-submit > .login-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+    transition:
+      left 450ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .login-submit > span {
+    z-index: 1;
+  }
+
+  .login-submit > .login-label-failed {
+    left: calc(16% - 1.6rem);
+    transform: translateY(-50%);
+  }
+
+  .login-submit > .login-error-slide {
+    position: absolute;
+    right: 0;
+    left: 32%;
+    top: 0;
+    display: flex;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2rem;
+    text-align: center;
+    opacity: 0;
+    transform: translateX(1rem);
+    transition:
+      opacity 250ms ease,
+      transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .login-submit > .login-error-visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .login-submit-shake,
+    .login-success-content {
+      animation: none;
+    }
+  }
+
   .card {
     background-color: var(--fmi-accent);
     border-radius: var(--radius-4xl);

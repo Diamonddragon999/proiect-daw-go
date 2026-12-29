@@ -16,6 +16,10 @@ import StudioLayout from "@/components/StudioLayout";
 import { dictionaries, isLanguage } from "@/i18n";
 import NotFound from "@/pages/NotFound";
 import Admin from "@/pages/Admin";
+import AdminLayout from "@/components/AdminLayout";
+import AdminUsers from "@/pages/AdminUsers";
+import AdminCourses from "@/pages/AdminCourses";
+import AdminLessons from "@/pages/AdminLessons";
 
 function LanguageLayout({ withNavbar = true }: { withNavbar?: boolean }) {
   const { lang } = useParams();
@@ -56,7 +60,12 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Navigate to="/en" replace />} />
-      <Route path="/admin" element={<Admin />} />
+      <Route path="/admin" element={<AdminLayout />}>
+        <Route index element={<Admin />} />
+        <Route path="users" element={<AdminUsers />} />
+        <Route path="courses" element={<AdminCourses />} />
+        <Route path="lessons" element={<AdminLessons />} />
+      </Route>
       <Route path="/:lang" element={<LanguageLayout />}>
         <Route index element={<Home />} />
         <Route path="about" element={<About />} />

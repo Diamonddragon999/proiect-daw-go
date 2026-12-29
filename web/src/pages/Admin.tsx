@@ -4,7 +4,6 @@ import {
   FileText,
   LayoutDashboard,
   Plus,
-  Sparkles,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { courses, lessons } from "@/data/courseCatalog";
@@ -35,18 +34,9 @@ const destinations = [
 
 export default function Admin() {
   return (
-    <main className="min-h-screen bg-background px-4 py-6 text-(--text-900) sm:px-8 sm:py-10">
-      <div className="mx-auto max-w-6xl">
-        <header className="flex items-center justify-between gap-4">
-          <Link to="/admin" className="flex items-center gap-3" aria-label="Doxys admin home">
-            <span className="grid size-11 place-items-center rounded-2xl bg-(--fmi-blue) text-white shadow-sm">
-              <Sparkles aria-hidden="true" className="size-5" />
-            </span>
-            <span>
-              <span className="block text-sm font-semibold tracking-wide text-(--text-600)">DOXYS</span>
-              <span className="block text-xs text-(--text-500)">Administration</span>
-            </span>
-          </Link>
+    <main className="min-h-screen bg-background px-4 py-6 text-(--text-900) sm:px-8 sm:py-8">
+      <div className="mx-auto max-w-[1600px]">
+        <header className="flex items-center justify-end gap-4">
           <Link
             to="/en"
             className="rounded-full border border-(--border) bg-(--fmi-accent) px-4 py-2.5 text-sm font-medium text-(--text-700) transition-colors hover:bg-(--navbar-gray)"
@@ -59,10 +49,6 @@ export default function Admin() {
           <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-28 size-80 rounded-full border-[48px] border-white/[0.08]" />
           <span aria-hidden="true" className="pointer-events-none absolute -bottom-36 right-40 size-64 rounded-full border-[36px] border-white/[0.06]" />
           <div className="relative max-w-2xl">
-            <p className="flex items-center gap-2 text-sm font-medium text-white/75">
-              <Sparkles aria-hidden="true" className="size-4" />
-              Your workspace
-            </p>
             <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Admin dashboard</h1>
             <p className="mt-3 max-w-xl text-sm leading-6 text-white/75 sm:text-base">
               A quick overview of your learning library and the tools to keep it growing.
@@ -100,10 +86,7 @@ export default function Admin() {
 
         <section className="mt-10">
           <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <p className="text-sm font-medium text-(--fmi-blue)">GET THINGS DONE</p>
-              <h2 className="mt-1 text-2xl font-semibold tracking-tight">Manage your content</h2>
-            </div>
+            <h2 className="text-2xl font-semibold tracking-tight">Manage your content</h2>
             <p className="text-sm text-(--text-600)">Choose a workspace to continue</p>
           </div>
           <div className="mt-5 grid gap-4 md:grid-cols-2">

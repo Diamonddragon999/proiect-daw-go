@@ -181,8 +181,7 @@
     },
     "login": {
         "title": "Sign in to FMI-lib",
-        "welcome_back": "Welcome back",
-        "auth_description": "We’re glad you’re here. Sign in to pick up where you left off.",
+        "welcome_back": "Sign in",
         "or_email": "OR CONTINUE WITH EMAIL",
         "email_label": "Email",
         "email_placeholder": "you@student.unibuc.ro",
@@ -196,6 +195,13 @@
         "name_label": "Name",
         "name_placeholder": "Your name",
         "signup_submit": "Create account",
+        "registering": "Creating account...",
+        "registration_success": "Account created successfully.",
+        "registration_error": "Unable to create account.",
+        "signing_in": "Signing in...",
+        "login_success": "Signed in successfully.",
+        "login_error": "Invalid email or password.",
+        "credentials_error": "Invalid user or password",
         "have_account": "Already have an account?",
         "sign_in": "Sign in",
         "mock_notice": "Mock sign-in only. No account was checked, so nothing was saved."
