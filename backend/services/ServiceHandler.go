@@ -212,3 +212,7 @@ func (serviceHandler *ServiceHandler) Login(email, password string) error {
 func (serviceHandler *ServiceHandler) ListUsers() ([]User, error) {
 	return serviceHandler.database.List_users()
 }
+
+func (serviceHHandler *ServiceHandler) Authenticate() {
+
+} 

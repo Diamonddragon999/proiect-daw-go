@@ -138,7 +138,62 @@
             "The library grows through reviewed contributions from the student community."
         ],
         "learn_more": "Learn more about FMI-lib",
-        "courses_link": "Explore courses"
+        "courses_link": "Explore courses",
+        "story": {
+            "scroll_prompt": "Find more about the story",
+            "contents": "In this story",
+            "origin": {
+                "title": "How it started",
+                "paragraphs": [
+                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+                ]
+            },
+            "image_caption": "Image caption placeholder",
+            "mission_paragraphs": [
+                "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+                "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+            ],
+            "quote": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+            "quote_author": "Quote author placeholder",
+            "journey": {
+                "title": "The journey so far",
+                "paragraphs": [
+                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+                ]
+            },
+            "timeline": [
+                {
+                    "date": "2024",
+                    "title": "Milestone placeholder 1",
+                    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+                },
+                {
+                    "date": "2025",
+                    "title": "Milestone placeholder 2",
+                    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+                },
+                {
+                    "date": "2026",
+                    "title": "Milestone placeholder 3",
+                    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+                }
+            ],
+            "library_paragraphs": [
+                "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+            ],
+            "principles_paragraphs": [
+                "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+            ],
+            "next": {
+                "title": "What comes next",
+                "paragraphs": [
+                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+                ]
+            }
+        }
     },
     "contribute": {
         "title": "Help make FMI-lib better",
@@ -158,14 +213,47 @@
                 "description": "Flag broken links, missing credits, or inaccurate course details so the next student finds reliable material."
             }
         ],
-        "how_title": "How it works",
+        "how_title": "From a gap to a lesson",
+        "how_description": "Four steps take a topic you struggled with and turn it into something the next student can learn from.",
         "steps": [
-            "Choose a course and identify a resource or improvement that is useful to other students.",
-            "Share the source and its attribution, or prepare an original lesson in English or Romanian.",
-            "Propose the change through the project repository so it can be reviewed before publication."
+            {
+                "title": "Find what's missing",
+                "description": "Look for a subject you feel isn't explained or covered well enough: a proof that skips steps, a lab nobody walks through, a course topic with no lesson at all. If you struggled with it, someone else probably will too.",
+                "status": "Not covered well"
+            },
+            {
+                "title": "Write the lesson",
+                "description": "Explain it in your own words in the lesson editor, in English or Romanian. Add the examples you wish you had found, and credit every source you relied on.",
+                "status": "Draft"
+            },
+            {
+                "title": "Send it for approval",
+                "description": "Read it through once more, then send it in. From here it waits for a review before anyone else sees it.",
+                "status": "Waiting for approval"
+            },
+            {
+                "title": "An admin approves it",
+                "description": "An admin reads your lesson and checks that it is accurate, original and properly credited. Once approved, it joins the course for every student.",
+                "status": "Approved"
+            }
         ],
         "guidelines_title": "A few important guidelines",
-        "guidelines": "Only share resources you have permission to share. Link to original repositories instead of copying their files, respect licenses and attribution, and make sure lessons are your own work. Contributions are reviewed before they are published.",
+        "guidelines_list": [
+            {
+                "title": "Permission first",
+                "text": "I have permission to share this resource."
+            },
+            {
+                "title": "Credit the source",
+                "text": "I link to original repositories instead of copying their files, and respect licenses and attribution."
+            },
+            {
+                "title": "Make it yours",
+                "text": "Any lesson I send is my own work."
+            }
+        ],
+        "guidelines_note": "Contributions are reviewed before they are published.",
+        "ready": "Ready to send",
         "courses_link": "Browse courses",
         "repository_link": "Contribute on GitHub",
         "preview_title": "Have something useful to share?",
@@ -202,6 +290,23 @@
         "login_success": "Signed in successfully.",
         "login_error": "Invalid email or password.",
         "credentials_error": "Invalid user or password",
+        "field_required": "Please fill in this field.",
+        "email_invalid": "Enter a valid email address.",
+        "field_invalid": "Please check this field.",
+        "feature_title": "Make your study space work for you.",
+        "feature_bookmarks": "Save courses for later",
+        "feature_bookmarks_detail": "Keep the materials you need a tap away.",
+        "feature_courses": "Explore courses and lessons",
+        "feature_courses_detail": "Find resources organized around your studies.",
+        "feature_dashboard": "Personalize your dashboard",
+        "feature_dashboard_detail": "Arrange your learning space around your routine.",
+        "feature_social": "Explore the community",
+        "feature_social_detail": "Preview a community space for discovering people and study activity.",
+        "feature_contribute": "Share what you know",
+        "feature_contribute_detail": "Use the editor and contribution guide to help grow the library.",
+        "feature_doxys": "Meet Doxys, coming soon",
+        "feature_doxys_detail": "A learning assistant planned to follow your progress, adapt the pace, and ground hints in course materials.",
+        "feature_carousel": "Account benefits",
         "have_account": "Already have an account?",
         "sign_in": "Sign in",
         "mock_notice": "Mock sign-in only. No account was checked, so nothing was saved."

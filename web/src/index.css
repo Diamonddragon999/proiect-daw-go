@@ -36,6 +36,10 @@
   --navbar-gray-highlight: var(--color-slate-300);
   --social-image-overlay-strong: rgb(0 0 0 / 95%);
   --social-image-overlay-soft: rgb(0 0 0 / 65%);
+  --story-measure: 42rem;
+  --story-gap: 14rem;
+  --story-dot: 5px;
+  --story-dot-gap: 14px;
 }
 
 @theme inline {
@@ -446,7 +450,37 @@ body {
   }
 }
 
+@keyframes auth-mode-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes benefit-action-arrive {
+  from { opacity: 0; transform: translateY(8px) scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+
 @layer components {
+  .auth-mode-transition {
+    animation: auth-mode-reveal 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .auth-field-popup {
+    animation: login-success-arrive 250ms ease-out both, login-submit-shake 420ms 250ms ease-in-out;
+  }
+
+  .benefit-action {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: benefit-action-arrive 550ms 200ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
   .login-submit-failed {
     background: var(--fmi-blue);
   }
@@ -535,7 +569,10 @@ body {
 
   @media (prefers-reduced-motion: reduce) {
     .login-submit-shake,
-    .login-success-content {
+    .login-success-content,
+    .auth-mode-transition,
+    .auth-field-popup,
+    .benefit-action {
       animation: none;
     }
   }
@@ -602,4 +639,8 @@ body {
 
 .editor-scrollbar-hidden::-webkit-scrollbar {
   display: none;
+}
+
+@keyframes drift {
+  to { translate: 0 -14px; }
 }

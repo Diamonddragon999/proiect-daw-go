@@ -104,6 +104,7 @@ func (networkHandler *NetworkHandler) configureRoutes() {
 	}
 }
 
+
 func (networkHandler *NetworkHandler) health(c *gin.Context) {
 	if err := networkHandler.service.Ping(); err != nil {
 		c.JSON(http.StatusServiceUnavailable, gin.H{"status": "db down"})
@@ -314,4 +315,3 @@ func (networkHandler *NetworkHandler) listUsers(c *gin.Context) {
 	}
 	c.JSON(http.StatusOK, gin.H{"items": users})
 }
-
